@@ -121,3 +121,4 @@ Names, logos, and trademarks remain with their respective owners. They identify 
 | Nigate | [nigate.png](nigate.png) | [Original ICNS](https://raw.githubusercontent.com/hoochanlon/Free-NTFS-for-Mac/main/macos/Sources/Nigate/Resources/AppIcon.icns) |
 | Any2WebP | [any2webp.png](any2webp.png) | [Official app icon](https://raw.githubusercontent.com/ixiehao/Any2WebP/main/src-tauri/icons/icon.png) |
 | ezNTFS | [ezntfs.svg](ezntfs.svg) | [Official app icon, v0.5.0](https://raw.githubusercontent.com/ixiehao/ezNTFS/v0.5.0/Resources/Brand/AppIcon.svg) |
+| Orkas | [orkas.png](orkas.png) | [Official app icon](https://raw.githubusercontent.com/Orkas-AI/Orkas/5e4bf8fd2d312fd957a7fe1eccc1d90c46aa81ed/src/resources/icons/icon.png) |

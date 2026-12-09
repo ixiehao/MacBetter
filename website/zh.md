@@ -940,6 +940,18 @@
 - 权限与说明: 本地使用无需账户；如连接第三方任务服务，请按需授权。
 - [项目主页](https://super-productivity.com/) · [源代码](https://github.com/super-productivity/super-productivity) · [下载](https://github.com/super-productivity/super-productivity/releases)
 
+## Orkas
+
+桌面 AI 工作台，可让多个助手整理会议纪要和进度表，生成可编辑的项目简报。
+
+- 分类: 效率与自动化
+- 许可证: MIT
+- 已核对公开项目信息，未标记为 io 实测
+- 系统要求: 官方 DMG 支持 macOS 12 及以上，分 Apple Silicon 和 Intel 版。MIT 源码版可连接本地模型或自备 API 密钥。官方安装版可免费开始使用，内置模型按额度计费，云功能另有套餐，源码版不含云同步。
+- 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://orkas.ai/download/)
+- 权限与说明: 工作区默认保存在本机。使用远程模型时，请求与所需内容会发送给所选服务；云同步按需开启。语音输入需要麦克风权限。项目说明披露了应用使用事件统计。
+- [项目主页](https://orkas.ai/) · [源代码](https://github.com/Orkas-AI/Orkas) · [下载](https://orkas.ai/download/)
+
 ## Maccy
 
 轻量的 macOS 剪贴板历史管理器，可快速搜索和重新使用复制过的内容。

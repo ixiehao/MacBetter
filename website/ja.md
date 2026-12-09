@@ -940,6 +940,18 @@ Markdown対応のノートアプリ。端末間同期やエンドツーエンド
 - 権限・注意点: ローカルでの利用にアカウントは不要です。外部のタスク管理サービスに接続する場合は、必要な範囲だけ許可してください。
 - [公式サイト](https://super-productivity.com/) · [ソースコード](https://github.com/super-productivity/super-productivity) · [ダウンロード](https://github.com/super-productivity/super-productivity/releases)
 
+## Orkas
+
+会議メモや進捗資料を複数の AI エージェントで整理し、編集できるプロジェクト報告書にまとめるデスクトップアプリです。
+
+- カテゴリ: 作業効率化・自動化
+- ライセンス: MIT
+- 公開情報を確認済み。io による使用確認の対象外
+- 動作環境: macOS 12以降。Apple Silicon版とIntel版のDMGを配布しています。MITライセンスのソース版は、ローカルモデルや自分のAPIキーで利用できます。公式版は無料で始められ、内蔵モデルは利用枠制です。クラウド機能には有料プランがあり、ソース版にクラウド同期は含まれません。
+- 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://orkas.ai/download/)
+- 権限・注意点: 作業データは既定で端末に保存されます。外部モデルを使う場合は、リクエストと必要な内容が提供元に送信されます。クラウド同期は任意で、音声入力にはマイクの許可が必要です。アプリの利用状況の送信については、プロジェクトが説明しています。
+- [公式サイト](https://orkas.ai/) · [ソースコード](https://github.com/Orkas-AI/Orkas) · [ダウンロード](https://orkas.ai/download/)
+
 ## Maccy
 
 コピー履歴を軽量に保存し、必要な内容をすばやく呼び出せるクリップボードマネージャです。

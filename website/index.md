@@ -940,6 +940,18 @@ A local-first workspace for tasks, time tracking, Pomodoro sessions, and project
 - Permissions / notes: No account is needed for local use. Grant access as needed when connecting third-party task services.
 - [Official site](https://super-productivity.com/) · [Source](https://github.com/super-productivity/super-productivity) · [Download](https://github.com/super-productivity/super-productivity/releases)
 
+## Orkas
+
+A desktop AI workspace that turns meeting notes and progress updates into editable project briefs.
+
+- Category: Productivity & Automation
+- License: MIT
+- Public project details checked; not personally tested
+- System: macOS 12 or later, with separate Apple Silicon and Intel DMGs. The MIT source build works with local models or your own API key. The official installer is free to start with metered built-in models and optional paid cloud features. Cloud sync is absent from the source build.
+- Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://orkas.ai/download/)
+- Permissions / notes: The workspace is stored locally by default. Remote models receive the request and relevant content. Cloud sync is opt-in, and voice input requires microphone access. The project discloses app usage reporting.
+- [Official site](https://orkas.ai/) · [Source](https://github.com/Orkas-AI/Orkas) · [Download](https://orkas.ai/download/)
+
 ## Maccy
 
 A lightweight menu-bar clipboard manager that keeps a searchable history of what you copy.

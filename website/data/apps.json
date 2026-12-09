@@ -2548,5 +2548,43 @@
     "icon": "assets/icons/macrar.png",
     "featured": false,
     "sortOrder": 109
+  },
+  {
+    "id": "orkas",
+    "name": "Orkas",
+    "summary": "桌面 AI 工作台，可让多个助手整理会议纪要和进度表，生成可编辑的项目简报。",
+    "recommendation": "把一周的零散材料整理成简报。",
+    "category": "productivity",
+    "categories": [
+      "productivity"
+    ],
+    "tags": [
+      "AI 助手",
+      "项目简报",
+      "任务自动化"
+    ],
+    "homepage": "https://orkas.ai/",
+    "github": "https://github.com/Orkas-AI/Orkas",
+    "download": "https://orkas.ai/download/",
+    "license": "MIT",
+    "status": {
+      "level": "verified"
+    },
+    "architecture": {
+      "support": "both",
+      "source": "https://orkas.ai/download/"
+    },
+    "compatibility": "官方 DMG 支持 macOS 12 及以上，分 Apple Silicon 和 Intel 版。MIT 源码版可连接本地模型或自备 API 密钥。官方安装版可免费开始使用，内置模型按额度计费，云功能另有套餐，源码版不含云同步。",
+    "permissions": "工作区默认保存在本机。使用远程模型时，请求与所需内容会发送给所选服务；云同步按需开启。语音输入需要麦克风权限。项目说明披露了应用使用事件统计。",
+    "preview": {
+      "image": "https://raw.githubusercontent.com/Orkas-AI/Orkas/5e4bf8fd2d312fd957a7fe1eccc1d90c46aa81ed/resources/app-ui/task-en.png",
+      "source": "https://github.com/Orkas-AI/Orkas/tree/5e4bf8fd2d312fd957a7fe1eccc1d90c46aa81ed",
+      "images": {
+        "zh": "https://raw.githubusercontent.com/Orkas-AI/Orkas/5e4bf8fd2d312fd957a7fe1eccc1d90c46aa81ed/resources/app-ui/task-zh.png"
+      }
+    },
+    "icon": "assets/icons/orkas.png",
+    "featured": false,
+    "sortOrder": 113
   }
 ]

@@ -1261,6 +1261,18 @@
       "sha256": "c4646bd19237436202cc5f55757f17573f4207ce88a050077be274319df1c60d",
       "bytes": 1486,
       "checkedAt": "2026-11-21"
+    },
+    {
+      "id": "orkas",
+      "name": "Orkas",
+      "file": "assets/icons/orkas.png",
+      "kind": "official-project-asset",
+      "source": "https://raw.githubusercontent.com/Orkas-AI/Orkas/5e4bf8fd2d312fd957a7fe1eccc1d90c46aa81ed/src/resources/icons/icon.png",
+      "sourcePage": "https://github.com/Orkas-AI/Orkas/tree/5e4bf8fd2d312fd957a7fe1eccc1d90c46aa81ed/src/resources/icons",
+      "note": "Official app icon from the Orkas source repository, retained unchanged.",
+      "sha256": "6e3bb926ba6c3921d56f28b2140fcba5a803c427e87293625ed848d0c09e616e",
+      "bytes": 44013,
+      "checkedAt": "2026-12-09"
     }
   ]
 }
