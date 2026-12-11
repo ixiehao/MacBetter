@@ -1014,9 +1014,8 @@ testedFilter.addEventListener("change", renderCatalog);
 chipFilter.addEventListener("change", renderCatalog);
 clearFilters.addEventListener("click", resetFilters);
 shareButton.addEventListener("click", shareDirectory);
-function handleIconError(event) {
-  const image = event.target;
-  if (!image.matches?.(".app-icon, .essentials-icon") || image.dataset.iconFallback) return;
+function recoverIcon(image) {
+  if (image.dataset.iconFallback) return;
   if (image.dataset.iconOriginal) {
     const original = image.dataset.iconOriginal;
     delete image.dataset.iconOriginal;
@@ -1027,8 +1026,15 @@ function handleIconError(event) {
   image.alt = "";
   image.src = new URL("assets/icons/app-fallback.svg", import.meta.url).href;
 }
-appGrid.addEventListener("error", handleIconError, true);
-essentialsGrid.addEventListener("error", handleIconError, true);
+for (const grid of [appGrid, essentialsGrid]) {
+  grid.addEventListener("error", event => {
+    if (event.target.matches?.(".app-icon, .essentials-icon")) recoverIcon(event.target);
+  }, true);
+  // Static images can fail before this module attaches the error handlers.
+  for (const image of grid.querySelectorAll(".app-icon, .essentials-icon")) {
+    if (image.complete && !image.naturalWidth) recoverIcon(image);
+  }
+}
 essentialsGrid.addEventListener("click", event => {
   const item = event.target.closest("a[data-essential-app]");
   if (!item || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -33,14 +33,15 @@ for (const language of languages) {
         const card = page.locator(`#app-${app.id}`);
         const url = await card.getAttribute("data-preview-image");
         await page.route(url, route => route.fulfill({ path: imageFixture, contentType: "image/png" }));
-        if (device === "phone") await card.locator(".preview-trigger").tap();
-        else await card.hover();
-        const preview = page.locator(device === "phone" ? "#app-preview-dialog" : ".app-preview");
+        const trigger = card.locator(".preview-trigger");
+        if (device === "phone") await trigger.tap();
+        else await trigger.press("Enter");
+        const preview = page.locator("#app-preview-dialog");
         await expect(preview.locator("img")).toBeVisible();
         await expect.poll(() => preview.locator("img").evaluate(image => image.naturalWidth)).toBe(192);
         expect(screenshots).toEqual([url]);
         if (device === "phone") await preview.locator(".preview-close").tap();
-        else await page.mouse.move(0, 0);
+        else await page.keyboard.press("Escape");
         await expect(preview).toBeHidden();
       });
     });
@@ -48,10 +49,18 @@ for (const language of languages) {
 }
 
 test("uses the retained original when an optimized icon fails", async ({ page }) => {
-  await page.route(`**/${app.webIcon}`, route => route.abort());
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.route(`**/${app.webIcon}`, route => route.fulfill({ status: 404 }));
+  await page.route("**/app.js?*", async route => {
+    await page.waitForFunction(() => {
+      const icon = document.querySelector('[data-essential-app="lumaview"] img');
+      return icon?.complete && !icon.naturalWidth;
+    });
+    await route.continue();
+  });
   await page.goto("./");
-  const icon = page.locator(`#app-${app.id} .app-icon`);
-  await icon.scrollIntoViewIfNeeded();
+  const icon = page.locator(`[data-essential-app="${app.id}"] img`);
+  await expect(page.locator("html")).toHaveAttribute("data-catalog-ready", "true");
   await expect(icon).toHaveAttribute("src", app.icon);
   await expect.poll(() => icon.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
   await expect(icon).not.toHaveAttribute("data-icon-fallback", "true");
