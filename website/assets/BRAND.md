@@ -4,7 +4,7 @@ The `io` mark is an original geometric design made for MacBetter, maintained by 
 
 - `site-mark.svg`: transparent primary mark for the website header. Recommended display size: 36–44 px. Do not add a dark enclosing tile.
 - `favicon.svg`: optically simplified mark on a pale blue tile for small browser icons. PNG exports (32, 180, 192, 512 px) and the 16/32/48 px ICO use this same source; regenerate them together.
-- `social-card.svg`: editable 1200 × 630 share artwork. Keep any PNG export in sync with this source before publishing.
+- `social-card.svg`, `social-card-zh.svg`, and `social-card-ja.svg`: editable 1200 × 630 share artwork. Export each as its matching RGB PNG with the self-hosted fonts, then compress losslessly. Confirm the three static pages expose the matching PNG URL and alt text in both Open Graph and X tags.
 
 ## Color roles
 

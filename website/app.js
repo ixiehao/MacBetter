@@ -1,4 +1,4 @@
-import { canonicalForLanguage, languageFromURL, markdownPages, schemaForCatalog } from "./seo.js?v=8375d93893d4";
+import { canonicalForLanguage, languageFromURL, markdownPages, schemaForCatalog, socialCardForLanguage } from "./seo.js?v=b5b9b5188a9a";
 
 const categories = ["all", "office", "notes", "video", "player", "audio", "image", "capture", "browser", "download", "archives", "files", "launcher", "menu", "maintenance", "privacy", "productivity", "efficiency"];
 const categoryIcons = {
@@ -725,6 +725,11 @@ function renderStandards() {
   standardsList.innerHTML = licenses.map((license, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><div><h3 lang="en">${escapeHTML(license)}</h3><p>${escapeHTML(licenseDescription(license))}</p></div></li>`).join("");
 }
 
+function iconTemplate(app, className, alt, size) {
+  const original = app.webIcon ? ` data-icon-original="${escapeHTML(app.icon)}"` : "";
+  return `<img class="${className}" src="${escapeHTML(app.webIcon ?? app.icon)}"${original} alt="${escapeHTML(alt)}" width="${size}" height="${size}" loading="lazy" decoding="async" />`;
+}
+
 function renderEssentials() {
   const selected = essentialAppIds.map(id => apps.find(app => app.id === id)).filter(Boolean);
   essentialsGrid.innerHTML = selected.map(app => {
@@ -734,7 +739,7 @@ function renderEssentials() {
     url.searchParams.delete("lang");
     url.hash = `app-${app.id}`;
     const task = t(`essentialsTask.${app.id}`);
-    return `<li><a class="essentials-item" href="${escapeHTML(url.pathname + url.search + url.hash)}" data-essential-app="${app.id}" aria-label="${escapeHTML(t("essentialsFor", { name: app.name, task }))}"><img class="essentials-icon" src="${escapeHTML(app.icon)}" alt="" width="44" height="44" loading="lazy" decoding="async" /><span class="essentials-task">${escapeHTML(task)}</span><span class="essentials-name" lang="en">${escapeHTML(app.name)}</span></a></li>`;
+    return `<li><a class="essentials-item" href="${escapeHTML(url.pathname + url.search + url.hash)}" data-essential-app="${app.id}" aria-label="${escapeHTML(t("essentialsFor", { name: app.name, task }))}">${iconTemplate(app, "essentials-icon", "", 44)}<span class="essentials-task">${escapeHTML(task)}</span><span class="essentials-name" lang="en">${escapeHTML(app.name)}</span></a></li>`;
   }).join("");
   document.querySelector("#essentials-tested").hidden = !selected.length || !selected.every(app => app.status.level === "tested");
   essentialsBand.hidden = selected.length !== essentialAppIds.length;
@@ -764,7 +769,7 @@ function cardTemplate(app) {
   const preview = app.preview ? ` data-app-name="${escapeHTML(app.name)}" data-preview-image="${escapeHTML(previewImage)}" data-preview-source="${escapeHTML(app.preview.source)}"` : "";
   const previewButton = app.preview ? `<button class="preview-trigger" type="button" aria-haspopup="dialog" aria-controls="app-preview-dialog" aria-label="${escapeHTML(t("previewFor", { name: app.name }))}" title="${escapeHTML(t("previewFor", { name: app.name }))}"><svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=f3f9ffa728c5#photo"></use></svg><span class="preview-label">${escapeHTML(t("previewLabel"))}</span></button>` : "";
   return `<article class="app-card" id="app-${escapeHTML(app.id)}" tabindex="-1" data-chip-support="${escapeHTML(app.architecture?.support ?? "unverified")}"${preview}>
-    <img class="app-icon" src="${escapeHTML(app.icon)}" alt="${escapeHTML(t("iconAlt", { name: app.name }))}" width="46" height="46" loading="lazy" decoding="async" />
+    ${iconTemplate(app, "app-icon", t("iconAlt", { name: app.name }), 52)}
     <div class="app-card-head"><div><h3 lang="en">${escapeHTML(app.name)}</h3><span class="app-type">${escapeHTML(categoryName(app.category))}</span><span class="app-chip">${escapeHTML(architecture)}</span></div><div class="app-card-meta" aria-label="${escapeHTML(t("metadataLabel"))}">${status ? `<span class="tag ${statusClass(app.status.level)}" aria-label="${escapeHTML(`${status.label}: ${status.note}`)}"><svg class="ui-icon status-check" aria-hidden="true"><use href="assets/tabler-icons.svg?v=f3f9ffa728c5#check"></use></svg>${escapeHTML(status.label)}</span>` : ""}<div class="card-tools">${details}</div></div></div>
     <p class="card-summary">${escapeHTML(localized(app, "summary"))}</p>
     <p class="recommendation" title="${escapeHTML(localized(app, "recommendation"))}">${escapeHTML(localized(app, "recommendation"))}</p>
@@ -891,9 +896,11 @@ function updateMetadata() {
   setMetaContent('meta[property="og:site_name"]', siteName);
   setMetaContent('meta[property="og:title"]', title);
   setMetaContent('meta[property="og:description"]', description);
+  setMetaContent('meta[property="og:image"]', socialCardForLanguage(activeLanguage));
   setMetaContent('meta[property="og:image:alt"]', title);
   setMetaContent('meta[name="twitter:title"]', title);
   setMetaContent('meta[name="twitter:description"]', description);
+  setMetaContent('meta[name="twitter:image"]', socialCardForLanguage(activeLanguage));
   setMetaContent('meta[name="twitter:image:alt"]', title);
 
   document.querySelector('[data-directory-markdown]')?.setAttribute("href", markdownPages[activeLanguage]);
@@ -946,7 +953,7 @@ async function init() {
   }));
   try {
     const dataURL = new URL("data/apps.json", import.meta.url);
-    dataURL.searchParams.set("v", "c571bb5df56f");
+    dataURL.searchParams.set("v", "9e8719e0a8ec");
     const response = await fetch(dataURL);
     if (!response.ok) throw new Error("Unable to load app data");
     apps = await response.json();
@@ -1010,6 +1017,12 @@ shareButton.addEventListener("click", shareDirectory);
 function handleIconError(event) {
   const image = event.target;
   if (!image.matches?.(".app-icon, .essentials-icon") || image.dataset.iconFallback) return;
+  if (image.dataset.iconOriginal) {
+    const original = image.dataset.iconOriginal;
+    delete image.dataset.iconOriginal;
+    image.src = original;
+    return;
+  }
   image.dataset.iconFallback = "true";
   image.alt = "";
   image.src = new URL("assets/icons/app-fallback.svg", import.meta.url).href;

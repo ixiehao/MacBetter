@@ -38,6 +38,7 @@
     "compatibility": "macOS 12 及以上 · Intel 与 Apple Silicon",
     "permissions": "本地文件访问：读取你打开的图片、PDF 及授权的文件夹。",
     "icon": "assets/icons/lumaview.png",
+    "webIcon": "assets/web-icons/lumaview-981b0e21b062.webp",
     "featured": true,
     "sortOrder": 1
   },
@@ -59,6 +60,7 @@
     "compatibility": "macOS 13 及以上 · Intel 与 Apple Silicon · 需本机 FFmpeg / ffprobe",
     "permissions": "本地文件访问：仅处理你选择的视频。",
     "icon": "assets/icons/mp4flow-256.png",
+    "webIcon": "assets/web-icons/mp4flow-e4c1c4c7be33.webp",
     "featured": true,
     "sortOrder": 3
   },
@@ -80,6 +82,7 @@
     "compatibility": "项目说明：macOS 15.6 及以上",
     "permissions": "项目发布包未公证；按项目说明通过 Gatekeeper 后再打开。",
     "icon": "assets/icons/launchpad-back.png",
+    "webIcon": "assets/web-icons/launchpad-back-9d0eb593d969.webp",
     "featured": false,
     "sortOrder": 4
   },
@@ -101,6 +104,7 @@
     "permissions": "需要“辅助功能”权限，才能移动和调整其他应用的窗口。",
     "permissionKey": "accessibility",
     "icon": "assets/icons/loop.png",
+    "webIcon": "assets/web-icons/loop-05bf96dce81d.webp",
     "featured": false,
     "sortOrder": 5
   },
@@ -122,6 +126,7 @@
     "permissions": "需要“辅助功能”权限以读取与切换窗口。",
     "permissionKey": "accessibility",
     "icon": "assets/icons/alttab.png",
+    "webIcon": "assets/web-icons/alt-tab-8e4eca804546.webp",
     "featured": false,
     "sortOrder": 6
   },
@@ -143,6 +148,7 @@
     "compatibility": "macOS 14 及以上 · Intel 与 Apple Silicon",
     "permissions": "按功能与系统版本授权；安装前查看项目的权限说明。",
     "icon": "assets/icons/ice.png",
+    "webIcon": "assets/web-icons/ice-90200276e9af.webp",
     "featured": false,
     "sortOrder": 7
   },
@@ -164,6 +170,7 @@
     "compatibility": "macOS 12 及以上 · Intel 与 Apple Silicon",
     "permissions": "查看 Wi‑Fi 名称时可能请求定位权限；其余功能按系统提示授权。",
     "icon": "assets/icons/stats.png",
+    "webIcon": "assets/web-icons/stats-c9fdfce0a43a.webp",
     "featured": false,
     "sortOrder": 8
   },
@@ -186,6 +193,7 @@
     "permissions": "使用键盘原生亮度键控制外屏时，需要“辅助功能”权限。",
     "permissionKey": "accessibility",
     "icon": "assets/icons/monitorcontrol.png",
+    "webIcon": "assets/web-icons/monitorcontrol-949a1733d280.webp",
     "featured": false,
     "sortOrder": 9
   },
@@ -208,6 +216,7 @@
     "permissions": "清理工具可能请求更多文件访问；执行前请逐项查看将处理的路径。",
     "permissionKey": "files",
     "icon": "assets/icons/puremac.png",
+    "webIcon": "assets/web-icons/puremac-a1d678033193.webp",
     "featured": false,
     "sortOrder": 10
   },
@@ -230,6 +239,7 @@
     "permissions": "完整磁盘访问是可选项；仅在需要扫描更多目录时考虑授予。",
     "permissionKey": "fullDiskOptional",
     "icon": "assets/icons/purge-256.png",
+    "webIcon": "assets/web-icons/purge-bfaed54dd869.webp",
     "featured": false,
     "sortOrder": 11
   },
@@ -251,6 +261,7 @@
     "compatibility": "请以 LibreOffice 官方 macOS 下载页的当前系统要求为准",
     "permissions": "常规文档软件；打开含宏或外部链接的陌生文件时应保持谨慎。",
     "icon": "assets/icons/libreoffice.png",
+    "webIcon": "assets/web-icons/libreoffice-91a4be8d973b.webp",
     "featured": false,
     "sortOrder": 12
   },
@@ -272,6 +283,7 @@
     "compatibility": "请以项目当前 Release 的 macOS 系统要求为准",
     "permissions": "常规文档软件；打开来自陌生来源的文件与脚本时应保持谨慎。",
     "icon": "assets/icons/zettlr.png",
+    "webIcon": "assets/web-icons/zettlr-ea1f9c243181.webp",
     "featured": false,
     "sortOrder": 13
   },
@@ -293,6 +305,7 @@
     "compatibility": "项目提供 macOS 桌面版；请以当前 Release 要求为准",
     "permissions": "同步目标、加密口令与第三方插件由你自行配置；使用前请核对同步服务与插件来源。",
     "icon": "assets/icons/joplin.png",
+    "webIcon": "assets/web-icons/joplin-f8b87956d8b0.webp",
     "featured": false,
     "sortOrder": 14
   },
@@ -314,6 +327,7 @@
     "compatibility": "项目提供 macOS Release；请以当前版本的系统要求为准",
     "permissions": "本地播放不需要额外敏感权限；打开网络流或扩展时，请确认来源。",
     "icon": "assets/icons/iina.png",
+    "webIcon": "assets/web-icons/iina-7919b5e38a93.webp",
     "featured": false,
     "sortOrder": 15
   },
@@ -335,6 +349,7 @@
     "compatibility": "项目提供 macOS Release；请以当前版本的系统要求为准",
     "permissions": "仅处理你选定的本地媒体文件；转码前留意输出位置与文件覆盖设置。",
     "icon": "assets/icons/handbrake-256.png",
+    "webIcon": "assets/web-icons/handbrake-0329505e41b1.webp",
     "featured": false,
     "sortOrder": 16
   },
@@ -355,6 +370,7 @@
     "compatibility": "官方提供 Apple Silicon 与 Intel 安装包；macOS 27 实测。按项目说明准备 yt-dlp 等组件，当前 Mac 版未签名。",
     "permissions": "读取 Chrome Cookies 需访问其应用数据；macOS 27 可在“文件与文件夹”中为 YTDownloader 开启 Google Chrome 权限。",
     "icon": "assets/icons/ytdownloader.png",
+    "webIcon": "assets/web-icons/ytdownloader-8acee559582b.webp",
     "preview": {
       "image": "https://github.com/user-attachments/assets/89d484b0-9413-416c-9c3b-e322f6d93ca8",
       "source": "https://github.com/aandrew-me/ytDownloader"
@@ -422,6 +438,7 @@
     "compatibility": "macOS 原生应用；请以项目官网与当前版本要求为准",
     "permissions": "仅处理拖入或选择的图片；建议保留原文件以便回退。",
     "icon": "assets/icons/imageoptim.png",
+    "webIcon": "assets/web-icons/imageoptim-ebd8b32f5d0c.webp",
     "featured": false,
     "sortOrder": 19
   },
@@ -443,6 +460,7 @@
     "compatibility": "v0.2.30 · Apple Silicon · macOS 26.0 及以上。应用采用临时签名，未经 Apple 公证。",
     "permissions": "转换在本机完成，只处理你选择的文件。视频输入需本地 FFmpeg 和 ffprobe，可在“帮助 → 视频依赖”中检查或安装。",
     "icon": "assets/icons/any2webp.png",
+    "webIcon": "assets/web-icons/any2webp-7c0ae5aefb84.webp",
     "featured": false,
     "sortOrder": 111
   },
@@ -464,6 +482,7 @@
     "compatibility": "项目提供 macOS 下载；请以官网当前系统要求为准",
     "permissions": "常规创作软件；导入来自陌生来源的资源包和脚本前请先确认来源。",
     "icon": "assets/icons/krita.png",
+    "webIcon": "assets/web-icons/krita-648b778b628d.webp",
     "featured": false,
     "sortOrder": 20
   },
@@ -486,6 +505,7 @@
     "permissions": "为移动和调整其他应用窗口，需要“辅助功能”权限。",
     "permissionKey": "accessibility",
     "icon": "assets/icons/rectangle.png",
+    "webIcon": "assets/web-icons/rectangle-45535697c33f.webp",
     "featured": false,
     "sortOrder": 21
   },
@@ -508,6 +528,7 @@
     "permissions": "为管理其他应用窗口，需要“辅助功能”权限。",
     "permissionKey": "accessibility",
     "icon": "assets/icons/aerospace.png",
+    "webIcon": "assets/web-icons/aerospace-4109340370dc.webp",
     "featured": false,
     "sortOrder": 22
   },
@@ -529,6 +550,7 @@
     "compatibility": "macOS 14 及以上",
     "permissions": "会保存剪贴板历史；不要复制密码、密钥等不应留存的敏感内容。",
     "icon": "assets/icons/maccy.png",
+    "webIcon": "assets/web-icons/maccy-99fed7d10478.webp",
     "featured": false,
     "sortOrder": 23
   },
@@ -550,6 +572,7 @@
     "permissions": "需要“输入监控”权限并安装系统扩展，才可重映射键盘输入。",
     "permissionKey": "inputMonitoring",
     "icon": "assets/icons/karabiner-elements.png",
+    "webIcon": "assets/web-icons/karabiner-elements-9b13f0869c1f.webp",
     "featured": false,
     "sortOrder": 24
   },
@@ -570,6 +593,7 @@
     "compatibility": "项目提供 macOS 下载；请以官网当前版本说明为准",
     "permissions": "扫描与删除前请逐项复核结果；任何重复项都可能有不同的业务用途。",
     "icon": "assets/icons/dupeguru.png",
+    "webIcon": "assets/web-icons/dupeguru-fbff257ee447.webp",
     "featured": false,
     "sortOrder": 25
   },
@@ -590,6 +614,7 @@
     "compatibility": "2.x 数据库版为 Beta；旧 Markdown / Org 文件库已移至 Logseq OG。迁移前备份。",
     "permissions": "常规笔记软件；使用同步、插件或外部服务前，请先阅读其数据与权限说明。",
     "icon": "assets/icons/logseq.png",
+    "webIcon": "assets/web-icons/logseq-9db4f81b0de3.webp",
     "featured": false,
     "sortOrder": 26
   },
@@ -633,6 +658,7 @@
     "permissions": "录制屏幕时需要系统的“屏幕录制”权限；仅按需授予摄像头与麦克风权限。",
     "permissionKey": "screenRecording",
     "icon": "assets/icons/obs-studio.png",
+    "webIcon": "assets/web-icons/obs-studio-a9fbd4636aac.webp",
     "featured": false,
     "sortOrder": 28
   },
@@ -696,6 +722,7 @@
     "compatibility": "请以项目当前 Release 与 macOS 系统要求为准",
     "permissions": "磁盘分析与清理可能需要额外文件访问；删除前应逐项确认结果。",
     "icon": "assets/icons/mangodisk.png",
+    "webIcon": "assets/web-icons/mangodisk-8b68d71430d7.webp",
     "featured": false,
     "sortOrder": 31
   },
@@ -717,6 +744,7 @@
     "compatibility": "项目 Release 提供 macOS 安装包",
     "permissions": "常规阅读器；订阅源会按你的选择联网更新。",
     "icon": "assets/icons/netnewswire.png",
+    "webIcon": "assets/web-icons/netnewswire-e2a4f0b9f26b.webp",
     "featured": false,
     "sortOrder": 32
   },
@@ -738,6 +766,7 @@
     "compatibility": "当前 macOS Release 提供 Apple Silicon、Intel 与 Universal 安装包",
     "permissions": "常规文档工具；连接云端工作区前请确认同步与共享范围。",
     "icon": "assets/icons/appflowy.png",
+    "webIcon": "assets/web-icons/appflowy-dae9beddd4cc.webp",
     "featured": false,
     "sortOrder": 33
   },
@@ -780,6 +809,7 @@
     "compatibility": "项目 Release 提供 macOS 安装包",
     "permissions": "仅访问你指定的笔记文件夹；同步服务由你自行配置。",
     "icon": "assets/icons/qownnotes.png",
+    "webIcon": "assets/web-icons/qownnotes-047db2848c7a.webp",
     "featured": false,
     "sortOrder": 35
   },
@@ -801,6 +831,7 @@
     "compatibility": "Release 提供 Apple Silicon 与 Intel 的 macOS 安装包",
     "permissions": "本地阅读器；导入和同步的书籍与笔记由你选择。",
     "icon": "assets/icons/koodo-reader.png",
+    "webIcon": "assets/web-icons/koodo-reader-1e68d94ad208.webp",
     "featured": false,
     "sortOrder": 36
   },
@@ -822,6 +853,7 @@
     "compatibility": "当前 5.6.2 官方 Mac 安装包仅提供 Apple Silicon 版；系统要求请核对下载页，Intel 用户需查找旧版。",
     "permissions": "只会处理导入的照片目录；建议先保留原始文件备份。",
     "icon": "assets/icons/darktable.png",
+    "webIcon": "assets/web-icons/darktable-fc5439e69af7.webp",
     "featured": false,
     "sortOrder": 37
   },
@@ -843,6 +875,7 @@
     "compatibility": "当前 macOS 发行包为 Universal ZIP；安装前请核对下载页的系统版本要求。",
     "permissions": "只读取你导入的照片；建议保留原片和输出文件的独立目录。",
     "icon": "assets/icons/rawtherapee.png",
+    "webIcon": "assets/web-icons/rawtherapee-1ace103e6291.webp",
     "featured": false,
     "sortOrder": 38
   },
@@ -864,6 +897,7 @@
     "permissions": "需要“辅助功能”权限以读取和排列其他应用的窗口。",
     "permissionKey": "accessibility",
     "icon": "assets/icons/amethyst.png",
+    "webIcon": "assets/web-icons/amethyst-54e903553af8.webp",
     "featured": false,
     "sortOrder": 39
   },
@@ -885,6 +919,7 @@
     "compatibility": "稳定版 2.1 仅支持 macOS 26；3.x 测试版需 macOS 27。旧系统请在 Releases 中查找适配版本。",
     "permissions": "菜单栏管理功能可能按系统版本请求辅助功能等权限。",
     "icon": "assets/icons/thaw.png",
+    "webIcon": "assets/web-icons/thaw-6ae9feb62a84.webp",
     "featured": false,
     "sortOrder": 40
   },
@@ -907,6 +942,7 @@
     "permissions": "需要“辅助功能”权限，以应用输入设备相关设置。",
     "permissionKey": "accessibility",
     "icon": "assets/icons/linearmouse.png",
+    "webIcon": "assets/web-icons/linearmouse-42a5e518c082.webp",
     "featured": false,
     "sortOrder": 41
   },
@@ -928,6 +964,7 @@
     "compatibility": "macOS 10.13 及以上",
     "permissions": "会安装音频驱动；录音时还可能需要按系统提示授权麦克风。",
     "icon": "assets/icons/background-music.png",
+    "webIcon": "assets/web-icons/background-music-a18bda94dae2.webp",
     "featured": false,
     "sortOrder": 42
   },
@@ -970,6 +1007,7 @@
     "compatibility": "macOS 10.15 及以上",
     "permissions": "读取本机应用信息以检查更新；更新仍由你确认。",
     "icon": "assets/icons/latest.png",
+    "webIcon": "assets/web-icons/latest-90184e63af52.webp",
     "featured": false,
     "sortOrder": 44
   },
@@ -1012,6 +1050,7 @@
     "compatibility": "macOS 11 及以上",
     "permissions": "只访问你通过 USB 连接并授权的设备与选择的本地文件。",
     "icon": "assets/icons/openmtp.png",
+    "webIcon": "assets/web-icons/openmtp-ded5bcf6d718.webp",
     "featured": false,
     "sortOrder": 46
   },
@@ -1032,6 +1071,7 @@
     "compatibility": "v1.9.0：macOS 14 及以上 · Apple Silicon；Intel Mac 需使用旧版 v1.4.5。",
     "permissions": "挂载需管理员认证。默认后端依赖 MacFUSE 与 ntfs-3g；可选 FSKit 后端需 macOS 15.4 及以上。写入前请备份重要数据。",
     "icon": "assets/icons/nigate.png",
+    "webIcon": "assets/web-icons/nigate-90ed06197a9a.webp",
     "featured": false,
     "sortOrder": 110
   },
@@ -1073,6 +1113,7 @@
     "compatibility": "Release 提供 Apple Silicon 与 Intel 的 macOS 安装包",
     "permissions": "需要读取你选定的备份源和写入备份目的地；首次使用应先做一次恢复演练。",
     "icon": "assets/icons/kopia.png",
+    "webIcon": "assets/web-icons/kopia-1556f9a08e92.webp",
     "featured": false,
     "sortOrder": 47
   },
@@ -1094,6 +1135,7 @@
     "compatibility": "官方 macOS 发行包为命令行程序压缩包，通过浏览器界面配置；请按芯片选择版本。",
     "permissions": "同步范围由你选择；请为每个共享文件夹核对设备与版本保留设置。",
     "icon": "assets/icons/syncthing.png",
+    "webIcon": "assets/web-icons/syncthing-3f51885b5dd3.webp",
     "featured": false,
     "sortOrder": 48
   },
@@ -1115,6 +1157,7 @@
     "compatibility": "Release 提供 Apple Silicon 与 Intel 的 macOS 安装包",
     "permissions": "需访问你选定的保险库与同步目录；请妥善保存恢复密钥和密码。",
     "icon": "assets/icons/cryptomator.png",
+    "webIcon": "assets/web-icons/cryptomator-8f58a4a1a118.webp",
     "featured": false,
     "sortOrder": 49
   },
@@ -1136,6 +1179,7 @@
     "compatibility": "项目 Release 提供 macOS 安装包；请以当前版本系统要求为准",
     "permissions": "会安装网络过滤系统扩展并请求管理员授权；安装前阅读项目说明。",
     "icon": "assets/icons/lulu.png",
+    "webIcon": "assets/web-icons/lulu-cacf1e5982a2.webp",
     "featured": false,
     "sortOrder": 50
   },
@@ -1261,6 +1305,7 @@
     "compatibility": "项目 Release 提供 Apple Silicon 与 Intel 的 macOS .dmg 安装包",
     "permissions": "可选同步服务会上传你主动同步的牌组与媒体；敏感资料请先了解同步设置。",
     "icon": "assets/icons/anki.png",
+    "webIcon": "assets/web-icons/anki-74ff348511ef.webp",
     "featured": false,
     "sortOrder": 56
   },
@@ -1282,6 +1327,7 @@
     "compatibility": "项目 Release 提供 Universal、Apple Silicon 与 Intel 的 macOS .dmg 安装包",
     "permissions": "本地使用无需账户；如连接第三方任务服务，请按需授权。",
     "icon": "assets/icons/super-productivity.png",
+    "webIcon": "assets/web-icons/super-productivity-ac251408f39c.webp",
     "featured": false,
     "sortOrder": 57
   },
@@ -1303,6 +1349,7 @@
     "compatibility": "macOS 13 及以上",
     "permissions": "连接数据库前请确认主机、账号与网络范围，只使用受信任的连接配置。",
     "icon": "assets/icons/tablepro.png",
+    "webIcon": "assets/web-icons/tablepro-c90e32ce19fd.webp",
     "featured": false,
     "sortOrder": 58
   },
@@ -1324,6 +1371,7 @@
     "compatibility": "项目 Release 提供 Apple Silicon 与 Intel 的 macOS 安装包",
     "permissions": "录制屏幕需要 macOS 的屏幕录制权限；录音时按需授予麦克风权限。",
     "icon": "assets/icons/kap.png",
+    "webIcon": "assets/web-icons/kap-154c712e558e.webp",
     "featured": false,
     "sortOrder": 59
   },
@@ -1428,6 +1476,7 @@
     "compatibility": "官网提供 macOS 安装包；连接协议与服务端兼容性以官方说明为准",
     "permissions": "会保存你选择的服务器书签与凭据；使用密钥或系统钥匙串并保护好访问令牌。",
     "icon": "assets/icons/cyberduck.png",
+    "webIcon": "assets/web-icons/cyberduck-d95a2119a18d.webp",
     "featured": false,
     "sortOrder": 64
   },
@@ -1449,6 +1498,7 @@
     "compatibility": "macOS 15 及以上",
     "permissions": "需要“屏幕与系统音频录制”权限，以捕获和调节各应用的声音。",
     "icon": "assets/icons/finetune.png",
+    "webIcon": "assets/web-icons/finetune-d61a1660f2ca.webp",
     "featured": false,
     "sortOrder": 65
   },
@@ -1470,6 +1520,7 @@
     "compatibility": "项目 Release 提供 macOS .dmg 安装包；开关可用性取决于系统版本",
     "permissions": "少数功能会调用系统服务或要求授权；只启用自己理解的项目。",
     "icon": "assets/icons/onlyswitch.png",
+    "webIcon": "assets/web-icons/onlyswitch-a3d0af319a51.webp",
     "featured": false,
     "sortOrder": 66
   },
@@ -1491,6 +1542,7 @@
     "compatibility": "项目 Release 提供 macOS 压缩包；请以发布页系统要求为准",
     "permissions": "读取进程与连接信息；在受管理设备上请先遵循组织的安全规则。",
     "icon": "assets/icons/sloth.png",
+    "webIcon": "assets/web-icons/sloth-166cabdca680.webp",
     "featured": false,
     "sortOrder": 67
   },
@@ -1533,6 +1585,7 @@
     "compatibility": "项目 Release 提供 Apple Silicon 与 Intel 的 macOS 安装包",
     "permissions": "可访问你添加的本地仓库和已登录 GitHub 账号；提交前仍应检查变更内容。",
     "icon": "assets/icons/github-desktop.png",
+    "webIcon": "assets/web-icons/github-desktop-5e9da6f01eca.webp",
     "featured": false,
     "sortOrder": 69
   },
@@ -1554,6 +1607,7 @@
     "compatibility": "macOS 12 及以上",
     "permissions": "扩展可访问项目文件与网络；只安装可信扩展并查看其权限说明。",
     "icon": "assets/icons/vscodium.png",
+    "webIcon": "assets/web-icons/vscodium-e6a10c3cace8.webp",
     "featured": false,
     "sortOrder": 70
   },
@@ -1616,6 +1670,7 @@
     "compatibility": "当前仍在开发中；官方暂不建议用于生产工作，请按发布页确认系统要求。",
     "permissions": "只访问你打开的项目文件；语言服务与插件的额外访问范围需单独确认。",
     "icon": "assets/icons/codeedit.png",
+    "webIcon": "assets/web-icons/codeedit-7ec96598b3f3.webp",
     "featured": false,
     "sortOrder": 73
   },
@@ -1658,6 +1713,7 @@
     "compatibility": "官方提供 macOS Universal 安装包；兼容性以当前 VideoLAN 发布页为准",
     "permissions": "播放本地文件和网络流；只打开可信的网络地址与播放列表。",
     "icon": "assets/icons/vlc.svg",
+    "webIcon": "assets/web-icons/vlc-7d5daba1e057.webp",
     "featured": false,
     "sortOrder": 75
   },
@@ -1678,6 +1734,7 @@
     "compatibility": "项目 Release 提供 Apple Silicon 与 Intel 的 macOS .dmg 安装包",
     "permissions": "处理你选择的媒体与字幕文件；语音识别、翻译等在线功能按实际使用授权。",
     "icon": "assets/icons/subtitle-edit.png",
+    "webIcon": "assets/web-icons/subtitle-edit-caa2f5c40410.webp",
     "featured": false,
     "sortOrder": 76
   },
@@ -1698,6 +1755,7 @@
     "compatibility": "项目 Release 提供 macOS 压缩包；请以发布页系统要求为准",
     "permissions": "仅修改你选定的媒体文件；操作前保留原始文件副本。",
     "icon": "assets/icons/subler.png",
+    "webIcon": "assets/web-icons/subler-511757fa5a67.webp",
     "featured": false,
     "sortOrder": 77
   },
@@ -1781,6 +1839,7 @@
     "compatibility": "官方提供 macOS .dmg 安装包；请在下载页确认当前系统要求",
     "permissions": "摄像头、麦克风、定位和通知等由访问的网站按需请求；只向可信站点授予。",
     "icon": "assets/icons/firefox.png",
+    "webIcon": "assets/web-icons/firefox-74aa126cb9e6.webp",
     "featured": false,
     "sortOrder": 81
   },
@@ -1906,6 +1965,7 @@
     "permissions": "需要“辅助功能”权限，无需屏幕录制或输入监控。发行包自签名，未经 Apple 公证。",
     "permissionKey": "accessibility",
     "icon": "assets/icons/layoutkeeper.png",
+    "webIcon": "assets/web-icons/layoutkeeper-4ce6653bcd9b.webp",
     "featured": false,
     "sortOrder": 87
   },
@@ -1926,6 +1986,7 @@
     "compatibility": "macOS 14 及以上；通过 Homebrew 从源码安装需 Xcode 16 及以上。这里收录免费开源 CLI；另行分发的桌面应用不是开源软件，部分功能付费。",
     "permissions": "诊断会访问网络；部分 Wi-Fi 名称、过滤状态和预算信息依赖另装桌面应用及定位授权。更改系统设置的命令可能需确认或管理员授权。",
     "icon": "assets/icons/kilobat-cli.png",
+    "webIcon": "assets/web-icons/kilobat-cli-3bf7b25a04b7.webp",
     "featured": false,
     "sortOrder": 88
   },
@@ -1955,6 +2016,7 @@
       "level": "verified"
     },
     "icon": "assets/icons/mpv.png",
+    "webIcon": "assets/web-icons/mpv-c7f464247326.webp",
     "featured": false,
     "sortOrder": 89
   },
@@ -2012,6 +2074,7 @@
       "level": "verified"
     },
     "icon": "assets/icons/cog.png",
+    "webIcon": "assets/web-icons/cog-a5cfcb18ea95.webp",
     "featured": false,
     "sortOrder": 91
   },
@@ -2243,6 +2306,7 @@
       "level": "verified"
     },
     "icon": "assets/icons/floorp.png",
+    "webIcon": "assets/web-icons/floorp-e35ab3bc8934.webp",
     "featured": false,
     "sortOrder": 99
   },
@@ -2271,6 +2335,7 @@
       "level": "verified"
     },
     "icon": "assets/icons/waterfox.png",
+    "webIcon": "assets/web-icons/waterfox-0b6076ef3e25.webp",
     "featured": false,
     "sortOrder": 100
   },
@@ -2300,6 +2365,7 @@
       "level": "verified"
     },
     "icon": "assets/icons/helium.png",
+    "webIcon": "assets/web-icons/helium-d3266b7f808f.webp",
     "featured": false,
     "sortOrder": 101
   },
@@ -2359,6 +2425,7 @@
       "level": "verified"
     },
     "icon": "assets/icons/openscreen.png",
+    "webIcon": "assets/web-icons/openscreen-31d1f9213fe2.webp",
     "featured": false,
     "sortOrder": 103
   },
@@ -2480,6 +2547,7 @@
       "level": "verified"
     },
     "icon": "assets/icons/macpacker.png",
+    "webIcon": "assets/web-icons/macpacker-767dce3d4e1e.webp",
     "featured": false,
     "sortOrder": 107
   },
@@ -2546,6 +2614,7 @@
       "level": "tested"
     },
     "icon": "assets/icons/macrar.png",
+    "webIcon": "assets/web-icons/macrar-d67a454f931b.webp",
     "featured": false,
     "sortOrder": 109
   },
@@ -2584,6 +2653,7 @@
       }
     },
     "icon": "assets/icons/orkas.png",
+    "webIcon": "assets/web-icons/orkas-ff6fdac2f617.webp",
     "featured": false,
     "sortOrder": 113
   }

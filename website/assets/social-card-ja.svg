@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" xml:lang="ja" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title description">
+  <defs>
+    <style>
+      @font-face { font-family: "Inter Site"; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Noto Sans SC Site"; src: url("fonts/NotoSansSC-subset.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Noto Sans JP Site"; src: url("fonts/NotoSansJP-subset.woff2") format("woff2"); font-weight: 100 900; }
+    </style>
+  </defs>
+  <title id="title">Macを、もっと使いやすく。</title>
+  <desc id="description">無料で使えるオープンソースのMacアプリ</desc>
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="1152" height="582" rx="32" fill="#F4F8FF"/>
+  <circle cx="1043" cy="110" r="174" fill="#E7F1FF"/>
+  <circle cx="1148" cy="592" r="148" fill="#FFF1DE"/>
+  <g transform="translate(64 62) scale(.8)">
+    <circle cx="18" cy="25" r="8" fill="#F59B45"/>
+    <path d="M18 46v26" stroke="#1769E0" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="60" cy="56" r="21" stroke="#1769E0" stroke-width="14"/>
+  </g>
+  <text x="160" y="107" fill="#1769E0" font-family="Inter Site, Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="1.5">MACBETTER</text>
+  <path d="M76 337h785" stroke="#F59B45" stroke-width="16" stroke-linecap="round"/>
+  <text x="66" y="309" fill="#172B46" font-family="Inter Site, Noto Sans JP Site, sans-serif" font-size="74" font-weight="800" letter-spacing="-2">Macを、もっと使いやすく。</text>
+  <text x="72" y="406" fill="#60718A" font-family="Inter Site, Noto Sans JP Site, sans-serif" font-size="27" font-weight="500">無料で使えるオープンソースのMacアプリ</text>
+  <text x="74" y="530" fill="#1769E0" font-family="Inter Site, Inter, sans-serif" font-size="24" font-weight="650">ixiehao.github.io/MacBetter</text>
+  <text x="74" y="568" fill="#60718A" font-family="Inter Site, Inter, Noto Sans JP Site, Noto Sans JP, Noto Sans SC Site, Noto Sans SC, sans-serif" font-size="18">English · 中文 · 日本語</text>
+</svg>

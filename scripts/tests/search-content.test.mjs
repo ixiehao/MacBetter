@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseHTML } from "linkedom";
 import { readCatalogMetadata } from "../catalog-content.mjs";
-import { canonicalForLanguage, languageFromURL, languagePages, markdownPages } from "../../website/seo.js";
+import { canonicalForLanguage, languageFromURL, languagePages, markdownPages, socialCardForLanguage } from "../../website/seo.js";
 import { indexNowPayload } from "../submit-indexnow.mjs";
 
 const root = new URL("../../website/", import.meta.url);
@@ -19,6 +19,18 @@ for (const language of Object.keys(languagePages)) {
     assert.equal(document.querySelector('meta[name="description"]').getAttribute("content"), copy[language].pageDescription);
     assert.equal(document.querySelector('link[rel="canonical"]').getAttribute("href"), canonical);
     assert.equal(document.querySelector('meta[property="og:url"]').getAttribute("content"), canonical);
+    const shareURL = new URL(socialCardForLanguage(language));
+    assert.equal(shareURL.pathname, `/MacBetter/assets/social-card${language === "en" ? "" : `-${language}`}.png`);
+    const share = readFileSync(new URL(`assets/${shareURL.pathname.split("/").at(-1)}`, root));
+    assert.equal(share.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+    assert.equal(share.readUInt32BE(16), 1200);
+    assert.equal(share.readUInt32BE(20), 630);
+    for (const [selector, value] of [
+      ['meta[property="og:image"]', shareURL.href], ['meta[name="twitter:image"]', shareURL.href],
+      ['meta[property="og:image:type"]', "image/png"], ['meta[property="og:image:width"]', "1200"],
+      ['meta[property="og:image:height"]', "630"], ['meta[property="og:image:alt"]', copy[language].pageTitle],
+      ['meta[name="twitter:image:alt"]', copy[language].pageTitle]
+    ]) assert.equal(document.querySelector(selector).getAttribute("content"), value);
     assert.equal(document.querySelectorAll("#app-grid > .app-card").length, apps.length);
     const version = document.querySelector("[data-desktop-version]").textContent.slice(1);
     for (const architecture of ["arm64", "x86_64"]) {
@@ -34,6 +46,11 @@ for (const language of Object.keys(languagePages)) {
     for (const app of apps) {
       const card = document.getElementById(`app-${app.id}`);
       assert.ok(names.has(app.name));
+      const icon = card.querySelector("img.app-icon");
+      assert.equal(icon.getAttribute("src"), app.webIcon ?? app.icon);
+      assert.equal(icon.getAttribute("loading"), "lazy");
+      assert.equal(icon.getAttribute("width"), "52");
+      assert.equal(icon.getAttribute("height"), "52");
       assert.equal(card.querySelector(".card-summary").textContent, appCopy[language]?.[app.id]?.summary ?? app.summary);
       assert.equal(card.querySelector(".download-link").getAttribute("href"), app.download);
       assert.equal(card.dataset.chipSupport, app.architecture.support);

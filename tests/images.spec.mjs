@@ -1,0 +1,58 @@
+import { fileURLToPath } from "node:url";
+import { test, expect } from "./support/browser.mjs";
+import { apps, languages } from "./support/catalog.mjs";
+import { languagePages } from "../website/seo.js";
+
+const app = apps.find(entry => entry.id === "lumaview");
+const imageFixture = fileURLToPath(new URL("../website/assets/favicon-192.png", import.meta.url));
+
+for (const language of languages) {
+  for (const device of ["desktop", "phone"]) {
+    test.describe(`${language} ${device} image loading`, () => {
+      test.use(device === "phone"
+        ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }
+        : { viewport: { width: 1440, height: 900 } });
+
+      test("defers screenshots until the user requests one", async ({ page }) => {
+        const screenshots = [];
+        const icons = new Set();
+        page.on("request", request => {
+          if (request.resourceType() !== "image") return;
+          const url = new URL(request.url());
+          if (url.hostname !== "127.0.0.1") screenshots.push(request.url());
+          if (/\/assets\/(icons|web-icons)\//.test(url.pathname)) icons.add(url.pathname);
+        });
+        await page.goto(`./${languagePages[language]}`);
+        await expect(page.locator("html")).toHaveAttribute("data-catalog-ready", "true");
+        await expect.poll(() => page.locator(".site-header .wordmark-mark").evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+        expect(screenshots).toEqual([]);
+        expect(icons.size).toBeLessThan(apps.length);
+        await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content",
+          new RegExp(`/social-card${language === "en" ? "" : `-${language}`}\\.png\\?v=`));
+
+        const card = page.locator(`#app-${app.id}`);
+        const url = await card.getAttribute("data-preview-image");
+        await page.route(url, route => route.fulfill({ path: imageFixture, contentType: "image/png" }));
+        if (device === "phone") await card.locator(".preview-trigger").tap();
+        else await card.hover();
+        const preview = page.locator(device === "phone" ? "#app-preview-dialog" : ".app-preview");
+        await expect(preview.locator("img")).toBeVisible();
+        await expect.poll(() => preview.locator("img").evaluate(image => image.naturalWidth)).toBe(192);
+        expect(screenshots).toEqual([url]);
+        if (device === "phone") await preview.locator(".preview-close").tap();
+        else await page.mouse.move(0, 0);
+        await expect(preview).toBeHidden();
+      });
+    });
+  }
+}
+
+test("uses the retained original when an optimized icon fails", async ({ page }) => {
+  await page.route(`**/${app.webIcon}`, route => route.abort());
+  await page.goto("./");
+  const icon = page.locator(`#app-${app.id} .app-icon`);
+  await icon.scrollIntoViewIfNeeded();
+  await expect(icon).toHaveAttribute("src", app.icon);
+  await expect.poll(() => icon.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(icon).not.toHaveAttribute("data-icon-fallback", "true");
+});

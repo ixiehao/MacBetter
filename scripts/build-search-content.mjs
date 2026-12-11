@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { parseHTML } from "linkedom";
 import { renderStaticCatalog } from "./catalog-content.mjs";
 import { desktopCatalog } from "./desktop-catalog.mjs";
-import { canonicalForLanguage, publicSiteURL, languagePages, markdownPages, schemaForCatalog } from "../website/seo.js";
+import { canonicalForLanguage, publicSiteURL, languagePages, markdownPages, schemaForCatalog, socialCardForLanguage } from "../website/seo.js";
 
 const website = new URL("../website/", import.meta.url);
 const template = readFileSync(new URL("templates/index.html", import.meta.url), "utf8");
@@ -55,7 +55,9 @@ for (const language of Object.keys(languagePages)) {
     'meta[name="description"]': t("pageDescription"),
     'meta[property="og:url"]': canonical,
     'meta[property="og:site_name"]': t("communityHeading"),
-    'meta[property="og:locale"]': { en: "en_US", zh: "zh_CN", ja: "ja_JP" }[language]
+    'meta[property="og:locale"]': { en: "en_US", zh: "zh_CN", ja: "ja_JP" }[language],
+    'meta[property="og:image"]': socialCardForLanguage(language),
+    'meta[name="twitter:image"]': socialCardForLanguage(language)
   };
   for (const selector of ['meta[property="og:title"]', 'meta[property="og:image:alt"]', 'meta[name="twitter:title"]', 'meta[name="twitter:image:alt"]']) metadata[selector] = t("pageTitle");
   for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) metadata[selector] = t("pageDescription");

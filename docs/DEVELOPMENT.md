@@ -89,6 +89,8 @@ npm run test:layout
 
 软件图标统一保存在 `website/assets/icons/`，目录数据使用本站相对路径。优先采用官方原始 SVG 或 128–256 像素 PNG，不重绘第三方标志；避免用开发者照片代替软件图标。保留原图字节，在 `SOURCES.md` 与 `sources.json` 同步记录来源、权利说明和 SHA-256；保留的旧素材若缺少原图地址，要如实标记。
 
+较大的原图可另导出网页小图到 `website/assets/web-icons/`，在条目中填写 `webIcon`。按卡片最大 52 CSS 像素的两倍缩到长边 104 像素，保持比例和 ICC 色彩配置，例如用 `cwebp -lossless -m 6 -metadata icc -resize 104 0` 处理宽边较长的 PNG。替换原图时同步更新小图，文件名使用条目 ID 加小图 SHA-256 的前 12 位。
+
 新增或替换图标时运行 `node scripts/check-icons.mjs`，再检查浏览器实际解码成功（`naturalWidth > 0`、没有 `data-icon-fallback`）。HTTP 200 不代表图片有效或允许跨站显示，应留意 `Cross-Origin-Resource-Policy`。加载失败时使用本站通用图标兜底；兜底不替代修复真实素材。
 
 Pages 工作流在上传站点前自动执行图标、脚本、三语文案和浏览器布局检查；任一项失败都不会发布。

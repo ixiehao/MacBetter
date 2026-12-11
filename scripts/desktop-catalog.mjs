@@ -15,7 +15,7 @@ export function desktopCatalog(catalog) {
       id,
       names: Object.fromEntries(languages.map(language => [language, copy[language].category[id]])),
     })),
-    apps: [...catalog].sort((a, b) => a.sortOrder - b.sortOrder).map(app => ({
+    apps: [...catalog].sort((a, b) => a.sortOrder - b.sortOrder).map(({ webIcon, ...app }) => ({
       ...app,
       iconHash: hashes.get(app.id),
       translations: Object.fromEntries(languages.map(language => [

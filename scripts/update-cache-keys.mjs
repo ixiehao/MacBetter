@@ -25,6 +25,7 @@ function update(file, transform) {
 }
 
 update("styles.css", source => source.replace(/url\((["'])([^"']+)\1\)/g, (_, quote, url) => `url(${quote}${version(url)}${quote})`));
+update("seo.js", source => source.replace(/"(assets\/social-card(?:-zh|-ja)?\.png(?:\?v=[^"]+)?)"/g, (_, url) => `"${version(url)}"`));
 update("app.js", source => source
   .replace(/from "\.\/seo\.js(?:\?v=[^"]+)?"/, `from "./seo.js?v=${digest("seo.js")}"`)
   .replace(/assets\/tabler-icons\.svg(?:\?v=[^"#]+)?#/g, `assets/tabler-icons.svg?v=${digest("assets/tabler-icons.svg")}#`)

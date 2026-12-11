@@ -11,6 +11,7 @@ const records = JSON.parse(readFileSync(resolve(iconRoot, "sources.json"), "utf8
 const sources = new Map(records.map(record => [record.id, record]));
 assert.equal(sources.size, records.length, "Duplicate icon source IDs");
 assert.equal(sources.size, apps.length, "Source record count must match the catalog");
+let optimized = 0;
 
 for (const app of apps) {
   const url = new URL(app.icon, "https://macbetter.invalid/");
@@ -36,5 +37,28 @@ for (const app of apps) {
   } else {
     assert(path.endsWith(".jpg") && bytes[0] === 0xff && bytes[1] === 0xd8, `${app.id}: unsupported image`);
   }
+  if (app.webIcon) {
+    const prefix = `assets/web-icons/${app.id}-`;
+    assert(app.webIcon.startsWith(prefix) && /^[0-9a-f]{12}\.webp$/.test(app.webIcon.slice(prefix.length)), `${app.id}: invalid web icon path`);
+    const web = readFileSync(resolve(website, app.webIcon));
+    const hash = createHash("sha256").update(web).digest("hex").slice(0, 12);
+    assert.equal(app.webIcon, `${prefix}${hash}.webp`, `${app.id}: stale web icon hash`);
+    assert(web.length < bytes.length, `${app.id}: web icon is larger than the original`);
+    assert.equal(web.toString("ascii", 0, 4), "RIFF", `${app.id}: invalid web icon container`);
+    assert.equal(web.toString("ascii", 8, 12), "WEBP", `${app.id}: invalid web icon type`);
+    let dimensions;
+    for (let offset = 12; offset + 8 <= web.length;) {
+      const length = web.readUInt32LE(offset + 4);
+      if (offset + 8 + length > web.length) break;
+      if (web.toString("ascii", offset, offset + 4) === "VP8L" && length >= 5 && web[offset + 8] === 0x2f) {
+        const packed = web.readUInt32LE(offset + 9);
+        dimensions = [(packed & 0x3fff) + 1, ((packed >>> 14) & 0x3fff) + 1];
+        break;
+      }
+      offset += 8 + length + (length % 2);
+    }
+    assert(dimensions?.every(size => size <= 104), `${app.id}: expected lossless WebP at 104 px or smaller`);
+    optimized += 1;
+  }
 }
-console.log(`${apps.length} icons checked: all local, all source hashes match.`);
+console.log(`${apps.length} source icons and ${optimized} optimized web icons checked.`);
