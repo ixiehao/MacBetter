@@ -676,6 +676,18 @@
 - 权限与说明: 需要“辅助功能”权限以读取与切换窗口。
 - [项目主页](https://alt-tab.app/) · [源代码](https://github.com/lwouis/alt-tab-macos) · [下载](https://github.com/lwouis/alt-tab-macos/releases)
 
+## Open Contexts
+
+按窗口标题或无声调拼音查找窗口，把同一任务的浏览器、编辑器和聊天窗口分组切换。
+
+- 分类: 窗口与启动
+- 许可证: Apache-2.0
+- 已核对公开项目信息，未标记为 io 实测
+- 系统要求: macOS 13 及以上。上游尚未在 macOS 13 实机验证。公开安装包使用自签证书，未经 Apple 公证。
+- 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://github.com/zshnb/open-contexts/releases/tag/v0.9.0)
+- 权限与说明: 需要「辅助功能」权限来识别、搜索和切换窗口。分组保存在本机。
+- [项目主页](https://opencontexts.app/) · [源代码](https://github.com/zshnb/open-contexts) · [下载](https://github.com/zshnb/open-contexts/releases/latest)
+
 ## AeroSpace
 
 受 i3 启发的 macOS 平铺窗口管理器，用键盘快速编排工作区与窗口。
@@ -1299,6 +1311,18 @@
 - 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://github.com/XcodesOrg/XcodesApp/releases/tag/v4.2.0b42)
 - 权限与说明: 会管理 Xcode 文件与 Apple 开发者登录状态；只从官方源下载并妥善保护账号。
 - [项目主页](https://www.xcodes.app/) · [源代码](https://github.com/XcodesOrg/XcodesApp) · [下载](https://github.com/XcodesOrg/XcodesApp/releases)
+
+## Buildlume
+
+构建自己的 Xcode 项目与 Swift 软件包，管理签名资料，把测试构建导出为 IPA、DMG 或 ZIP。
+
+- 分类: 开发工具
+- 许可证: MIT
+- 已核对公开项目信息，未标记为 io 实测
+- 系统要求: macOS 13 及以上，需安装完整版 Xcode。公开安装包采用 ad-hoc 签名，未经 Apple 公证。
+- 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://github.com/YamBN/Buildlume/releases/tag/v1.10.0)
+- 权限与说明: 访问所选项目和输出目录及本机签名资料。iCloud Drive 和 GitHub 集成可选，启用时会连接相应服务。
+- [项目主页](https://yambn.github.io/Buildlume/) · [源代码](https://github.com/YamBN/Buildlume) · [下载](https://github.com/YamBN/Buildlume/releases/latest)
 
 ## Alacritty
 

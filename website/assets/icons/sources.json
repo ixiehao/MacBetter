@@ -1273,6 +1273,30 @@
       "sha256": "6e3bb926ba6c3921d56f28b2140fcba5a803c427e87293625ed848d0c09e616e",
       "bytes": 44013,
       "checkedAt": "2026-12-09"
+    },
+    {
+      "id": "open-contexts",
+      "name": "Open Contexts",
+      "file": "assets/icons/open-contexts.png",
+      "kind": "official-project-asset",
+      "source": "https://raw.githubusercontent.com/zshnb/open-contexts/v0.9.0/assets/AppIcon.png",
+      "sourcePage": "https://github.com/zshnb/open-contexts/blob/v0.9.0/assets/AppIcon.png",
+      "note": "Official 128px app icon from v0.9.0, retained unchanged.",
+      "sha256": "0df46629ebb039a4f63d592cc840de43e67daacb0dc76a1e1725f3b94abe67c7",
+      "bytes": 18263,
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "id": "buildlume",
+      "name": "Buildlume",
+      "file": "assets/icons/buildlume.png",
+      "kind": "official-project-asset",
+      "source": "https://raw.githubusercontent.com/YamBN/Buildlume/v1.10.0/Buildlume/Buildlume/Resources/Assets.xcassets/AppIcon.appiconset/icon_128.png",
+      "sourcePage": "https://github.com/YamBN/Buildlume/blob/v1.10.0/Buildlume/Buildlume/Resources/Assets.xcassets/AppIcon.appiconset/icon_128.png",
+      "note": "Official 128px app icon from v1.10.0, retained unchanged.",
+      "sha256": "647b95c34e5c84701f1fa929d0aa87cc50396effd7e52dcedf9db75823635f43",
+      "bytes": 16491,
+      "checkedAt": "2026-12-23"
     }
   ]
 }

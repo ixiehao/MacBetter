@@ -31,7 +31,7 @@ const workflowOrder = {
   capture: ["macshot", "flameshot", "bettercapture", "kap", "openscreen", "obs-studio", "screenity"],
   browser: ["firefox", "waterfox", "floorp", "zen-browser", "brave", "helium", "netnewswire"],
   download: ["ab-download-manager", "gopeed", "aria2", "ytdownloader", "yt-dlp", "transmission", "qbittorrent", "cyberduck"],
-  launcher: ["launchpad-back", "loop", "rectangle", "layoutkeeper", "alt-tab", "aerospace", "amethyst", "hammerspoon"],
+  launcher: ["launchpad-back", "loop", "rectangle", "layoutkeeper", "alt-tab", "open-contexts", "aerospace", "amethyst", "hammerspoon"],
   menu: ["ice", "thaw", "stats", "monitorcontrol", "layoutkeeper", "linearmouse", "karabiner-elements", "maccy", "finetune", "background-music", "onlyswitch", "keeping-you-awake"],
   office: ["lumaview", "libreoffice", "onlyoffice", "thunderbird", "koodo-reader", "anki", "drawio-desktop"],
   notes: ["zettlr", "qownnotes", "joplin", "logseq", "appflowy"],
@@ -40,7 +40,7 @@ const workflowOrder = {
   files: ["macpacker", "peazip", "macrar", "localsend", "openmtp", "nigate", "ezntfs", "cyberduck", "syncthing", "kopia"],
   maintenance: ["puremac", "purge", "mangodisk", "dupeguru", "latest", "applite", "sloth"],
   privacy: ["signal", "keepassxc", "cryptomator", "lulu"],
-  efficiency: ["github-desktop", "vscodium", "zed", "codeedit", "xcodes", "alacritty", "dbeaver", "tablepro", "bruno", "kilobat-cli", "utm", "hammerspoon", "swiftbar"]
+  efficiency: ["github-desktop", "vscodium", "zed", "codeedit", "xcodes", "buildlume", "alacritty", "dbeaver", "tablepro", "bruno", "kilobat-cli", "utm", "hammerspoon", "swiftbar"]
 };
 const siteURL = "https://ixiehao.github.io/MacBetter/";
 const essentialAppIds = ["lumaview", "iina", "macshot", "ezntfs", "macrar", "firefox", "launchpad-back", "purge"];
@@ -424,6 +424,13 @@ const appCopy = {
     "background-music": { summary: "Control each app’s volume separately and optionally record system audio.", recommendation: "One loud app should not surprise you.", tags: ["Per-app volume", "System audio", "Recording"], permissions: "Installs an audio driver. Recording may also request Microphone permission.", compatibility: "macOS 10.13+" },
     "keeping-you-awake": {"summary": "Prevent your Mac from sleeping for a set time—handy for downloads, demos, and transfers.", "recommendation": "When you need it awake, keep it awake.", "tags": ["Stay awake","Menu bar","Timer"], "compatibility": "macOS 10.13+", "permissions": "Uses the system’s keep-awake function as needed, without reading personal files."},
     "latest": {"summary": "Check for and install updates for supported apps from the Mac App Store or apps using Sparkle.", "recommendation": "Check app updates without opening every app.", "tags": ["App updates","Checks","Lightweight"], "compatibility": "macOS 10.15+", "permissions": "Reads installed app information to check for updates. You confirm updates before they run."},
+    "open-contexts": {
+      summary: "Find windows by title or toneless pinyin and switch within saved groups that span multiple apps.",
+      recommendation: "Find the right window by typing its name.",
+      tags: ["Window switching", "Pinyin search", "Window groups"],
+      compatibility: "macOS 13 or later. Upstream has yet to verify macOS 13 on physical hardware. The release is self-signed and unnotarized.",
+      permissions: "Requires Accessibility access to discover, search, and switch windows. Groups are stored locally.",
+    },
     layoutkeeper: { summary: "Restore saved window layouts when you reconnect a monitor, with optional brightness sync and keep-awake modes.", recommendation: "Reconnect. Restore your windows.", tags: ["External display", "Window layout", "Stay awake"], compatibility: "macOS 14+ · Intel and Apple Silicon. Restoring windows across Spaces requires macOS 26+. Hardware brightness control needs Apple Silicon and a compatible DDC display.", permissions: "Requires Accessibility. No Screen Recording or Input Monitoring is needed. Release builds are self-signed, not notarized by Apple." },
     "localsend": {"summary": "Send files, text, and clipboard content directly over the local network, without a cloud relay.", "recommendation": "Send a file without uploading it first.", "tags": ["Local transfer","Cross-platform","No cloud"], "compatibility": "Official project releases include a macOS installer.", "permissions": "Uses local-network discovery and transfers. Accept only devices and files you recognize."},
     "openmtp": {"summary": "Browse, drag, and transfer files directly between a Mac and Android or other MTP devices.", "recommendation": "Move files between your Mac and Android with ease.", "tags": ["Android","MTP","File transfer"], "compatibility": "macOS 11+", "permissions": "Accesses the USB device you connect and authorize, and the local files you select."},
@@ -457,6 +464,13 @@ const appCopy = {
     "dbeaver": {"summary": "A universal database client for queries, schema browsing, and data import or export across many engines.", "recommendation": "One client for the databases you use.", "tags": ["Databases","SQL","Data management"], "compatibility": "Official releases include macOS DMG installers for Apple Silicon and Intel.", "permissions": "Stores database connections you create. Avoid saving privileged credentials on insecure networks."},
     "zed": {"summary": "A fast native code editor focused on collaboration, language tooling, and a fluid daily coding experience.", "recommendation": "Fast editing that keeps you in the flow.", "tags": ["Code editor","Collaboration","Native performance"], "compatibility": "Official releases include macOS DMG installers for Apple Silicon and Intel.", "permissions": "Projects, extensions, and collaboration may access files and the network. Check workspace and extension sources."},
     "codeedit": {"summary": "A native Mac code editor in development, with project browsing, syntax highlighting, a terminal, and Git integration.", "recommendation": "Try a native editor taking shape.", "tags": ["Code editor","Swift-native","Lightweight"], "compatibility": "Still in development; the project does not yet recommend it for production work. Check each release for macOS requirements.", "permissions": "Accesses project files you open. Review any extra access needed by language services or plugins."},
+    "buildlume": {
+      summary: "Build your own Xcode projects and Swift packages, manage signing assets, and export test builds as IPA, DMG, or ZIP.",
+      recommendation: "Package your own apps for device testing.",
+      tags: ["Xcode", "Build and export", "Code signing"],
+      compatibility: "macOS 13 or later with full Xcode. The release is ad-hoc signed and unnotarized.",
+      permissions: "Uses the project and output folders you select and local signing assets. Optional iCloud Drive and GitHub features contact those services when enabled.",
+    },
     "xcodes": {"summary": "Download, switch, and manage multiple Xcode versions in one place for different projects and systems.", "recommendation": "Manage multiple Xcode versions without hunting down installers.", "tags": ["Xcode","Dev environment","Version management"], "compatibility": "macOS 13+ · An Apple Account is required to download Xcode.", "permissions": "Manages Xcode files and your Apple Developer sign-in. Use official download sources and protect your account."},
     "vlc": {"summary": "The classic play-anything media player for local files, discs, streams, and less common codecs.", "recommendation": "If a video will not open, try VLC first.", "tags": ["Media player","Wide format support","Streaming"], "compatibility": "An official Universal macOS installer is available. Check the current VideoLAN release for compatibility.", "permissions": "Plays local files and network streams. Open only network addresses and playlists you trust."},
     "subtitle-edit": {"summary": "A complete subtitle editor for writing, proofreading, translating, and syncing subtitles with waveforms and spectrograms.", "recommendation": "When subtitles drift, do not drag them by eye.", "tags": ["Subtitles","Timeline","Speech recognition"], "compatibility": "Official releases include macOS DMG installers for Apple Silicon and Intel.", "permissions": "Processes selected media and subtitle files. Online speech recognition or translation may require additional access when used."},
@@ -540,6 +554,13 @@ const appCopy = {
     "background-music": { summary: "アプリごとの音量を個別に調整し、必要ならシステム音声も録音できます。", recommendation: "一つのアプリに、突然大きな音を出させない。", tags: ["アプリ別音量", "システム音声", "録音"], permissions: "オーディオドライバを導入します。録音では「マイク」許可を求めることがあります。", compatibility: "macOS 10.13以降" },
     "keeping-you-awake": {"summary": "決めた時間だけMacの自動スリープを防止。ダウンロード、デモ、転送時に便利です。", "recommendation": "眠らせたくないときは、起こしておく。", "tags": ["スリープ防止","メニューバー","タイマー"], "compatibility": "macOS 10.13以降", "permissions": "個人ファイルは読み取らず、必要に応じてシステムのスリープ防止機能を使います。"},
     "latest": {"summary": "Mac App StoreのアプリやSparkle対応アプリの更新をまとめて確認・実行できます。", "recommendation": "アプリを一つずつ開かずに、更新を確認。", "tags": ["アプリ更新","確認","軽量"], "compatibility": "macOS 10.15以降", "permissions": "インストール済みアプリの情報を読み取って更新を確認します。更新の実行は自分で判断できます。"},
+    "open-contexts": {
+      summary: "ウインドウをタイトルや声調なしのピンインで検索し、複数のアプリにまたがるグループ内で切り替えられます。",
+      recommendation: "名前を入力して、目的のウインドウへ。",
+      tags: ["ウインドウ切り替え", "ピンイン検索", "グループ化"],
+      compatibility: "macOS 13以降。開発元はmacOS 13の実機検証を未実施です。配布版は自己署名で、Appleの公証を受けていません。",
+      permissions: "ウインドウの検出や切り替えにはアクセシビリティ権限が必要です。グループはMac内に保存されます。",
+    },
     layoutkeeper: { summary: "外付けディスプレイの再接続時にウィンドウ配置を復元。明るさ連動やスリープ防止にも対応します。", recommendation: "つなぎ直して、元の配置へ。", tags: ["外付けディスプレイ", "ウィンドウ配置", "スリープ防止"], compatibility: "macOS 14以降 · Intel / Apple Silicon。Spaces間の復元はmacOS 26以降が必要です。ハードウェア輝度調整はApple SiliconとDDC対応ディスプレイが必要です。", permissions: "「アクセシビリティ」が必要です。画面収録・入力監視は不要です。配布版は自己署名で、Appleの公証を受けていません。" },
     "localsend": {"summary": "クラウドを経由せず、同じネットワーク内でファイル、テキスト、クリップボードを直接送れます。", "recommendation": "送る前に、アップロードしなくていい。", "tags": ["ローカル転送","クロスプラットフォーム","クラウド不要"], "compatibility": "プロジェクトの公式リリースでmacOS版を配布しています。", "permissions": "ローカルネットワークで端末を検出し、ファイルを転送します。確認できる端末とファイルだけを受け入れてください。"},
     "openmtp": {"summary": "MacとAndroidなどのMTP機器の間で、ファイルを直接ブラウズ、ドラッグ、転送できます。", "recommendation": "Androidとのファイル転送も、Macから手軽に。", "tags": ["Android","MTP","ファイル転送"], "compatibility": "macOS 11以降", "permissions": "USBで接続して許可した端末と、選択したローカルファイルにアクセスします。"},
@@ -573,6 +594,13 @@ const appCopy = {
     "dbeaver": {"summary": "多様なDBに対応する汎用クライアント。クエリ、スキーマ閲覧、データ入出力をまとめて扱えます。", "recommendation": "よく使うデータベースを、一つのツールで。", "tags": ["データベース","SQL","データ管理"], "compatibility": "公式リリースでApple Silicon用とIntel用のmacOS DMGを配布しています。", "permissions": "作成したデータベース接続を保存します。安全でないネットワークでは、強い権限を持つ認証情報を保存しないよう注意してください。"},
     "zed": {"summary": "共同作業、言語ツール、日々の滑らかなコーディング体験に焦点を当てた高速ネイティブコードエディタです。", "recommendation": "エディタの待ち時間を減らして、流れを止めない。", "tags": ["コードエディタ","共同作業","ネイティブ性能"], "compatibility": "公式リリースでApple Silicon用とIntel用のmacOS DMGを配布しています。", "permissions": "プロジェクト、拡張機能、共同作業ではファイルやネットワークにアクセスする場合があります。ワークスペースと拡張機能の提供元を確認してください。"},
     "codeedit": {"summary": "開発中のMacネイティブコードエディター。プロジェクト閲覧、構文強調、ターミナル、Git連携を試せます。", "recommendation": "育っていくネイティブエディターを試す。", "tags": ["コードエディタ","Swiftネイティブ","軽量"], "compatibility": "現在も開発中で、公式はまだ実務での利用を推奨していません。macOSの要件は各リリースを確認してください。", "permissions": "開いたプロジェクトのファイルにアクセスします。言語サービスやプラグインに追加のアクセスが必要な場合は、個別に確認してください。"},
+    "buildlume": {
+      summary: "自分のXcodeプロジェクトやSwiftパッケージをビルドし、署名情報の管理やIPA・DMG・ZIPへの書き出しができます。",
+      recommendation: "開発中のアプリを実機テスト用に書き出せます。",
+      tags: ["Xcode", "ビルドと書き出し", "コード署名"],
+      compatibility: "macOS 13以降とフルバージョンのXcodeが必要です。配布版はアドホック署名で、Appleの公証を受けていません。",
+      permissions: "選択したプロジェクトや出力先のフォルダと、Mac内の署名情報を使用します。iCloud DriveとGitHub連携は任意です。",
+    },
     "xcodes": {"summary": "異なるプロジェクトやOS向けに、複数のXcodeを一か所でダウンロード、切り替え、管理できます。", "recommendation": "複数のXcodeを、探し回らずに管理。", "tags": ["Xcode","開発環境","バージョン管理"], "compatibility": "macOS 13以降 · XcodeのダウンロードにはApple Accountが必要です。", "permissions": "XcodeのファイルとApple Developerのログイン状態を管理します。公式の配布元を利用し、アカウントを安全に管理してください。"},
     "vlc": {"summary": "ローカルファイル、ディスク、ストリーム、珍しいコーデックまで扱える、定番の万能メディアプレーヤーです。", "recommendation": "開けない動画があれば、まずVLC。", "tags": ["メディアプレーヤー","幅広い形式","ストリーミング"], "compatibility": "公式のmacOS Universal版があります。対応環境はVideoLANの現在のリリースで確認してください。", "permissions": "ローカルファイルとネットワーク配信を再生します。信頼できるURLとプレイリストだけを開いてください。"},
     "subtitle-edit": {"summary": "波形やスペクトログラムを見ながら、字幕の作成、校正、翻訳、同期まで行える総合エディタです。", "recommendation": "字幕のずれを、目だけで直さない。", "tags": ["字幕","タイムライン","音声認識"], "compatibility": "公式リリースでApple Silicon用とIntel用のmacOS DMGを配布しています。", "permissions": "選択したメディアと字幕ファイルを処理します。オンラインの音声認識や翻訳には、利用に応じて追加の許可が必要な場合があります。"},
@@ -953,7 +981,7 @@ async function init() {
   }));
   try {
     const dataURL = new URL("data/apps.json", import.meta.url);
-    dataURL.searchParams.set("v", "9e8719e0a8ec");
+    dataURL.searchParams.set("v", "bb78b883ed5b");
     const response = await fetch(dataURL);
     if (!response.ok) throw new Error("Unable to load app data");
     apps = await response.json();

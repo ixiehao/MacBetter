@@ -2656,5 +2656,74 @@
     "webIcon": "assets/web-icons/orkas-ff6fdac2f617.webp",
     "featured": false,
     "sortOrder": 113
+  },
+  {
+    "id": "open-contexts",
+    "name": "Open Contexts",
+    "summary": "按窗口标题或无声调拼音查找窗口，把同一任务的浏览器、编辑器和聊天窗口分组切换。",
+    "recommendation": "窗口太多，用标题或拼音直接找。",
+    "category": "launcher",
+    "categories": [
+      "launcher"
+    ],
+    "tags": [
+      "窗口切换",
+      "拼音搜索",
+      "窗口分组"
+    ],
+    "homepage": "https://opencontexts.app/",
+    "github": "https://github.com/zshnb/open-contexts",
+    "download": "https://github.com/zshnb/open-contexts/releases/latest",
+    "license": "Apache-2.0",
+    "status": {
+      "level": "verified"
+    },
+    "architecture": {
+      "support": "both",
+      "source": "https://github.com/zshnb/open-contexts/releases/tag/v0.9.0"
+    },
+    "compatibility": "macOS 13 及以上。上游尚未在 macOS 13 实机验证。公开安装包使用自签证书，未经 Apple 公证。",
+    "permissions": "需要「辅助功能」权限来识别、搜索和切换窗口。分组保存在本机。",
+    "permissionKey": "accessibility",
+    "icon": "assets/icons/open-contexts.png",
+    "featured": false,
+    "sortOrder": 114,
+    "webIcon": "assets/web-icons/open-contexts-31f434d88b91.webp"
+  },
+  {
+    "id": "buildlume",
+    "name": "Buildlume",
+    "summary": "构建自己的 Xcode 项目与 Swift 软件包，管理签名资料，把测试构建导出为 IPA、DMG 或 ZIP。",
+    "recommendation": "把开发中的 App 打包给自己的设备测试。",
+    "category": "efficiency",
+    "categories": [
+      "efficiency"
+    ],
+    "tags": [
+      "Xcode",
+      "构建打包",
+      "签名管理"
+    ],
+    "homepage": "https://yambn.github.io/Buildlume/",
+    "github": "https://github.com/YamBN/Buildlume",
+    "download": "https://github.com/YamBN/Buildlume/releases/latest",
+    "license": "MIT",
+    "status": {
+      "level": "verified"
+    },
+    "architecture": {
+      "support": "both",
+      "source": "https://github.com/YamBN/Buildlume/releases/tag/v1.10.0"
+    },
+    "compatibility": "macOS 13 及以上，需安装完整版 Xcode。公开安装包采用 ad-hoc 签名，未经 Apple 公证。",
+    "permissions": "访问所选项目和输出目录及本机签名资料。iCloud Drive 和 GitHub 集成可选，启用时会连接相应服务。",
+    "preview": {
+      "image": "https://raw.githubusercontent.com/YamBN/Buildlume/v1.10.0/docs/screenshots/distribution-light.jpg",
+      "source": "https://github.com/YamBN/Buildlume/tree/v1.10.0/docs/screenshots"
+    },
+    "icon": "assets/icons/buildlume.png",
+    "featured": false,
+    "sortOrder": 115,
+    "webIcon": "assets/web-icons/buildlume-61e29c44136e.webp"
   }
 ]

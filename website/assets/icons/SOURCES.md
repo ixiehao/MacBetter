@@ -122,3 +122,5 @@ Names, logos, and trademarks remain with their respective owners. They identify 
 | Any2WebP | [any2webp.png](any2webp.png) | [Official app icon](https://raw.githubusercontent.com/ixiehao/Any2WebP/main/src-tauri/icons/icon.png) |
 | ezNTFS | [ezntfs.svg](ezntfs.svg) | [Official app icon, v0.5.0](https://raw.githubusercontent.com/ixiehao/ezNTFS/v0.5.0/Resources/Brand/AppIcon.svg) |
 | Orkas | [orkas.png](orkas.png) | [Official app icon](https://raw.githubusercontent.com/Orkas-AI/Orkas/5e4bf8fd2d312fd957a7fe1eccc1d90c46aa81ed/src/resources/icons/icon.png) |
+| Open Contexts | [open-contexts.png](open-contexts.png) | [Official app icon, v0.9.0](https://raw.githubusercontent.com/zshnb/open-contexts/v0.9.0/assets/AppIcon.png) |
+| Buildlume | [buildlume.png](buildlume.png) | [Official app icon, v1.10.0](https://raw.githubusercontent.com/YamBN/Buildlume/v1.10.0/Buildlume/Buildlume/Resources/Assets.xcassets/AppIcon.appiconset/icon_128.png) |

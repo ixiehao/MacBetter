@@ -676,6 +676,18 @@ SFTP、WebDAV、S3、各種クラウドストレージを、ブックマーク�
 - 権限・注意点: ウインドウの読み取りと切り替えに、「アクセシビリティ」へのアクセスが必要です。
 - [公式サイト](https://alt-tab.app/) · [ソースコード](https://github.com/lwouis/alt-tab-macos) · [ダウンロード](https://github.com/lwouis/alt-tab-macos/releases)
 
+## Open Contexts
+
+ウインドウをタイトルや声調なしのピンインで検索し、複数のアプリにまたがるグループ内で切り替えられます。
+
+- カテゴリ: ウインドウ・ランチャー
+- ライセンス: Apache-2.0
+- 公開情報を確認済み。io による使用確認の対象外
+- 動作環境: macOS 13以降。開発元はmacOS 13の実機検証を未実施です。配布版は自己署名で、Appleの公証を受けていません。
+- 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://github.com/zshnb/open-contexts/releases/tag/v0.9.0)
+- 権限・注意点: ウインドウの検出や切り替えにはアクセシビリティ権限が必要です。グループはMac内に保存されます。
+- [公式サイト](https://opencontexts.app/) · [ソースコード](https://github.com/zshnb/open-contexts) · [ダウンロード](https://github.com/zshnb/open-contexts/releases/latest)
+
 ## AeroSpace
 
 i3のようなキーボード中心の操作で、ウインドウをタイル状に配置するmacOS向けウインドウマネージャです。
@@ -1299,6 +1311,18 @@ Homebrew Caskのアプリを画面操作でインストール・更新・削除�
 - 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://github.com/XcodesOrg/XcodesApp/releases/tag/v4.2.0b42)
 - 権限・注意点: XcodeのファイルとApple Developerのログイン状態を管理します。公式の配布元を利用し、アカウントを安全に管理してください。
 - [公式サイト](https://www.xcodes.app/) · [ソースコード](https://github.com/XcodesOrg/XcodesApp) · [ダウンロード](https://github.com/XcodesOrg/XcodesApp/releases)
+
+## Buildlume
+
+自分のXcodeプロジェクトやSwiftパッケージをビルドし、署名情報の管理やIPA・DMG・ZIPへの書き出しができます。
+
+- カテゴリ: 開発ツール
+- ライセンス: MIT
+- 公開情報を確認済み。io による使用確認の対象外
+- 動作環境: macOS 13以降とフルバージョンのXcodeが必要です。配布版はアドホック署名で、Appleの公証を受けていません。
+- 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://github.com/YamBN/Buildlume/releases/tag/v1.10.0)
+- 権限・注意点: 選択したプロジェクトや出力先のフォルダと、Mac内の署名情報を使用します。iCloud DriveとGitHub連携は任意です。
+- [公式サイト](https://yambn.github.io/Buildlume/) · [ソースコード](https://github.com/YamBN/Buildlume) · [ダウンロード](https://github.com/YamBN/Buildlume/releases/latest)
 
 ## Alacritty
 

@@ -676,6 +676,18 @@ Switch between windows—not just apps—with thumbnails, minimized windows, and
 - Permissions / notes: Requires Accessibility permission to read and switch windows.
 - [Official site](https://alt-tab.app/) · [Source](https://github.com/lwouis/alt-tab-macos) · [Download](https://github.com/lwouis/alt-tab-macos/releases)
 
+## Open Contexts
+
+Find windows by title or toneless pinyin and switch within saved groups that span multiple apps.
+
+- Category: Windows & Launchers
+- License: Apache-2.0
+- Public project details checked; not personally tested
+- System: macOS 13 or later. Upstream has yet to verify macOS 13 on physical hardware. The release is self-signed and unnotarized.
+- Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://github.com/zshnb/open-contexts/releases/tag/v0.9.0)
+- Permissions / notes: Requires Accessibility access to discover, search, and switch windows. Groups are stored locally.
+- [Official site](https://opencontexts.app/) · [Source](https://github.com/zshnb/open-contexts) · [Download](https://github.com/zshnb/open-contexts/releases/latest)
+
 ## AeroSpace
 
 An i3-style tiling window manager for macOS, driven by keyboard shortcuts and a plain-text configuration file.
@@ -1299,6 +1311,18 @@ Download, switch, and manage multiple Xcode versions in one place for different 
 - Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://github.com/XcodesOrg/XcodesApp/releases/tag/v4.2.0b42)
 - Permissions / notes: Manages Xcode files and your Apple Developer sign-in. Use official download sources and protect your account.
 - [Official site](https://www.xcodes.app/) · [Source](https://github.com/XcodesOrg/XcodesApp) · [Download](https://github.com/XcodesOrg/XcodesApp/releases)
+
+## Buildlume
+
+Build your own Xcode projects and Swift packages, manage signing assets, and export test builds as IPA, DMG, or ZIP.
+
+- Category: Developer Tools
+- License: MIT
+- Public project details checked; not personally tested
+- System: macOS 13 or later with full Xcode. The release is ad-hoc signed and unnotarized.
+- Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://github.com/YamBN/Buildlume/releases/tag/v1.10.0)
+- Permissions / notes: Uses the project and output folders you select and local signing assets. Optional iCloud Drive and GitHub features contact those services when enabled.
+- [Official site](https://yambn.github.io/Buildlume/) · [Source](https://github.com/YamBN/Buildlume) · [Download](https://github.com/YamBN/Buildlume/releases/latest)
 
 ## Alacritty
 
