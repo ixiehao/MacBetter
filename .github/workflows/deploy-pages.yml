@@ -62,16 +62,6 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Check all cards in English, Chinese, and Japanese
         run: npm run test:layout -- --project=${{ matrix.browser }}
-      - name: Save layout reports and failure screenshots
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: layout-report-${{ matrix.browser }}-${{ matrix.language }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            playwright-report/
-            test-results/report.json
-          retention-days: 7
-          if-no-files-found: ignore
   deploy:
     needs: validate
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

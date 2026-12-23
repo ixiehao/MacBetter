@@ -65,7 +65,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory website
 
 定位某个矩阵任务时，可运行 `MACBETTER_TEST_LANGUAGE=ja npm run test:layout -- --project=webkit`，只执行该语言与引擎；不设置语言变量时运行全部三语。
 
-在 GitHub 的 **Actions → Deploy GitHub Pages → 对应运行 → Artifacts** 下载 `layout-report-*`。每个浏览器和语言任务各有一份报告，保留 7 天。HTML 报告包含失败截图、trace 和定位附件，另存 JSON 结果摘要；卡片问题会标出软件 ID、语言、视口及越界原因。下载后运行 `npx playwright show-report <解压后的 playwright-report 目录>` 查看。报告不放进官网，公用 README 和本地维护记录仍只保存在本地。
+在 GitHub 的 **Actions → Deploy GitHub Pages** 查看各浏览器和语言的结果与用例数。需要定位失败时，用相同语言和浏览器在本地复现，再运行 `npm run test:layout:report` 查看测试位置、截图和 trace。完整报告和诊断附件留在本地。
 
 ## SEO 与 AI 抓取维护
 
