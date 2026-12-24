@@ -9,6 +9,7 @@ Names, logos, and trademarks remain with their respective owners. They identify 
 | App | Local file | Source |
 | --- | --- | --- |
 | ShotMap | [shotmap.svg](shotmap.svg) | [Original asset](https://raw.githubusercontent.com/ixiehao/ShotMap/main/Assets/Brand/app-icon.svg) |
+| Video Locator | [video-locator.svg](video-locator.svg) | [Original asset](https://ixiehao.github.io/VideoLocator/assets/video-locator.svg) |
 | LumaView | [lumaview.png](lumaview.png) | [Original asset](https://ixiehao.github.io/LumaView/assets/lumaview-app-icon.png) |
 | MP4Flow | [mp4flow-256.png](mp4flow-256.png) | [Original asset](https://ixiehao.github.io/MP4Flow/assets/mp4flow-icon-256.png) |
 | Launchpad_Back | [launchpad-back.png](launchpad-back.png) | [Project (retained asset)](https://github.com/EricYang801/Launchpad_Back) |

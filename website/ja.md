@@ -18,13 +18,13 @@
 
 ## ShotMap
 
-動画から自動で選んだコマを手動で調整。複数の動画を分割画像にまとめ、PNG / JPGで書き出せます。
+見どころのコマを選び、動画ごとに一枚の一覧画像にまとめて、目的の動画をひと目で探せます。
 
 - カテゴリ: 動画編集・変換
 - ライセンス: MIT
 - io が使用確認済み
 - 動作環境: macOS 13以降 · Intel / Apple Silicon
-- 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://github.com/ixiehao/ShotMap/releases/tag/v0.2.20)
+- 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://github.com/ixiehao/ShotMap/releases/tag/v0.2.27)
 - 権限・注意点: ローカルファイルへのアクセス：選択した動画だけを処理します。
 - [公式サイト](https://ixiehao.github.io/ShotMap/) · [ソースコード](https://github.com/ixiehao/ShotMap) · [ダウンロード](https://github.com/ixiehao/ShotMap/releases)
 
@@ -39,6 +39,18 @@
 - 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://github.com/ixiehao/MP4Flow/releases/tag/v1.5.3)
 - 権限・注意点: ローカルファイルへのアクセス：選択した動画だけを処理します。
 - [公式サイト](https://ixiehao.github.io/MP4Flow/) · [ソースコード](https://github.com/ixiehao/MP4Flow) · [ダウンロード](https://github.com/ixiehao/MP4Flow/releases)
+
+## Video Locator
+
+タグや場面の説明でローカル動画を探し、元動画の該当時刻へ移動できます。
+
+- カテゴリ: 動画編集・変換
+- ライセンス: MIT
+- 公開情報を確認済み。io による使用確認の対象外
+- 動作環境: macOS 14以降 · Intel / Apple Silicon · 場面検索にはApple Siliconと索引の作成が必要
+- 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://github.com/ixiehao/VideoLocator/releases/tag/v0.4.0)
+- 権限・注意点: 選択した動画フォルダにアクセスし、索引とタグはMacに保存します。
+- [公式サイト](https://ixiehao.github.io/VideoLocator/) · [ソースコード](https://github.com/ixiehao/VideoLocator) · [ダウンロード](https://github.com/ixiehao/VideoLocator/releases/latest)
 
 ## HandBrake
 

@@ -2,6 +2,18 @@
   "checkedAt": "2026-11-04",
   "icons": [
     {
+      "id": "video-locator",
+      "name": "Video Locator",
+      "file": "assets/icons/video-locator.svg",
+      "kind": "official-project-asset",
+      "sourcePage": "https://ixiehao.github.io/VideoLocator/",
+      "note": "Official project icon copied unchanged from the website.",
+      "source": "https://ixiehao.github.io/VideoLocator/assets/video-locator.svg",
+      "sha256": "ecdd47717f58049b546281a57798ba6effaeb8657a38e8fef3d13d4e8b5c52bd",
+      "bytes": 1920,
+      "checkedAt": "2026-12-24"
+    },
+    {
       "id": "shotmap",
       "name": "ShotMap",
       "file": "assets/icons/shotmap.svg",

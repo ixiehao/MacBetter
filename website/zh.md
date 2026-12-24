@@ -18,13 +18,13 @@
 
 ## ShotMap
 
-智能选帧并手动微调，把本地视频批量拼成分镜图，导出 PNG / JPG。
+选出精华帧，为每段视频生成一张分镜图，快速认出要找的片段。
 
 - 分类: 视频处理
 - 许可证: MIT
 - io 实测
 - 系统要求: macOS 13 及以上 · Intel 与 Apple Silicon
-- 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://github.com/ixiehao/ShotMap/releases/tag/v0.2.20)
+- 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://github.com/ixiehao/ShotMap/releases/tag/v0.2.27)
 - 权限与说明: 本地文件访问：仅处理你选择的视频。
 - [项目主页](https://ixiehao.github.io/ShotMap/) · [源代码](https://github.com/ixiehao/ShotMap) · [下载](https://github.com/ixiehao/ShotMap/releases)
 
@@ -39,6 +39,18 @@
 - 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://github.com/ixiehao/MP4Flow/releases/tag/v1.5.3)
 - 权限与说明: 本地文件访问：仅处理你选择的视频。
 - [项目主页](https://ixiehao.github.io/MP4Flow/) · [源代码](https://github.com/ixiehao/MP4Flow) · [下载](https://github.com/ixiehao/MP4Flow/releases)
+
+## Video Locator
+
+按标签或场景描述找本地视频，点击结果跳到原片的匹配时间点。
+
+- 分类: 视频处理
+- 许可证: MIT
+- 已核对公开项目信息，未标记为 io 实测
+- 系统要求: macOS 14 及以上 · Intel 与 Apple Silicon · 画面检索需 Apple Silicon，并需先建立索引
+- 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://github.com/ixiehao/VideoLocator/releases/tag/v0.4.0)
+- 权限与说明: 本地文件访问：读取你选择的素材库，索引和标签保存在本机。
+- [项目主页](https://ixiehao.github.io/VideoLocator/) · [源代码](https://github.com/ixiehao/VideoLocator) · [下载](https://github.com/ixiehao/VideoLocator/releases/latest)
 
 ## HandBrake
 

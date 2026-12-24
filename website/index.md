@@ -18,13 +18,13 @@ Browse local images and PDFs in a lightweight viewer, with folder navigation, EX
 
 ## ShotMap
 
-Turn local videos into storyboard sheets with smart frame selection, manual adjustments, and batch PNG / JPG export.
+Find the right video at a glance by choosing highlight frames and saving one storyboard per clip.
 
 - Category: Video Tools
 - License: MIT
 - Tested by io
 - System: macOS 13+ · Intel and Apple Silicon
-- Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://github.com/ixiehao/ShotMap/releases/tag/v0.2.20)
+- Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://github.com/ixiehao/ShotMap/releases/tag/v0.2.27)
 - Permissions / notes: Local file access: processes only the videos you select.
 - [Official site](https://ixiehao.github.io/ShotMap/) · [Source](https://github.com/ixiehao/ShotMap) · [Download](https://github.com/ixiehao/ShotMap/releases)
 
@@ -39,6 +39,18 @@ Batch-convert videos to MP4, trim and merge clips, adjust the picture, and choos
 - Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://github.com/ixiehao/MP4Flow/releases/tag/v1.5.3)
 - Permissions / notes: Local file access: processes only the videos you select.
 - [Official site](https://ixiehao.github.io/MP4Flow/) · [Source](https://github.com/ixiehao/MP4Flow) · [Download](https://github.com/ixiehao/MP4Flow/releases)
+
+## Video Locator
+
+Find local videos by tag or scene description, then jump to the matching moment.
+
+- Category: Video Tools
+- License: MIT
+- Public project details checked; not personally tested
+- System: macOS 14+ · Intel and Apple Silicon · Visual search requires Apple Silicon and a video index
+- Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://github.com/ixiehao/VideoLocator/releases/tag/v0.4.0)
+- Permissions / notes: Reads video folders you choose and keeps indexes and tags on your Mac.
+- [Official site](https://ixiehao.github.io/VideoLocator/) · [Source](https://github.com/ixiehao/VideoLocator) · [Download](https://github.com/ixiehao/VideoLocator/releases/latest)
 
 ## HandBrake
 
