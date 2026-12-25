@@ -58,6 +58,17 @@ for (const language of Object.keys(languagePages)) {
       assert.equal(card.querySelector(".chip-source").href, app.architecture.source);
       assert.ok(document.querySelector('link[type="text/markdown"]'));
     }
+    const featured = [...document.querySelectorAll("#video-showcase-grid .video-showcase-card")];
+    assert.equal(featured.length, 2);
+    for (const [index, [id, project, stem]] of [["video-locator", "VideoLocator", "share-find-videos"], ["shotmap", "ShotMap", "share-highlights"]].entries()) {
+      const card = featured[index];
+      const image = card.querySelector("img");
+      const website = `https://ixiehao.github.io/${project}/`;
+      assert.equal(card.getAttribute("href"), website + (language === "en" ? "" : `${language}/`));
+      assert.equal(image.getAttribute("src"), `assets/showcase/${id}-${language}-600.webp`);
+      assert.equal(image.getAttribute("loading"), "lazy");
+      assert.equal(document.querySelector(`#app-${id}`).dataset.previewImage, `${website}assets/${stem}-${language}.png`);
+    }
     assert.equal(document.querySelectorAll("[data-language]").length, 3);
     for (const [alternate] of Object.entries(languagePages)) {
       const hreflang = alternate === "zh" ? "zh-CN" : alternate;

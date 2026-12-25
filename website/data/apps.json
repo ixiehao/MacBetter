@@ -2,7 +2,7 @@
   {
     "id": "shotmap",
     "name": "ShotMap",
-    "preview": {"image": "https://ixiehao.github.io/ShotMap/assets/workspace-en.webp?v=20261101-release017", "source": "https://ixiehao.github.io/ShotMap/", "images": {"en": "https://ixiehao.github.io/ShotMap/assets/workspace-en.webp?v=20261101-release017", "zh": "https://ixiehao.github.io/ShotMap/assets/workspace-zh.webp?v=20261101-release017", "ja": "https://ixiehao.github.io/ShotMap/assets/workspace-ja.webp?v=20261101-release017"}},
+    "preview": {"image": "https://ixiehao.github.io/ShotMap/assets/share-highlights-en.png", "source": "https://ixiehao.github.io/ShotMap/", "images": {"en": "https://ixiehao.github.io/ShotMap/assets/share-highlights-en.png", "zh": "https://ixiehao.github.io/ShotMap/assets/share-highlights-zh.png", "ja": "https://ixiehao.github.io/ShotMap/assets/share-highlights-ja.png"}},
     "summary": "选出精华帧，为每段视频生成一张分镜图，快速认出要找的片段。",
     "recommendation": "用文件名和时间码找回原片。",
     "category": "video",
@@ -23,7 +23,7 @@
   {
     "id": "video-locator",
     "name": "Video Locator",
-    "preview": {"image": "https://ixiehao.github.io/VideoLocator/assets/visual-search-en.webp", "source": "https://ixiehao.github.io/VideoLocator/"},
+    "preview": {"image": "https://ixiehao.github.io/VideoLocator/assets/share-find-videos-en.png", "source": "https://ixiehao.github.io/VideoLocator/", "images": {"en": "https://ixiehao.github.io/VideoLocator/assets/share-find-videos-en.png", "zh": "https://ixiehao.github.io/VideoLocator/assets/share-find-videos-zh.png", "ja": "https://ixiehao.github.io/VideoLocator/assets/share-find-videos-ja.png"}},
     "summary": "按标签或场景描述找本地视频，点击结果跳到原片的匹配时间点。",
     "recommendation": "整理常要回看的视频素材库。",
     "category": "video",

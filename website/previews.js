@@ -1,8 +1,8 @@
 const grid = document.querySelector("#app-grid");
 const copy = {
-  en: { preview: "App preview", loading: "Loading screenshot…", failed: "This screenshot could not be loaded.", hint: "Use the card’s preview button to enlarge.", close: "Close", original: "Original image", source: "Image source", credit: "Screenshot provided by the project" },
-  zh: { preview: "软件预览", loading: "正在加载截图…", failed: "暂时无法加载这张截图。", hint: "点击卡片上的预览按钮查看大图", close: "关闭", original: "查看原图", source: "截图来源", credit: "截图由项目提供" },
-  ja: { preview: "アプリのプレビュー", loading: "スクリーンショットを読み込み中…", failed: "画像を読み込めませんでした。", hint: "カードのプレビューボタンで拡大", close: "閉じる", original: "元の画像", source: "画像の出典", credit: "プロジェクト提供のスクリーンショット" }
+  en: { preview: "App preview", loading: "Loading image…", failed: "This image could not be loaded.", hint: "Use the card’s preview button to enlarge.", close: "Close", original: "Original image", source: "Image source", credit: "Image provided by the project" },
+  zh: { preview: "软件预览", loading: "正在加载图片…", failed: "暂时无法加载这张图片。", hint: "点击卡片上的预览按钮查看大图", close: "关闭", original: "查看原图", source: "图片来源", credit: "图片由项目提供" },
+  ja: { preview: "アプリのプレビュー", loading: "画像を読み込み中…", failed: "画像を読み込めませんでした。", hint: "カードのプレビューボタンで拡大", close: "閉じる", original: "元の画像", source: "画像の出典", credit: "プロジェクト提供の画像" }
 };
 const text = key => (copy[document.documentElement.lang.startsWith("zh") ? "zh" : document.documentElement.lang.startsWith("ja") ? "ja" : "en"])[key];
 

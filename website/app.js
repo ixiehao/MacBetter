@@ -43,6 +43,7 @@ const workflowOrder = {
   efficiency: ["github-desktop", "vscodium", "zed", "codeedit", "xcodes", "buildlume", "alacritty", "dbeaver", "tablepro", "bruno", "kilobat-cli", "utm", "hammerspoon", "swiftbar"]
 };
 const siteURL = "https://ixiehao.github.io/MacBetter/";
+const videoShowcaseAppIds = ["video-locator", "shotmap"];
 const essentialAppIds = ["lumaview", "iina", "macshot", "ezntfs", "macrar", "firefox", "launchpad-back", "purge"];
 const defaultLanguage = "en";
 const languageStorageKey = "MacBetter-language";
@@ -51,6 +52,8 @@ const ogLocales = { zh: "zh_CN", en: "en_US", ja: "ja_JP" };
 
 const copy = {
   zh: {
+    videoShowcaseHeading: "快速找到想要的视频",
+    videoShowcaseAlt: "查看 {name} 的功能图",
     essentialsHeading: "新 Mac 必备工具",
     essentialsCopy: "日常刚需，一次配齐。",
     essentialsFor: "查看 {name}：{task}",
@@ -120,7 +123,7 @@ const copy = {
     projectSiteFor: "打开 {name} 项目主页",
     downloadFor: "下载 {name}",
     iconAlt: "{name} 图标",
-    previewFor: "预览 {name} 的软件截图",
+    previewFor: "预览 {name} 的软件图片",
     previewLabel: "预览",
     projectSite: "项目主页",
     download: "下载",
@@ -158,6 +161,8 @@ const copy = {
     footerSource: "查看源代码"
   },
   en: {
+    videoShowcaseHeading: "Find the right video",
+    videoShowcaseAlt: "Product overview of {name}",
     essentialsHeading: "New Mac essentials",
     essentialsCopy: "Everyday tasks, covered.",
     essentialsFor: "View {name}: {task}",
@@ -227,7 +232,7 @@ const copy = {
     projectSiteFor: "Open the {name} project site",
     downloadFor: "Download {name}",
     iconAlt: "{name} icon",
-    previewFor: "Preview a screenshot of {name}",
+    previewFor: "Preview {name}",
     previewLabel: "Preview",
     projectSite: "Project site",
     download: "Download",
@@ -265,6 +270,8 @@ const copy = {
     footerSource: "View source code"
   },
   ja: {
+    videoShowcaseHeading: "見たい動画をすばやく探す",
+    videoShowcaseAlt: "{name}の機能紹介",
     essentialsHeading: "新しいMacに、まずこのアプリ",
     essentialsCopy: "毎日の作業に、このセット。",
     essentialsFor: "{name}を見る：{task}",
@@ -334,7 +341,7 @@ const copy = {
     projectSiteFor: "{name} のプロジェクトページを開く",
     downloadFor: "{name} をダウンロード",
     iconAlt: "{name}のアイコン",
-    previewFor: "{name}のスクリーンショットをプレビュー",
+    previewFor: "{name}の画像をプレビュー",
     previewLabel: "プレビュー",
     projectSite: "プロジェクトページ",
     download: "ダウンロード",
@@ -658,6 +665,8 @@ let apps = [];
 const appGrid = document.querySelector("#app-grid");
 const essentialsBand = document.querySelector("#essentials");
 const essentialsGrid = document.querySelector("#essentials-grid");
+const videoShowcase = document.querySelector("#video-showcase");
+const videoShowcaseGrid = document.querySelector("#video-showcase-grid");
 let searchTimer;
 let catalogKey = appGrid.dataset.catalogLanguage ? `${appGrid.dataset.catalogLanguage}:${[...appGrid.querySelectorAll(":scope > .app-card")].map(card => card.id.slice(4)).join(",")}` : "";
 const filters = document.querySelector("#category-filters");
@@ -775,6 +784,19 @@ function renderEssentials() {
   essentialsBand.hidden = selected.length !== essentialAppIds.length;
 }
 
+function renderVideoShowcase() {
+  const selected = videoShowcaseAppIds.map(id => apps.find(app => app.id === id)).filter(Boolean);
+  videoShowcaseGrid.innerHTML = selected.map(app => {
+    const artwork = `assets/showcase/${app.id}-${activeLanguage}`;
+    const website = new URL(activeLanguage === "en" ? "./" : `${activeLanguage}/`, app.homepage).href;
+    return `<a class="video-showcase-card" href="${escapeHTML(website)}" target="_blank" rel="noreferrer">
+      <img src="${artwork}-600.webp" srcset="${artwork}-600.webp 600w, ${artwork}-720.webp 720w, ${artwork}-1200.webp 1200w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1368px) calc(50vw - 33px), 651px" width="1200" height="630" loading="lazy" decoding="async" alt="${escapeHTML(t("videoShowcaseAlt", { name: app.name }))}" />
+      <div class="video-showcase-copy"><h3 lang="en">${escapeHTML(app.name)}</h3><p>${escapeHTML(localized(app, "summary"))}</p><span class="video-showcase-link">${escapeHTML(t("projectSite"))}<svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=f3f9ffa728c5#world-www"></use></svg></span></div>
+    </a>`;
+  }).join("");
+  videoShowcase.hidden = selected.length !== videoShowcaseAppIds.length;
+}
+
 function focusLinkedApp() {
   if (!location.hash.startsWith("#app-")) return;
   const target = document.getElementById(location.hash.slice(1));
@@ -882,6 +904,7 @@ function restoreURLState() {
   localStorage.setItem(languageStorageKey, activeLanguage);
   applyStaticCopy();
   renderEssentials();
+  renderVideoShowcase();
   renderFilters();
   renderCatalog();
   renderStandards();
@@ -968,6 +991,7 @@ function applyLanguage(language) {
   languageStatus.textContent = t("languageChanged");
   if (apps.length) {
     renderEssentials();
+    renderVideoShowcase();
     renderFilters();
     renderCatalog();
     renderStandards();
@@ -983,7 +1007,7 @@ async function init() {
   }));
   try {
     const dataURL = new URL("data/apps.json", import.meta.url);
-    dataURL.searchParams.set("v", "1e31ee93b33f");
+    dataURL.searchParams.set("v", "06a27e9d5dc2");
     const response = await fetch(dataURL);
     if (!response.ok) throw new Error("Unable to load app data");
     apps = await response.json();
@@ -1001,7 +1025,10 @@ async function init() {
     // The build already shipped complete, localized cards and schema. Keep that
     // first view intact; render only when the URL or selected language differs.
     const staticCatalogMatches = appGrid.dataset.catalogLanguage === activeLanguage && !location.search;
-    if (!staticCatalogMatches) renderCatalog();
+    if (!staticCatalogMatches) {
+      renderVideoShowcase();
+      renderCatalog();
+    }
     renderStandards();
     focusLinkedApp();
     document.documentElement.dataset.catalogReady = "true";
