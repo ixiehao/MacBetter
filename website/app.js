@@ -1,4 +1,4 @@
-import { canonicalForLanguage, languageFromURL, markdownPages, schemaForCatalog, socialCardForLanguage } from "./seo.js?v=b5b9b5188a9a";
+import { canonicalForLanguage, languageFromURL, markdownPages, schemaForCatalog, socialCardForLanguage } from "./seo.js?v=44d66fa6b207";
 
 const categories = ["all", "office", "notes", "video", "player", "audio", "image", "capture", "browser", "download", "archives", "files", "launcher", "menu", "maintenance", "privacy", "productivity", "efficiency"];
 const categoryIcons = {

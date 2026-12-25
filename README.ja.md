@@ -2,6 +2,8 @@
 
 [English](README.md) · [中文](README.zh-CN.md) · **日本語**
 
+<p align="center"><img src="docs/promotion/macbetter-overview-ja.webp" width="790" alt="MacBetter — ぴったりの Mac アプリを探す。 無料・オープンソースのアプリと公式配布先を探せます。"></p>
+
 無料で使えるオープンソースのMac用ツールを、コミュニティで紹介するディレクトリです。用途に合うアプリを探し、動作要件を確認して、公式サイトへ進めます。
 
 **[アプリ一覧を見る](https://ixiehao.github.io/MacBetter/ja.html)** · **[おすすめのアプリを紹介する](https://github.com/ixiehao/MacBetter/issues/new?template=recommend-an-app.yml)**

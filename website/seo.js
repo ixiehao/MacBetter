@@ -2,9 +2,9 @@ export const publicSiteURL = "https://ixiehao.github.io/MacBetter/";
 export const languagePages = { en: "", zh: "zh.html", ja: "ja.html" };
 export const markdownPages = { en: "index.md", zh: "zh.md", ja: "ja.md" };
 const socialCardPaths = {
-  en: "assets/social-card.png?v=a0ff26502e68",
-  zh: "assets/social-card-zh.png?v=5788d89002d6",
-  ja: "assets/social-card-ja.png?v=1269111c6185"
+  en: "assets/social-card.png?v=cba7461fc738",
+  zh: "assets/social-card-zh.png?v=bb50e5fb753c",
+  ja: "assets/social-card-ja.png?v=62c1deff223e"
 };
 
 export function canonicalForLanguage(language) {
