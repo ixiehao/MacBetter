@@ -30,6 +30,21 @@ for (const language of languages) {
         await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content",
           new RegExp(`/social-card${language === "en" ? "" : `-${language}`}\\.png\\?v=`));
 
+        await page.evaluate(() => document.fonts.ready);
+        const features = page.locator("#video-showcase-grid .video-showcase-card");
+        await expect(features).toHaveCount(2);
+        for (const [index, id] of ["video-locator", "shotmap"].entries()) {
+          const feature = features.nth(index);
+          await feature.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
+          const image = feature.locator("img");
+          await expect.poll(() => image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
+          await expect(image).toHaveAttribute("src", `assets/showcase/${id}-${language}-600.webp`);
+          const bounds = await feature.boundingBox();
+          expect(bounds.x).toBeGreaterThanOrEqual(0);
+          expect(bounds.x + bounds.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
+        }
+        expect(screenshots).toEqual([]);
+
         const card = page.locator(`#app-${app.id}`);
         const url = await card.getAttribute("data-preview-image");
         await page.route(url, route => route.fulfill({ path: imageFixture, contentType: "image/png" }));
