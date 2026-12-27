@@ -158,7 +158,8 @@ const copy = {
     footerMaintained: "由 iXiehao 维护，欢迎通过 GitHub 一起完善。",
     footerRights: "第三方商标、名称和图标归各自权利人所有。",
     textDirectory: "纯文本目录",
-    footerSource: "查看源代码"
+    footerSource: "查看源代码",
+    footerStarAsk: "如果 MacBetter 对你有用，欢迎在 GitHub 上点一颗 star，让更多人发现它。"
   },
   en: {
     videoShowcaseHeading: "Find the right video",
@@ -267,7 +268,8 @@ const copy = {
     footerMaintained: "Maintained by iXiehao. Help improve it on GitHub.",
     footerRights: "All third-party names, trademarks, and icons belong to their respective owners.",
     textDirectory: "Text directory",
-    footerSource: "View source code"
+    footerSource: "View source code",
+    footerStarAsk: "If MacBetter is useful to you, give it a star on GitHub — it helps more people find it."
   },
   ja: {
     videoShowcaseHeading: "見たい動画をすばやく探す",
@@ -376,7 +378,8 @@ const copy = {
     footerMaintained: "iXiehaoが継続して管理しています。GitHubで一緒に改善できます。",
     footerRights: "第三者の商標、名称、アイコンは各権利者に帰属します。",
     textDirectory: "テキスト版",
-    footerSource: "ソースコードを見る"
+    footerSource: "ソースコードを見る",
+    footerStarAsk: "MacBetter が役に立ったら、GitHub でスターを付けていただけると嬉しいです。"
   }
 };
 

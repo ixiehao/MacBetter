@@ -300,7 +300,11 @@ body.preview-dialog-open { overflow: hidden; }
 .standards-list h3 { margin: 0 0 4px; font-size: 12px; letter-spacing: -.01em; }
 .standards-list p { margin: 0; color: var(--ink-soft); font-size: 11px; line-height: 1.58; overflow-wrap: anywhere; }
 .site-footer { color: var(--ink-soft); background: #fff; }
-.footer-inner { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 10px; }
+.footer-inner { min-height: 66px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-block: 12px; font-size: 10px; }
+.footer-inner .star-ask { flex: 1 0 100%; font-size: 11px; }
+.footer-inner .star-ask a { display: inline-flex; align-items: center; gap: 6px; color: var(--brand-deep); font-weight: 650; }
+.footer-inner .star-ask a:hover { text-decoration: underline; }
+.footer-inner .star-ask svg { width: 13px; height: 13px; flex: none; fill: currentColor; }
 .footer-inner p { display: flex; align-items: center; gap: 8px; margin: 0; }
 .footer-inner a { color: var(--link); }
 .footer-inner a:hover { text-decoration: underline; }
