@@ -287,9 +287,9 @@ Batch-convert images and video clips to WebP or GIF locally; combine images and 
 - Category: Images & Design
 - License: MIT
 - Tested by io
-- System: v0.2.30 · Apple Silicon only · macOS 26+. Current build is ad-hoc signed and not notarized by Apple.
-- Chip compatibility: Apple Silicon only · [Source for chip support](https://github.com/ixiehao/Any2WebP/releases/tag/v0.2.30)
-- Permissions / notes: Processes only the local files you select. Video input requires local FFmpeg and ffprobe; check or install them in Help → Video Dependencies.
+- System: v0.3.0 · Apple Silicon and Intel · macOS 13+. Both installers are Developer ID signed and notarized by Apple.
+- Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://github.com/ixiehao/Any2WebP/releases/tag/v0.3.0)
+- Permissions / notes: Processes only the local files you select. Video input requires local FFmpeg and ffprobe; check or install them in Help → Check Dependencies.
 - [Official site](https://ixiehao.github.io/Any2WebP/) · [Source](https://github.com/ixiehao/Any2WebP) · [Download](https://github.com/ixiehao/Any2WebP/releases/latest)
 
 ## darktable
