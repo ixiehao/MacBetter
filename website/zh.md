@@ -287,9 +287,9 @@
 - 分类: 图片与设计
 - 许可证: MIT
 - io 实测
-- 系统要求: v0.2.30 · Apple Silicon · macOS 26.0 及以上。应用采用临时签名，未经 Apple 公证。
-- 芯片兼容性: 仅 Apple Silicon · [芯片支持来源](https://github.com/ixiehao/Any2WebP/releases/tag/v0.2.30)
-- 权限与说明: 转换在本机完成，只处理你选择的文件。视频输入需本地 FFmpeg 和 ffprobe，可在“帮助 → 视频依赖”中检查或安装。
+- 系统要求: v0.3.0 · Apple 芯片和 Intel · macOS 13.0 及以上。双架构安装包均使用 Developer ID 签名并通过 Apple 公证。
+- 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://github.com/ixiehao/Any2WebP/releases/tag/v0.3.0)
+- 权限与说明: 转换在本机完成，只处理你选择的文件。视频输入需本地 FFmpeg 和 ffprobe，可在“帮助 → 检查依赖”中检查或安装。
 - [项目主页](https://ixiehao.github.io/Any2WebP/) · [源代码](https://github.com/ixiehao/Any2WebP) · [下载](https://github.com/ixiehao/Any2WebP/releases/latest)
 
 ## darktable

@@ -287,9 +287,9 @@ MIDI、読み書き、出力を備えた本格的なワークフローで、楽�
 - カテゴリ: 画像・デザイン
 - ライセンス: MIT
 - io が使用確認済み
-- 動作環境: v0.2.30 · Apple Silicon専用 · macOS 26以降。現行ビルドはアドホック署名で、Appleの公証はありません。
-- 対応チップ: Apple Silicon のみ · [対応チップの確認元](https://github.com/ixiehao/Any2WebP/releases/tag/v0.2.30)
-- 権限・注意点: 選択したローカルファイルだけを処理します。動画の読み込みにはFFmpegとffprobeが必要です。「ヘルプ → 動画の依存ツール」から確認・導入できます。
+- 動作環境: v0.3.0 · Apple シリコンと Intel · macOS 13 以降。両インストーラーは Developer ID で署名され、Apple の公証を受けています。
+- 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://github.com/ixiehao/Any2WebP/releases/tag/v0.3.0)
+- 権限・注意点: 選択したローカルファイルだけを処理します。動画の読み込みにはFFmpegとffprobeが必要です。「ヘルプ → 依存ツールを確認」から確認・導入できます。
 - [公式サイト](https://ixiehao.github.io/Any2WebP/) · [ソースコード](https://github.com/ixiehao/Any2WebP) · [ダウンロード](https://github.com/ixiehao/Any2WebP/releases/latest)
 
 ## darktable
