@@ -6,10 +6,12 @@ Names, logos, and trademarks remain with their respective owners. They identify 
 
 [`sources.json`](sources.json) records each referenced file, SHA-256, source, provenance type, and review date. Official GitHub profile images are used only where they identify the project. Retained legacy assets are explicitly marked when the original image URL was not recorded; their project link is a reference, not a claim of exact file provenance. The yt-dlp terminal pictogram is a generic site-created illustration, not an official logo.
 
+The table below is generated from `sources.json`.
+
+<!-- icon-sources:start -->
 | App | Local file | Source |
 | --- | --- | --- |
 | ShotMap | [shotmap.svg](shotmap.svg) | [Original asset](https://raw.githubusercontent.com/ixiehao/ShotMap/main/Assets/Brand/app-icon.svg) |
-| Video Locator | [video-locator.svg](video-locator.svg) | [Original asset](https://ixiehao.github.io/VideoLocator/assets/video-locator.svg) |
 | LumaView | [lumaview.png](lumaview.png) | [Original asset](https://ixiehao.github.io/LumaView/assets/lumaview-app-icon.png) |
 | MP4Flow | [mp4flow-256.png](mp4flow-256.png) | [Original asset](https://ixiehao.github.io/MP4Flow/assets/mp4flow-icon-256.png) |
 | Launchpad_Back | [launchpad-back.png](launchpad-back.png) | [Project (retained asset)](https://github.com/EricYang801/Launchpad_Back) |
@@ -118,10 +120,11 @@ Names, logos, and trademarks remain with their respective owners. They identify 
 | YesPlayMusic | [yesplaymusic.png](yesplaymusic.png) | [Original asset](https://raw.githubusercontent.com/qier222/YesPlayMusic/master/build/icons/128x128.png) |
 | MacPacker | [macpacker.png](macpacker.png) | [Original asset](https://raw.githubusercontent.com/sarensw/MacPacker/v1.2.0/assets/AppIcon-iOS-Default-1024x1024%401x.png) |
 | PeaZip | [peazip.png](peazip.png) | [Original asset](https://raw.githubusercontent.com/peazip/PeaZip/sources/peazip-sources/res/share/icons/peazip.png) |
-| MacRAR | [macrar.png](macrar.png) | [Original asset](https://raw.githubusercontent.com/mstcvk/MacRAR/v1.4.4/docs/icon.png) |
 | Nigate | [nigate.png](nigate.png) | [Original ICNS](https://raw.githubusercontent.com/hoochanlon/Free-NTFS-for-Mac/main/macos/Sources/Nigate/Resources/AppIcon.icns) |
+| MacRAR | [macrar.png](macrar.png) | [Original asset](https://raw.githubusercontent.com/mstcvk/MacRAR/v1.4.4/docs/icon.png) |
 | Any2WebP | [any2webp.png](any2webp.png) | [Official app icon](https://raw.githubusercontent.com/ixiehao/Any2WebP/main/src-tauri/icons/icon.png) |
 | ezNTFS | [ezntfs.svg](ezntfs.svg) | [Official app icon, v0.5.0](https://raw.githubusercontent.com/ixiehao/ezNTFS/v0.5.0/Resources/Brand/AppIcon.svg) |
 | Orkas | [orkas.png](orkas.png) | [Official app icon](https://raw.githubusercontent.com/Orkas-AI/Orkas/5e4bf8fd2d312fd957a7fe1eccc1d90c46aa81ed/src/resources/icons/icon.png) |
 | Open Contexts | [open-contexts.png](open-contexts.png) | [Official app icon, v0.9.0](https://raw.githubusercontent.com/zshnb/open-contexts/v0.9.0/assets/AppIcon.png) |
 | Buildlume | [buildlume.png](buildlume.png) | [Official app icon, v1.10.0](https://raw.githubusercontent.com/YamBN/Buildlume/v1.10.0/Buildlume/Buildlume/Resources/Assets.xcassets/AppIcon.appiconset/icon_128.png) |
+<!-- icon-sources:end -->

@@ -47,7 +47,7 @@ let middle = NSPoint(x: size.width / 2, y: size.height - 156)
 NSColor.white.withAlphaComponent(0.68).setFill()
 NSBezierPath(ovalIn: NSRect(x: middle.x - 24, y: middle.y - 24, width: 48, height: 48)).fill()
 
-// Tabler Icons Outline v3.49.0, arrow-right. MIT notice is in the application bundle.
+// Tabler Icons Outline v3.57.0, arrow-right. MIT notice is in the application bundle.
 func point(_ x: CGFloat, _ y: CGFloat) -> NSPoint {
     NSPoint(x: middle.x + (x - 12) * 1.5, y: middle.y - (y - 12) * 1.5)
 }

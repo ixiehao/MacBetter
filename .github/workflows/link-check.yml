@@ -1,0 +1,46 @@
+name: Check catalog links
+
+# External sites change outside this repository, so the network check runs on a
+# schedule (and on demand) instead of blocking every pull request. Missing local
+# icons and invalid URLs are already enforced synchronously by `npm run check`.
+on:
+  schedule:
+    - cron: '23 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-link-check
+  cancel-in-progress: false
+
+jobs:
+  links:
+    name: Official links and icon assets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Verify official links (read-only, rate limited)
+        id: links
+        run: node scripts/check-links.mjs --output reports/link-check.json --markdown reports/link-check.md
+      - name: Publish report summary
+        if: always()
+        run: |
+          if [ -f reports/link-check.md ]; then cat reports/link-check.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: link-check-report
+          path: |
+            reports/link-check.json
+            reports/link-check.md
+          if-no-files-found: warn
+          retention-days: 14

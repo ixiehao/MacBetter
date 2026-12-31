@@ -4,7 +4,7 @@ import SwiftUI
 
 struct AppDetail: View {
     let app: CatalogApp
-    let model: DesktopModel
+    @ObservedObject var model: DesktopModel
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -27,6 +27,17 @@ struct AppDetail: View {
                     Text(copy.summary).font(.title3)
                     if let recommendation = copy.recommendation, !recommendation.isEmpty {
                         Text(recommendation).font(.headline)
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        note(model.text("Minimum system version", "最低系统版本", "最低OSバージョン"), app.systemRequirement.title(model))
+                        if app.systemRequirement.isNewerThanCurrentOS {
+                            Text(model.text("This Mac needs a newer macOS for the current release.", "本机系统低于当前版本要求，请先确认旧版是否可用。", "現行版には、このMacより新しいmacOSが必要です。"))
+                                .foregroundStyle(.orange)
+                        }
+                        if let source = app.systemRequirement.source.flatMap(secureURL) {
+                            Link(model.text("System requirements source", "系统要求来源", "動作環境の確認元"), destination: source)
+                                .font(.callout)
+                        }
                     }
                     HStack(spacing: 12) {
                         if let download = secureURL(app.download) {

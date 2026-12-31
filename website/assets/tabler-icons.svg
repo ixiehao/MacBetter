@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-  <!-- Tabler Icons Outline v3.49.0. Paths are reused unchanged from the upstream release. -->
+  <!-- Tabler Icons Outline v3.57.0. Paths are reused unchanged from the upstream release. -->
   <symbol id="x" viewBox="0 0 24 24">
     <path d="M18 6l-12 12" />
     <path d="M6 6l12 12" />
@@ -17,9 +17,15 @@
     <path d="M12 12l0 .01" />
     <path d="M3 13a20 20 0 0 0 18 0" />
   </symbol>
-  <symbol id="video" viewBox="0 0 24 24">
-    <path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4" />
-    <path d="M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8" />
+  <symbol id="movie" viewBox="0 0 24 24">
+    <path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12" />
+    <path d="M8 4l0 16" />
+    <path d="M16 4l0 16" />
+    <path d="M4 8l4 0" />
+    <path d="M4 16l4 0" />
+    <path d="M4 12l16 0" />
+    <path d="M16 8l4 0" />
+    <path d="M16 16l4 0" />
   </symbol>
   <symbol id="photo" viewBox="0 0 24 24">
     <path d="M15 8h.01" />
@@ -153,5 +159,9 @@
     <path d="M13 11l-1 0" />
     <path d="M11 13l-1 0" />
     <path d="M13 15l-1 0" />
+  </symbol>
+  <symbol id="eye" viewBox="0 0 24 24">
+    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+    <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
   </symbol>
 </svg>

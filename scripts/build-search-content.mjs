@@ -33,12 +33,14 @@ write("assets/desktop-mark.svg", readFileSync(new URL("../desktop/Brand/macbette
 for (const language of Object.keys(languagePages)) {
   const canonical = canonicalForLanguage(language);
   const { document } = parseHTML(template);
-  const { t, localized, apps, copy, architectureLabels } = renderStaticCatalog(document, language, catalog, canonical);
+  const { t, localized, apps, copy, architectureLabels, minimumOSLabel } = renderStaticCatalog(document, language, catalog, canonical);
   document.querySelector("[data-desktop-version]").textContent = `v${desktopVersion}`;
   document.querySelector("[data-desktop-minimum]").textContent = `macOS ${desktopMinimum.replace(/\.0$/, "")}+`;
   document.querySelector("[data-desktop-release]").setAttribute("href", releaseURL);
   document.querySelectorAll("[data-desktop-download]").forEach(link => {
-    link.setAttribute("href", `${downloadRoot}/MacBetter-${desktopVersion}-${link.dataset.desktopDownload}.dmg`);
+    const platform = { arm64: "Mac-AppleSilicon", x86_64: "Mac-Intel" }[link.dataset.desktopDownload];
+    if (!platform) throw new Error(`Unknown desktop download target: ${link.dataset.desktopDownload}`);
+    link.setAttribute("href", `${downloadRoot}/MacBetter-${desktopVersion}-${platform}.dmg`);
   });
   document.documentElement.lang = t("htmlLang");
   document.title = t("pageTitle");
@@ -82,11 +84,16 @@ for (const language of Object.keys(languagePages)) {
     if (!chip || sourceURL?.protocol !== "https:" || sourceURL.username || sourceURL.password) {
       throw new Error(`Missing chip status or HTTPS source for ${app.id}`);
     }
+    const requirement = app.minimumMacOS;
+    if (!requirement || (requirement.version ? !/^\d+(\.\d+){0,2}$/.test(requirement.version) || !URL.canParse(requirement.source) || new URL(requirement.source).protocol !== "https:" || (requirement.intelVersion && !/^\d+(\.\d+){0,2}$/.test(requirement.intelVersion)) : !["unknown", "browser", "variable"].includes(requirement.kind))) {
+      throw new Error(`Missing or invalid minimum macOS requirement for ${app.id}`);
+    }
     markdown.push(`## ${line(app.name)}`, "", line(localized(app, "summary")), "",
       `- ${labels.category}: ${t(`category.${app.category}`)}`,
       `- ${labels.license}: ${app.license}`,
       `- ${app.status.level === "tested" ? labels.tested : labels.checked}`,
       `- ${labels.system}: ${line(localized(app, "compatibility"))}`,
+      `- ${t("minimumOS")}: ${minimumOSLabel(app)}${requirement.source ? ` · [${t("minimumSource")}](${requirement.source})` : ""}`,
       `- ${t("chipLabel")}: ${chip[language]} · [${t("chipSource")}](${app.architecture.source})`,
       `- ${labels.permissions}: ${line(localized(app, "permissions"))}`,
       `- [${labels.site}](${app.homepage}) · [${labels.source}](${app.github}) · [${labels.download}](${app.download})`, "");

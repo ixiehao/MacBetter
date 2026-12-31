@@ -6,14 +6,18 @@
     "node": ">=22"
   },
   "scripts": {
-    "check": "node --check website/app.js && node --check website/previews.js && node --check website/seo.js && node --check scripts/update-cache-keys.mjs && node scripts/check-icons.mjs && node scripts/build-search-content.mjs --check && node --test scripts/tests/search-content.test.mjs",
+    "check": "node --check website/app.js && node --check website/previews.js && node --check website/seo.js && node scripts/update-cache-keys.mjs --check && node scripts/check-icons.mjs && node scripts/build-icon-sources.mjs --check && node scripts/build-search-content.mjs --check && node --test scripts/tests/search-content.test.mjs scripts/tests/maintenance.test.mjs && node scripts/check-links.mjs --local-only && node --test scripts/tests/link-check.test.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:links:local": "node scripts/check-links.mjs --local-only",
     "test:layout": "playwright test",
     "test:layout:report": "playwright show-report",
-    "build:search": "node scripts/update-cache-keys.mjs && node scripts/build-search-content.mjs",
+    "build:search": "node scripts/update-cache-keys.mjs && node scripts/build-icon-sources.mjs && node scripts/build-search-content.mjs",
+    "maintain:website": "npm run build:search && npm run check && npm run test:layout",
+    "maintain:desktop": "npm run build:search && npm run check && swift test --package-path desktop",
     "notify:search": "node scripts/submit-indexnow.mjs --submit"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.1",
+    "@playwright/test": "1.65.1",
     "linkedom": "0.18.15"
   }
 }

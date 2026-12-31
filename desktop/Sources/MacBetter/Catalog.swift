@@ -70,6 +70,45 @@ enum ChipSupport: String, Codable {
     }
 }
 
+struct MinimumMacOS: Codable {
+    var version: String?
+    var intelVersion: String?
+    var source: String?
+    var kind: String?
+
+    @MainActor func title(_ model: DesktopModel) -> String {
+        if let version {
+            if let intelVersion {
+                return "Apple Silicon: macOS \(version)+ · Intel: macOS \(intelVersion)+"
+            }
+            return "macOS \(version)+"
+        }
+        switch kind {
+        case "browser": return model.text("Depends on browser", "取决于浏览器", "ブラウザーに準拠")
+        case "variable": return model.text("Varies by build", "因安装方式而异", "ビルドによって異なる")
+        default: return model.text("Minimum OS unverified", "最低系统版本待核实", "最低OS未確認")
+        }
+    }
+
+    var isValid: Bool {
+        guard source == nil || source.flatMap(secureURL) != nil else { return false }
+        if let version {
+            return source != nil && kind == nil && Version(version) != nil && (intelVersion == nil || intelVersion.flatMap(Version.init) != nil)
+        }
+        return intelVersion == nil && ["unknown", "browser", "variable"].contains(kind ?? "unknown")
+    }
+
+    var isNewerThanCurrentOS: Bool {
+        var arm64: Int32 = 0
+        var size = MemoryLayout<Int32>.size
+        let isAppleSilicon = sysctlbyname("hw.optional.arm64", &arm64, &size, nil, 0) == 0 && arm64 == 1
+        let required = isAppleSilicon ? version : intelVersion ?? version
+        guard let required, let minimum = Version(required) else { return false }
+        let current = ProcessInfo.processInfo.operatingSystemVersion
+        return Version("\(current.majorVersion).\(current.minorVersion).\(current.patchVersion)").map { $0 < minimum } ?? false
+    }
+}
+
 struct CatalogApp: Codable, Identifiable {
     struct Status: Codable { let level: String }
     struct Architecture: Codable {
@@ -103,10 +142,13 @@ struct CatalogApp: Codable, Identifiable {
     let preview: Preview?
     let sortOrder: Int
     var architecture: Architecture?
+    var minimumMacOS: MinimumMacOS?
     var translations: [String: AppCopy]?
 
     var tested: Bool { status.level == "tested" }
     var chipSupport: ChipSupport { architecture?.support ?? .unverified }
+    var systemRequirement: MinimumMacOS { minimumMacOS ?? MinimumMacOS() }
+
 
     func copy(_ language: Language) -> AppCopy {
         translations?[language.rawValue] ?? AppCopy(
@@ -123,7 +165,9 @@ struct CatalogApp: Codable, Identifiable {
         }
         let url = CatalogService.site.appendingPathComponent(icon)
         guard let iconHash, iconHash.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil else { return url }
-        return url.appending(queryItems: [URLQueryItem(name: "v", value: iconHash)])
+        var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        components?.queryItems = [URLQueryItem(name: "v", value: iconHash)]
+        return components?.url
     }
 
     func matches(_ query: String, categoryTitle: String, language: Language) -> Bool {
@@ -146,12 +190,13 @@ struct CatalogSnapshot: Codable {
     let categories: [CatalogCategory]
     let apps: [CatalogApp]
 
-    func withFallbackArchitectures(from earlier: Self) -> Self {
+    func withFallbackCompatibility(from earlier: Self) -> Self {
         let previous = Dictionary(uniqueKeysWithValues: earlier.apps.map { ($0.id, $0) })
         let enriched = apps.map { app in
-            guard app.architecture == nil, let old = previous[app.id], old.github == app.github else { return app }
+            guard let old = previous[app.id], old.github == app.github else { return app }
             var enrichedApp = app
-            enrichedApp.architecture = old.architecture
+            enrichedApp.architecture = app.architecture ?? old.architecture
+            enrichedApp.minimumMacOS = app.minimumMacOS ?? old.minimumMacOS
             return enrichedApp
         }
         return Self(schemaVersion: schemaVersion, essentials: essentials, categories: categories, apps: enriched)
@@ -168,6 +213,7 @@ struct CatalogSnapshot: Codable {
               apps.allSatisfy({ app in
                   !app.name.isEmpty && app.iconURL != nil &&
                   (app.architecture == nil || app.architecture.flatMap({ secureURL($0.source) }) != nil) &&
+                  (app.minimumMacOS?.isValid ?? true) &&
                   categoryIDs.contains(app.category) && Set(app.categories).isSubset(of: categoryIDs) &&
                   languages.allSatisfy { app.translations?[$0]?.summary.isEmpty == false }
               }) else { throw CatalogError.invalid }
@@ -193,7 +239,7 @@ struct CatalogService {
 
     init(session: URLSession = publicSession(), cacheFile: URL? = nil) {
         self.session = session
-        self.cacheFile = cacheFile ?? URL.applicationSupportDirectory
+        self.cacheFile = cacheFile ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("MacBetter", isDirectory: true)
             .appendingPathComponent("catalog-v1.json")
     }
@@ -274,7 +320,7 @@ struct CatalogService {
         return try CatalogSnapshot(
             schemaVersion: 1, essentials: baseline.essentials.filter { id in apps.contains { $0.id == id } },
             categories: categories, apps: apps.sorted { $0.sortOrder < $1.sortOrder }
-        ).withFallbackArchitectures(from: baseline).validated()
+        ).withFallbackCompatibility(from: baseline).validated()
     }
 
     private func contents(_ path: String) async throws -> Data {

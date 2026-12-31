@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct CatalogFilterBar: View {
-    let model: DesktopModel
+    @ObservedObject var model: DesktopModel
     let categories: [CatalogCategory]
     let total: Int
     let counts: [String: Int]
@@ -9,24 +9,39 @@ struct CatalogFilterBar: View {
     @Binding var onlyTested: Bool
     @Binding var chip: ChipFilter
     @State private var leadingCategory: String?
+    @State private var requestedCategory: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 11) {
             chip(id: "all", title: model.text("All", "全部", "すべて"), count: total, icon: "apps")
             boundary
-            ScrollView(.horizontal) {
-                LazyHStack(spacing: 7) {
-                    ForEach(categories) { item in
-                        chip(id: item.id, title: item.title(model.language), count: counts[item.id, default: 0])
-                            .id(item.id)
+            ScrollViewReader { scroll in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 7) {
+                        ForEach(categories) { item in
+                            chip(id: item.id, title: item.title(model.language), count: counts[item.id, default: 0])
+                                .id(item.id)
+                                .background(GeometryReader { geometry in
+                                    Color.clear.preference(key: CategoryPositions.self, value: [item.id: geometry.frame(in: .named("categories"))])
+                                })
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+                .coordinateSpace(name: "categories")
+                .onPreferenceChange(CategoryPositions.self) { positions in
+                    leadingCategory = categories.first { (positions[$0.id]?.maxX ?? 0) > 0 }?.id
+                }
+                .onChange(of: requestedCategory) { id in
+                    if let id {
+                        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.17)) {
+                            scroll.scrollTo(id, anchor: .leading)
+                        }
+                        requestedCategory = nil
                     }
                 }
-                .scrollTargetLayout()
-                .padding(.vertical, 4)
             }
-            .scrollPosition(id: $leadingCategory, anchor: .leading)
-            .scrollIndicators(.hidden)
             .accessibilityLabel(model.text("Categories", "软件分类", "カテゴリ"))
 
             HStack(spacing: 3) {
@@ -66,7 +81,7 @@ struct CatalogFilterBar: View {
         .padding(.horizontal, 26)
         .padding(.vertical, 4)
         .background(Color(nsColor: .controlBackgroundColor))
-        .onChange(of: categories.map(\.id)) { _, newIDs in
+        .onChange(of: categories.map(\.id)) { newIDs in
             if category != "all" && !newIDs.contains(category) { category = "all" }
         }
     }
@@ -117,9 +132,7 @@ struct CatalogFilterBar: View {
         return Button {
             let next = min(max(0, leadingIndex + direction * 2), categories.count - 1)
             guard categories.indices.contains(next) else { return }
-            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.17)) {
-                leadingCategory = categories[next].id
-            }
+            requestedCategory = categories[next].id
         } label: {
             Glyph(name: direction < 0 ? "chevron-left" : "chevron-right")
                 .frame(width: 24, height: 30)
@@ -129,5 +142,12 @@ struct CatalogFilterBar: View {
         .accessibilityLabel(label)
         .help(label)
         .disabled(categories.isEmpty || (direction < 0 ? leadingIndex == 0 : leadingIndex >= categories.count - 1))
+    }
+}
+
+private struct CategoryPositions: PreferenceKey {
+    static var defaultValue: [String: CGRect] = [:]
+    static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, latest in latest })
     }
 }

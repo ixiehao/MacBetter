@@ -2,13 +2,11 @@
 
 [English](README.md) · **中文** · [日本語](README.ja.md)
 
-<p align="center"><img src="docs/promotion/macbetter-overview-zh.webp" width="790" alt="MacBetter — 找到合适的 Mac 软件 发现免费开源应用，查看实用信息与官方入口。"></p>
-
 由社区共同维护的免费开源 macOS 软件目录。按用途找工具，了解使用要求，直达官方项目。
 
 **[浏览软件目录](https://ixiehao.github.io/MacBetter/zh.html)** · **[推荐一款软件](https://github.com/ixiehao/MacBetter/issues/new?template=recommend-an-app.yml)**
 
-**[下载 MacBetter 桌面版](https://ixiehao.github.io/MacBetter/zh.html#desktop)**，提供 Apple 芯片版和 Intel 版，要求 macOS 14 或更新版本。可离线浏览目录、识别本机已安装的受支持软件并检查更新。
+**[下载 MacBetter 桌面版](https://ixiehao.github.io/MacBetter/zh.html#desktop)**，提供 Apple 芯片版和 Intel 版，要求 macOS 12 或更新版本。可离线浏览目录、识别本机已安装的受支持软件并检查更新。
 
 ## 这里有什么
 

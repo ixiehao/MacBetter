@@ -32,10 +32,13 @@ for (const language of Object.keys(languagePages)) {
       ['meta[name="twitter:image:alt"]', copy[language].pageTitle]
     ]) assert.equal(document.querySelector(selector).getAttribute("content"), value);
     assert.equal(document.querySelectorAll("#app-grid > .app-card").length, apps.length);
+    assert.equal(document.querySelector("[data-desktop-minimum]").textContent, "macOS 12+");
+    assert.equal(document.querySelector(".system-version-guide").textContent, copy[language].systemVersionGuide);
     const version = document.querySelector("[data-desktop-version]").textContent.slice(1);
-    for (const architecture of ["arm64", "x86_64"]) {
+    assert.equal(document.querySelector('[data-i18n="desktopSigning"]').textContent, copy[language].desktopSigning);
+    for (const [architecture, platform] of Object.entries({ arm64: "Mac-AppleSilicon", x86_64: "Mac-Intel" })) {
       assert.equal(document.querySelector(`[data-desktop-download="${architecture}"]`).href,
-        `https://github.com/ixiehao/MacBetter/releases/download/v${version}/MacBetter-${version}-${architecture}.dmg`);
+        `https://github.com/ixiehao/MacBetter/releases/download/v${version}/MacBetter-${version}-${platform}.dmg`);
     }
     const graph = JSON.parse(document.querySelector("#site-schema").textContent)["@graph"];
     assert.equal(graph.find(node => node["@type"] === "CollectionPage").url, canonical);
@@ -55,19 +58,15 @@ for (const language of Object.keys(languagePages)) {
       assert.equal(card.querySelector(".download-link").getAttribute("href"), app.download);
       assert.equal(card.dataset.chipSupport, app.architecture.support);
       assert.ok(card.querySelector(".app-chip").textContent.trim());
+      const minimum = card.querySelector(".app-minimum").textContent;
+      assert.ok(minimum.trim(), app.id);
+      if (app.minimumMacOS.version) {
+        assert.ok(minimum.includes(`macOS ${app.minimumMacOS.version}+`), app.id);
+        if (app.minimumMacOS.intelVersion) assert.ok(minimum.includes(`Intel: macOS ${app.minimumMacOS.intelVersion}+`));
+        assert.equal(card.querySelector(".minimum-source").href, app.minimumMacOS.source);
+      }
       assert.equal(card.querySelector(".chip-source").href, app.architecture.source);
       assert.ok(document.querySelector('link[type="text/markdown"]'));
-    }
-    const featured = [...document.querySelectorAll("#video-showcase-grid .video-showcase-card")];
-    assert.equal(featured.length, 2);
-    for (const [index, [id, project, stem]] of [["video-locator", "VideoLocator", "share-find-videos"], ["shotmap", "ShotMap", "share-highlights"]].entries()) {
-      const card = featured[index];
-      const image = card.querySelector("img");
-      const website = `https://ixiehao.github.io/${project}/`;
-      assert.equal(card.getAttribute("href"), website + (language === "en" ? "" : `${language}/`));
-      assert.equal(image.getAttribute("src"), `assets/showcase/${id}-${language}-600.webp`);
-      assert.equal(image.getAttribute("loading"), "lazy");
-      assert.equal(document.querySelector(`#app-${id}`).dataset.previewImage, `${website}assets/${stem}-${language}.png`);
     }
     assert.equal(document.querySelectorAll("[data-language]").length, 3);
     for (const [alternate] of Object.entries(languagePages)) {

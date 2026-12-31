@@ -93,6 +93,23 @@ npm run test:layout
 
 新增或替换图标时运行 `node scripts/check-icons.mjs`，再检查浏览器实际解码成功（`naturalWidth > 0`、没有 `data-icon-fallback`）。HTTP 200 不代表图片有效或允许跨站显示，应留意 `Cross-Origin-Resource-Policy`。加载失败时使用本站通用图标兜底；兜底不替代修复真实素材。
 
+### 官方链接巡检
+
+`npm run check` 中的链接检查只在本地运行：校验 URL 语法并确认每条 `icon` / `webIcon` 资源存在，不访问外网。需要确认官方入口和截图地址是否仍可用时运行完整巡检：
+
+```sh
+npm run check:links
+```
+
+脚本读取 `website/data/apps.json` 的 `homepage`、`github`、`download`、`architecture.source` 与 `preview` 地址，去重后逐个检查，并在同一份报告里复核本地图标资源。
+
+- 只发送只读 `HEAD`；服务器拒绝 HEAD（400/403/405/406/501）时回退到带 `Range: bytes=0-0` 的 `GET`，不提交表单、不保存响应正文。
+- 同一主机两次请求至少间隔 750ms，全局最多 4 个并发，单请求超时 12 秒；408/429/503 按 `Retry-After` 最多重试 2 次（上限 30 秒）。
+- 结构化报告默认写入 `reports/link-check.json`（已排除出 Git），包含 `generatedAt`、`summary`、`failures`，每项记录状态码、最终地址、请求方法、尝试过程与最近检查时间 `checkedAt`。有失效项、无效 URL 或缺失图标时退出码为 1；`--local-only`、`--output`、`--markdown`、`--host-delay` 等参数见 `--help`。
+- 巡检会真实访问上游站点。失效项可能只是对方临时故障、限流或对自动请求返回 403，先人工打开官方页面复核，再决定更换链接或保留。
+
+`.github/workflows/link-check.yml` 每周一 02:23 UTC 及手动触发运行完整巡检，把 JSON 与 Markdown 摘要上传为 Actions artifact，并写入 job summary。外部站点波动不拦截 PR 和部署；自动检查失败时仍按报告复核。
+
 Pages 工作流在上传站点前自动执行图标、脚本、三语文案和浏览器布局检查；任一项失败都不会发布。
 
 ## 发布边界

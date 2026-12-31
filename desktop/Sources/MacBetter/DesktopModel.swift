@@ -1,8 +1,8 @@
 import Foundation
-import Observation
+import Combine
 
-@MainActor @Observable
-final class DesktopModel {
+@MainActor
+final class DesktopModel: ObservableObject {
     enum CatalogState { case bundled, refreshing, synced, offline, unsaved, unavailable }
     enum UpdateState {
         case waiting, checking, manual, multiple, unreadable
@@ -21,23 +21,23 @@ final class DesktopModel {
     private var checkingClient = false
     private var needsClientFeedback = false
     private var announcedClientVersion: String?
-    var clientUpdateNotice: ClientUpdateNotice?
+    @Published var clientUpdateNotice: ClientUpdateNotice?
 
     private let service: CatalogService
     private let releaseService: ReleaseService
-    private var cache: CatalogCache?
+    @Published private var cache: CatalogCache?
     private var started = false
 
-    var languagePreference: String {
+    @Published var languagePreference: String {
         didSet { UserDefaults.standard.set(languagePreference, forKey: "displayLanguage") }
     }
     var language: Language { languagePreference == "system" ? .system : Language(rawValue: languagePreference) ?? .en }
-    var snapshot: CatalogSnapshot?
-    var catalogState: CatalogState
+    @Published var snapshot: CatalogSnapshot?
+    @Published var catalogState: CatalogState
     var syncedAt: Date? { cache?.checkedAt }
-    var inventory: [InstalledApp] = []
-    var updates: [String: UpdateState] = [:]
-    var isChecking = false
+    @Published var inventory: [InstalledApp] = []
+    @Published var updates: [String: UpdateState] = [:]
+    @Published var isChecking = false
 
     init(service: CatalogService = CatalogService()) {
         self.service = service
@@ -46,7 +46,7 @@ final class DesktopModel {
         let saved = service.cached()
         let bundled = try? CatalogService.bundled()
         let initial = saved.map { cache in
-            bundled.map { cache.snapshot.withFallbackArchitectures(from: $0) } ?? cache.snapshot
+            bundled.map { cache.snapshot.withFallbackCompatibility(from: $0) } ?? cache.snapshot
         } ?? bundled
         cache = saved
         snapshot = initial
@@ -104,7 +104,7 @@ final class DesktopModel {
             let baseline = snapshot ?? CatalogSnapshot(schemaVersion: 1, essentials: [], categories: [], apps: [])
             let fresh = try await service.refresh(previous: cache, baseline: baseline)
             try Task.checkCancellation()
-            snapshot = fresh.snapshot.withFallbackArchitectures(from: baseline)
+            snapshot = fresh.snapshot.withFallbackCompatibility(from: baseline)
             cache = fresh
             do {
                 try service.save(fresh)

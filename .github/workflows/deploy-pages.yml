@@ -56,7 +56,10 @@ jobs:
           cache: npm
       - name: Install pinned test dependencies
         run: npm ci --ignore-scripts
+      # These checks are independent of the browser and language. Every matrix
+      # entry is still required before deployment, including this check.
       - name: Validate catalog icons and scripts
+        if: matrix.browser == 'chromium' && matrix.language == 'en'
         run: npm run check
       - name: Install test browsers
         run: npx playwright install --with-deps ${{ matrix.browser }}
