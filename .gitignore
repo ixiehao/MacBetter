@@ -4,3 +4,4 @@ test-results/
 desktop/.build/
 desktop/dist/
 .DS_Store
+reports/

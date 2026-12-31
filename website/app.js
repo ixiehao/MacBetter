@@ -1,11 +1,11 @@
-import { canonicalForLanguage, languageFromURL, markdownPages, schemaForCatalog, socialCardForLanguage } from "./seo.js?v=44d66fa6b207";
+import { canonicalForLanguage, languageFromURL, markdownPages, schemaForCatalog, socialCardForLanguage } from "./seo.js?v=b5b9b5188a9a";
 
 const categories = ["all", "office", "notes", "video", "player", "audio", "image", "capture", "browser", "download", "archives", "files", "launcher", "menu", "maintenance", "privacy", "productivity", "efficiency"];
 const categoryIcons = {
   all: "apps",
   office: "briefcase",
   notes: "notebook",
-  video: "video",
+  video: "movie",
   player: "player-play",
   audio: "headphones",
   image: "photo",
@@ -24,7 +24,7 @@ const categoryIcons = {
 const licenseOrder = ["MIT", "Zlib", "GPL-2.0", "GPL-3.0", "GPL-2.0 / GPL-3.0", "AGPL-3.0", "MPL-2.0", "Apache-2.0", "Unlicense", "LGPL-2.1", "LGPL-3.0", "BSD-2-Clause", "BSD-3-Clause"];
 const categoryOrder = ["video", "player", "audio", "image", "capture", "browser", "download", "launcher", "menu", "office", "notes", "productivity", "archives", "files", "maintenance", "privacy", "efficiency"];
 const workflowOrder = {
-  video: ["shotmap", "video-locator", "mp4flow", "any2webp", "handbrake", "lossless-cut", "subler", "mediainfo", "subtitle-edit", "openscreen", "blender"],
+  video: ["shotmap", "mp4flow", "any2webp", "handbrake", "lossless-cut", "subler", "mediainfo", "subtitle-edit", "openscreen", "blender"],
   player: ["iina", "vlc", "mpv", "kodi", "jellyfin-media-player", "cog", "feishin", "yesplaymusic"],
   audio: ["cog", "feishin", "audacity", "mixxx", "musescore", "finetune", "background-music", "yesplaymusic"],
   image: ["lumaview", "shotmap", "macshot", "flameshot", "imageoptim", "any2webp", "darktable", "rawtherapee", "krita", "drawio-desktop", "blender", "freecad", "godot"],
@@ -43,7 +43,6 @@ const workflowOrder = {
   efficiency: ["github-desktop", "vscodium", "zed", "codeedit", "xcodes", "buildlume", "alacritty", "dbeaver", "tablepro", "bruno", "kilobat-cli", "utm", "hammerspoon", "swiftbar"]
 };
 const siteURL = "https://ixiehao.github.io/MacBetter/";
-const videoShowcaseAppIds = ["video-locator", "shotmap"];
 const essentialAppIds = ["lumaview", "iina", "macshot", "ezntfs", "macrar", "firefox", "launchpad-back", "purge"];
 const defaultLanguage = "en";
 const languageStorageKey = "MacBetter-language";
@@ -52,8 +51,6 @@ const ogLocales = { zh: "zh_CN", en: "en_US", ja: "ja_JP" };
 
 const copy = {
   zh: {
-    videoShowcaseHeading: "快速找到想要的视频",
-    videoShowcaseAlt: "查看 {name} 的功能图",
     essentialsHeading: "新 Mac 必备工具",
     essentialsCopy: "日常刚需，一次配齐。",
     essentialsFor: "查看 {name}：{task}",
@@ -72,7 +69,13 @@ const copy = {
     desktopApple: "Apple Silicon 版",
     desktopIntel: "Intel 版",
     desktopChecksums: "发行说明与校验文件",
-    desktopSigning: "采用临时签名，未经 Apple 公证。",
+    desktopSigning: "Developer ID 签名，已通过 Apple 公证。",
+    minimumOS: "最低系统版本",
+    minimumUnknown: "最低版本待核实",
+    minimumVariable: "系统要求因安装方式而异",
+    minimumBrowser: "系统要求取决于浏览器",
+    minimumSource: "系统要求来源",
+    systemVersionGuide: "查看你的系统版本：屏幕左上角  → 关于本机。请在下载前核对软件当前版本的最低系统要求。",
     chipLabel: "芯片兼容性",
     chipSource: "芯片支持来源",
     chipAll: "所有芯片",
@@ -123,7 +126,7 @@ const copy = {
     projectSiteFor: "打开 {name} 项目主页",
     downloadFor: "下载 {name}",
     iconAlt: "{name} 图标",
-    previewFor: "预览 {name} 的软件图片",
+    previewFor: "预览 {name} 的软件截图",
     previewLabel: "预览",
     projectSite: "项目主页",
     download: "下载",
@@ -162,8 +165,6 @@ const copy = {
     footerStarAsk: "如果 MacBetter 对你有用，欢迎在 GitHub 上点一颗 star，让更多人发现它。"
   },
   en: {
-    videoShowcaseHeading: "Find the right video",
-    videoShowcaseAlt: "Product overview of {name}",
     essentialsHeading: "New Mac essentials",
     essentialsCopy: "Everyday tasks, covered.",
     essentialsFor: "View {name}: {task}",
@@ -182,7 +183,13 @@ const copy = {
     desktopApple: "Apple Silicon DMG",
     desktopIntel: "Intel DMG",
     desktopChecksums: "Release notes and checksums",
-    desktopSigning: "Ad-hoc signed. Not notarized by Apple.",
+    desktopSigning: "Developer ID signed and notarized by Apple.",
+    minimumOS: "Minimum OS",
+    minimumUnknown: "Minimum OS unverified",
+    minimumVariable: "OS varies by build",
+    minimumBrowser: "OS depends on browser",
+    minimumSource: "System requirements source",
+    systemVersionGuide: "Check your version in  → About This Mac. Compare it with the current release’s minimum OS before downloading.",
     chipLabel: "Chip compatibility",
     chipSource: "Source for chip support",
     chipAll: "All chips",
@@ -233,7 +240,7 @@ const copy = {
     projectSiteFor: "Open the {name} project site",
     downloadFor: "Download {name}",
     iconAlt: "{name} icon",
-    previewFor: "Preview {name}",
+    previewFor: "Preview a screenshot of {name}",
     previewLabel: "Preview",
     projectSite: "Project site",
     download: "Download",
@@ -272,8 +279,6 @@ const copy = {
     footerStarAsk: "If MacBetter is useful to you, give it a star on GitHub — it helps more people find it."
   },
   ja: {
-    videoShowcaseHeading: "見たい動画をすばやく探す",
-    videoShowcaseAlt: "{name}の機能紹介",
     essentialsHeading: "新しいMacに、まずこのアプリ",
     essentialsCopy: "毎日の作業に、このセット。",
     essentialsFor: "{name}を見る：{task}",
@@ -292,7 +297,13 @@ const copy = {
     desktopApple: "Apple Silicon 版",
     desktopIntel: "Intel 版",
     desktopChecksums: "リリースノートとチェックサム",
-    desktopSigning: "アドホック署名済み。Appleの公証は受けていません。",
+    desktopSigning: "Developer ID で署名済み、Appleの公証済み。",
+    minimumOS: "最低OS",
+    minimumUnknown: "最低OS未確認",
+    minimumVariable: "OSはビルドに準拠",
+    minimumBrowser: "OSはブラウザーに準拠",
+    minimumSource: "動作環境の確認元",
+    systemVersionGuide: "画面左上の → このMacについてでOSのバージョンを確認し、ダウンロード前に現行版の最低OSと照合してください。",
     chipLabel: "対応チップ",
     chipSource: "対応チップの確認元",
     chipAll: "すべてのチップ",
@@ -343,7 +354,7 @@ const copy = {
     projectSiteFor: "{name} のプロジェクトページを開く",
     downloadFor: "{name} をダウンロード",
     iconAlt: "{name}のアイコン",
-    previewFor: "{name}の画像をプレビュー",
+    previewFor: "{name}のスクリーンショットをプレビュー",
     previewLabel: "プレビュー",
     projectSite: "プロジェクトページ",
     download: "ダウンロード",
@@ -387,10 +398,9 @@ const appCopy = {
   en: {
     "ytdownloader": {"summary": "Download videos, audio, and playlists from YouTube and other sites, with quality selection and batch downloads.", "recommendation": "Paste a link. Save the video.", "tags": ["Video downloads", "Playlists", "Audio extraction"], "compatibility": "Official Apple Silicon and Intel builds; tested on macOS 27. Follow the project instructions for yt-dlp and other components. The Mac release is unsigned.", "permissions": "Reading Chrome Cookies requires access to Chrome app data. On macOS 27, enable Google Chrome under YTDownloader in Files & Folders."},
     "macpacker": {"summary": "Browse and preview archives in a native Mac interface. Create ZIP and 7z files, open RAR, and extract only what you need.", "recommendation": "Take one file out, not the whole archive.", "tags": ["Archives", "ZIP / 7z", "Preview contents"], "compatibility": "The current release requires macOS 14.6+ and supports Intel and Apple Silicon. Official DMG / ZIP builds are signed and notarized; macOS 13 support ended at v0.14.1.", "permissions": "Accesses selected archives and output folders. Enable Finder and Quick Look extensions when needed."},
-    "peazip": {"summary": "A cross-platform archive manager for ZIP, 7z, TAR, and RAR extraction, with encryption, split volumes, and integrity checks.", "recommendation": "Handle mixed archive formats in one place.", "tags": ["Archives", "Multiple formats", "Encryption & splitting"], "compatibility": "Separate official macOS packages are available for Intel and Apple Silicon. Mac builds lack Developer ID signing and may be blocked on first launch; see the official installation notes.", "permissions": "Reads selected files and writes to the chosen destination. Finder services are optional. Compression and RAR extraction are free; RAR creation is not supported."},
+    "peazip": {"summary": "A cross-platform archive manager for ZIP, 7z, TAR, and RAR extraction, with encryption, split volumes, and integrity checks.", "recommendation": "Handle mixed archive formats in one place.", "tags": ["Archives", "Multiple formats", "Encryption & splitting"], "compatibility": "v11.5.0: official package binaries were inspected. Main 7z functions need macOS 11+ on Apple Silicon or 10.15+ on Intel. Zstd needs macOS 12+, Brotli and 7zalt need 13+, and Zpaq needs 15+ on Apple Silicon or 14+ on Intel. Mac builds lack Developer ID signing and may be blocked on first launch; see the official installation notes.", "permissions": "Reads selected files and writes to the chosen destination. Finder services are optional. Compression and RAR extraction are free; RAR creation is not supported."},
     "macrar": {"summary": "A native archive manager with ZIP, 7z, and TAR creation, RAR extraction, encryption, split volumes, and Finder actions.", "recommendation": "A familiar WinRAR-style workflow on Mac.", "tags": ["Archives", "RAR extraction", "Finder actions"], "compatibility": "macOS 13+; Universal builds support Intel and Apple Silicon. Official GitHub DMG / ZIP builds are signed and notarized. ZIP, 7z, and TAR creation and RAR extraction are free.", "permissions": "Reads selected files and writes to the chosen destination; enable Finder Quick Actions as needed. Creating or modifying RAR requires your own paid RARLAB rar tool (a trial is available). MIT covers MacRAR source only; 7-Zip and other components retain their own terms."},
-    "shotmap": {"summary": "Find the right video at a glance by choosing highlight frames and saving one storyboard per clip.", "recommendation": "Use filenames and timecodes to find the source.", "tags": ["Highlight frames", "Storyboards", "Offline processing"], "compatibility": "macOS 13+ · Intel and Apple Silicon", "permissions": "Local file access: processes only the videos you select."},
-    "video-locator": {"summary": "Find local videos by tag or scene description, then jump to the matching moment.", "recommendation": "Keep frequently used footage easy to find.", "tags": ["Tag search", "Visual search", "Timestamps"], "compatibility": "macOS 14+ · Intel and Apple Silicon · Visual search requires Apple Silicon and a video index", "permissions": "Reads video folders you choose and keeps indexes and tags on your Mac."},
+    "shotmap": {"summary": "Turn local videos into storyboard sheets with smart frame selection, manual adjustments, and batch PNG / JPG export.", "recommendation": "Review a long video at a glance.", "tags": ["Swift-native","Offline processing","Video","Images"], "compatibility": "macOS 13+ · Intel and Apple Silicon", "permissions": "Local file access: processes only the videos you select."},
     lumaview: { summary: "Browse local images and PDFs in a lightweight viewer, with folder navigation, EXIF details, zoom, rotation, and printing.", recommendation: "Viewing images should stay lightweight.", tags: ["Swift-native", "Images & PDFs", "Lightweight"], compatibility: "macOS 12+ · Intel and Apple Silicon", permissions: "Local file access to images, PDFs, and folders you choose." },
     "mp4flow": {"summary": "Batch-convert videos to MP4, trim and merge clips, adjust the picture, and choose audio tracks, subtitles, and a target file size.", "recommendation": "Make an MP4 without opening an editor.", "tags": ["Swift-native","Local processing","MP4"], "compatibility": "macOS 13+ · Intel and Apple Silicon · Requires local FFmpeg / ffprobe", "permissions": "Local file access: processes only the videos you select."},
     "launchpad-back": {"summary": "Restores the familiar Launchpad experience: grid, pages, folders, drag and drop, and search.", "recommendation": "Find apps the familiar way again.", "tags": ["App launcher","Grid layout"], "compatibility": "Project requirements: macOS 15.6 or later.", "permissions": "The project release is not notarized. Follow the project’s Gatekeeper instructions before opening it."},
@@ -409,7 +419,7 @@ const appCopy = {
     "yt-dlp": {"summary": "A command-line downloader for audio and video from many supported sites.", "recommendation": "Automate permitted downloads with control.", "tags": ["Command line","Media download","Automation"], "compatibility": "Available on macOS through Python or a package manager. Follow the project’s installation instructions.", "permissions": "Save only content you are entitled to download, and follow the platform’s terms, copyright rules, and local law."},
     "macshot": {"summary": "A native macOS capture tool for screenshots, screen recording, annotation, OCR, scrolling capture, and GIF export.", "recommendation": "Capture, annotate, and share in one pass.", "tags": ["Screenshots","Screen recording","Scrolling capture"], "permissions": "Requires Screen Recording. macOS may also ask for Microphone, Accessibility, or Input Monitoring when you use relevant features.", "compatibility": "Native macOS releases are available. Check the requirements for the current version."},
     "imageoptim": {"summary": "A macOS image optimizer that reduces file size through a simple drag-and-drop workflow.", "recommendation": "Make images lighter before publishing.", "tags": ["Image optimization","Compression","Drag and drop"], "compatibility": "A native macOS app. Check the official site for current system requirements.", "permissions": "Processes only images you drop into the app or select. Keep the originals so you can restore them."},
-    "any2webp": {"summary": "Batch-convert images and video clips to WebP or GIF locally; combine images and edit animations.", "recommendation": "Convert a batch of images and clips in one go.", "tags": ["WebP", "Animated GIF", "Batch conversion"], "compatibility": "v0.2.30 · Apple Silicon only · macOS 26+. Current build is ad-hoc signed and not notarized by Apple.", "permissions": "Processes only the local files you select. Video input requires local FFmpeg and ffprobe; check or install them in Help → Video Dependencies."},
+    "any2webp": {"summary": "Batch-convert images and video clips to WebP or GIF locally; combine images and edit animations.", "recommendation": "Convert a batch of images and clips in one go.", "tags": ["WebP", "Animated GIF", "Batch conversion"], "compatibility": "v0.3.0 · Apple Silicon and Intel · macOS 13+. Both installers are Developer ID signed and notarized by Apple.", "permissions": "Processes only the local files you select. Video input requires local FFmpeg and ffprobe; check or install them in Help → Check Dependencies."},
     "krita": {"summary": "A free, open-source digital painting app for illustration, concept art, comics, and animation.", "recommendation": "A real canvas for serious drawing.", "tags": ["Digital painting","Illustration","Animation"], "compatibility": "A macOS download is available. Check the official site for current system requirements.", "permissions": "Check the source before importing unfamiliar asset packs or scripts."},
     rectangle: { summary: "Snap, move, and resize macOS windows with keyboard shortcuts, edge gestures, and custom layouts.", recommendation: "Give every window a predictable place.", tags: ["Window management", "Keyboard shortcuts", "Snap layouts"], permissions: "Requires Accessibility permission to move and resize other apps’ windows.", compatibility: "The latest version requires macOS 14+. Version 1.100 supports macOS 10.15–13." },
     "aerospace": {"summary": "An i3-style tiling window manager for macOS, driven by keyboard shortcuts and a plain-text configuration file.", "recommendation": "Make window layout a keyboard habit.", "tags": ["Tiling window manager","Keyboard-first","Config file"], "permissions": "Requires Accessibility permission to control windows. The project is not notarized; review its official installation instructions before opening it.", "compatibility": "macOS installation instructions are available. Read the current limitations and configuration guide first."},
@@ -500,7 +510,7 @@ const appCopy = {
     "kodi": {"summary": "A media center for organizing local and network movies, shows, and music, with a remote-friendly interface.", "recommendation": "Turn scattered files into a media library.", "tags": ["Media center", "Library", "Big screen"], "compatibility": "Official stable installers support Intel and Apple Silicon on macOS 10.14 or later.", "permissions": "Reads media folders you add. Artwork lookup, network media, and add-ons use the internet; third-party add-ons have separate terms."},
     "cog": {"summary": "A native Mac audio player for lossless files, cue sheets, game music, and playlists, without importing a library first.", "recommendation": "Play your files without importing them.", "tags": ["Music player", "Lossless audio", "CUE"], "compatibility": "The current direct download requires macOS 12 or later and updates through Sparkle. An App Store edition is also available.", "permissions": "Reads authorized music folders. Online lyrics and Last.fm or ListenBrainz scrobbling connect when enabled."},
     "feishin": {"summary": "A desktop client for self-hosted music servers such as Navidrome and Jellyfin, with albums, playlists, and synced lyrics.", "recommendation": "A better front end for your music server.", "tags": ["Music player", "Self-hosted", "Lyrics"], "compatibility": "macOS releases include Intel and Apple Silicon installers. A compatible music server is required; this is not a standalone local-file player.", "permissions": "Connects to your configured music server. Online lyrics use external services; media-key control may request Accessibility access."},
-    "gopeed": {"summary": "A download manager for HTTP, HTTPS, torrents, and magnets, with queues, browser integration, and extensions.", "recommendation": "One queue for links and torrents.", "tags": ["Download manager", "Magnet links", "Extensions"], "compatibility": "Stable macOS releases offer Intel, Apple Silicon, and Universal installers. Version 2.0 also has beta builds; the download link selects the latest stable release.", "permissions": "Downloads to selected folders. Torrent tasks exchange data with peers; installed extensions add their own network functions."},
+    "gopeed": {"summary": "A download manager for HTTP, HTTPS, torrents, and magnets, with queues, browser integration, and extensions.", "recommendation": "One queue for links and torrents.", "tags": ["Download manager", "Magnet links", "Extensions"], "compatibility": "Stable v2.0.0 uses Go 1.27, which requires macOS 13 or later. The download link selects the latest stable release.", "permissions": "Downloads to selected folders. Torrent tasks exchange data with peers; installed extensions add their own network functions."},
     "ab-download-manager": {"summary": "Multi-connection downloads with resuming, categories, scheduled queues, and optional browser integration.", "recommendation": "Pause a large download and finish it later.", "tags": ["Resume downloads", "Queues", "Browser integration"], "compatibility": "Official releases include Intel and Apple Silicon DMGs. Browser integration uses an optional extension; resuming requires server support.", "permissions": "Reads download URLs and writes to selected folders. The optional browser extension receives download requests within its granted access."},
     "qbittorrent": {"summary": "An ad-free torrent and magnet client with queues, file selection, speed limits, and optional remote Web management.", "recommendation": "Torrent downloads without the ads.", "tags": ["BitTorrent", "Magnet links", "Queues"], "compatibility": "The official Mac download is currently 5.2.3 for macOS 13+. Other platforms may be newer; the project notes limited macOS maintenance. Source is GPLv2+; distributed binaries are GPLv3+.", "permissions": "Torrent downloads exchange data with peers. Remote Web management is optional and should be authenticated when enabled."},
     "transmission": {"summary": "A native Mac torrent client with a simple interface for magnets, speed limits, and seeding ratios.", "recommendation": "A clean Mac app for torrents.", "tags": ["BitTorrent", "Native Mac", "Magnet links"], "compatibility": "The current official Mac app requires macOS 12 or later and ships as a DMG. It uses a native interface rather than the Qt interface on other platforms.", "permissions": "Torrent tasks upload and download data with peers. Optional remote access exposes a management interface."},
@@ -518,10 +528,9 @@ const appCopy = {
   ja: {
     "ytdownloader": {"summary": "YouTubeなどの動画・音声・再生リストを保存。画質の選択や複数URLの一括ダウンロードに対応。", "recommendation": "リンクを貼って、動画を手元に。", "tags": ["動画ダウンロード", "再生リスト", "音声抽出"], "compatibility": "Apple Silicon用とIntel用の公式ビルドがあります。macOS 27で実使用を確認。yt-dlpなどは公式手順に沿って用意してください。Mac版は未署名です。", "permissions": "ChromeのCookieを読むには、Chromeのアプリデータへのアクセスが必要です。macOS 27では「ファイルとフォルダ」のYTDownloaderでGoogle Chromeを有効にします。"},
     "macpacker": {"summary": "Mac向けの圧縮ファイル管理アプリ。ZIP・7zの作成、RARなどの閲覧・プレビュー、必要なファイルだけの取り出しに対応。", "recommendation": "全部解凍せず、必要なファイルだけ。", "tags": ["圧縮・解凍", "ZIP / 7z", "中身をプレビュー"], "compatibility": "現行版はmacOS 14.6以降が必要で、IntelとApple Siliconに対応。公式DMG・ZIPは署名・公証済みです。macOS 13対応は旧版v0.14.1までです。", "permissions": "選択した圧縮ファイルと保存先にアクセスします。Finder・Quick Look拡張は必要に応じて有効にします。"},
-    "peazip": {"summary": "ZIP・7z・TARの作成やRARの解凍に対応する、クロスプラットフォームの圧縮ソフト。暗号化、分割、整合性チェックも備えています。", "recommendation": "形式が混在していても、一つで扱える。", "tags": ["圧縮・解凍", "多形式対応", "暗号化・分割"], "compatibility": "Intel用とApple Silicon用の公式Mac版があります。Developer IDによる署名がないため、初回起動がブロックされる場合があります。導入手順は公式案内を確認してください。", "permissions": "選択したファイルを読み書きし、指定先に保存します。Finderサービスの導入は任意です。圧縮とRARの解凍は無料で、RARの作成には対応していません。"},
+    "peazip": {"summary": "ZIP・7z・TARの作成やRARの解凍に対応する、クロスプラットフォームの圧縮ソフト。暗号化、分割、整合性チェックも備えています。", "recommendation": "形式が混在していても、一つで扱える。", "tags": ["圧縮・解凍", "多形式対応", "暗号化・分割"], "compatibility": "v11.5.0の公式バイナリを確認済み。標準7z機能はApple SiliconでmacOS 11以降、Intelで10.15以降。Zstdは12以降、Brotliと7zaltは13以降、ZpaqはApple Siliconで15以降、Intelで14以降が必要です。Developer IDによる署名がないため、初回起動がブロックされる場合があります。導入手順は公式案内を確認してください。", "permissions": "選択したファイルを読み書きし、指定先に保存します。Finderサービスの導入は任意です。圧縮とRARの解凍は無料で、RARの作成には対応していません。"},
     "macrar": {"summary": "ZIP・7z・TARの作成とRARの解凍に対応するMac向けアプリ。暗号化、分割、Finderのクイックアクションを使えます。", "recommendation": "Macでも、WinRARに近い操作感で。", "tags": ["圧縮・解凍", "RAR解凍", "Finder連携"], "compatibility": "macOS 13以降。Intel・Apple Silicon対応のUniversal版です。公式GitHubのDMG・ZIPは署名・公証済み。ZIP・7z・TARの作成とRARの解凍は無料です。", "permissions": "選択したファイルと保存先にアクセスし、Finderのクイックアクションは必要に応じて有効にします。RARの作成・変更には、別途有料のRARLAB製rarが必要です（試用あり）。MITはMacRARのソースコードに適用され、7-Zipなどの部品には各自のライセンスが適用されます。"},
-    "shotmap": {"summary": "見どころのコマを選び、動画ごとに一枚の一覧画像にまとめて、目的の動画をひと目で探せます。", "recommendation": "ファイル名とタイムコードで元の動画へ。", "tags": ["見どころのコマ", "一覧画像", "オフライン処理"], "compatibility": "macOS 13以降 · Intel / Apple Silicon", "permissions": "ローカルファイルへのアクセス：選択した動画だけを処理します。"},
-    "video-locator": {"summary": "タグや場面の説明でローカル動画を探し、元動画の該当時刻へ移動できます。", "recommendation": "何度も見返す動画素材の整理に。", "tags": ["タグ検索", "場面検索", "時刻へ移動"], "compatibility": "macOS 14以降 · Intel / Apple Silicon · 場面検索にはApple Siliconと索引の作成が必要", "permissions": "選択した動画フォルダにアクセスし、索引とタグはMacに保存します。"},
+    "shotmap": {"summary": "動画から自動で選んだコマを手動で調整。複数の動画を分割画像にまとめ、PNG / JPGで書き出せます。", "recommendation": "長い動画を、一枚で見返せる。", "tags": ["Swiftネイティブ","オフライン処理","動画","画像"], "compatibility": "macOS 13以降 · Intel / Apple Silicon", "permissions": "ローカルファイルへのアクセス：選択した動画だけを処理します。"},
     lumaview: { summary: "画像やPDFを軽快に閲覧。フォルダ内の画像送り、EXIF表示、拡大・回転、印刷に対応します。", recommendation: "画像を見るだけなら、軽くていい。", tags: ["Swiftネイティブ", "画像・PDF", "軽量"], compatibility: "macOS 12以降 · Intel / Apple Silicon", permissions: "選択した画像・PDF・フォルダへのアクセスが必要です。" },
     "mp4flow": {"summary": "動画をまとめてMP4に変換。カット・結合・画面調整に加え、音声トラックや字幕、目標ファイルサイズを選べます。", "recommendation": "MP4だけなら、重い編集ソフトは要らない。", "tags": ["Swiftネイティブ","ローカル処理","MP4"], "compatibility": "macOS 13以降 · Intel / Apple Silicon · FFmpeg / ffprobeが別途必要", "permissions": "ローカルファイルへのアクセス：選択した動画だけを処理します。"},
     "launchpad-back": {"summary": "従来のLaunchpadのグリッド、ページ、フォルダ、ドラッグ＆ドロップ、検索の操作感を再現します。", "recommendation": "アプリ探しを、手になじむ操作へ。", "tags": ["アプリ起動","グリッド","フォルダ"], "compatibility": "プロジェクトの要件：macOS 15.6以降。", "permissions": "配布版は公証されていません。起動前に、プロジェクトのGatekeeperに関する案内を確認してください。"},
@@ -540,7 +549,7 @@ const appCopy = {
     "yt-dlp": {"summary": "多数の対応サイトから動画・音声を取得できる、機能豊富なコマンドラインツールです。", "recommendation": "許可された保存を、きちんと自動化。", "tags": ["コマンドライン","動画・音声","ダウンロード"], "compatibility": "Pythonまたはパッケージ管理ツールでmacOSに導入できます。公式の手順に従ってください。", "permissions": "保存する権利のあるコンテンツだけを取得し、サービスの利用規約、著作権、地域の法律に従ってください。"},
     "macshot": {"summary": "注釈、スクロールキャプチャ、OCR、画面収録、簡易編集を一つにまとめたネイティブのキャプチャツールです。", "recommendation": "撮影から注釈まで、これ一つで。", "tags": ["スクリーンショット","画面収録","スクロールキャプチャ"], "permissions": "撮影・録画には「画面収録」許可が必要です。音声録音では「マイク」、グローバル操作では必要に応じて「アクセシビリティ」または「入力監視」を求めます。", "compatibility": "ネイティブのmacOS版があります。現在のバージョンの動作要件を確認してください。"},
     "imageoptim": {"summary": "画像をドラッグ＆ドロップで最適化し、見た目を保ちながらファイルサイズを小さくします。", "recommendation": "公開前の画像を、軽く整える。", "tags": ["画像圧縮","最適化","ドラッグ＆ドロップ"], "compatibility": "macOSネイティブアプリです。現在の動作要件は公式サイトで確認してください。", "permissions": "ドラッグまたは選択した画像だけを処理します。元に戻せるよう、原本を残しておくことをおすすめします。"},
-    "any2webp": {"summary": "画像や動画をMac上でWebP・GIFに一括変換。複数画像の合成やアニメーション編集にも対応。", "recommendation": "画像も動画も、まとめて一括変換。", "tags": ["WebP", "GIFアニメ", "一括変換"], "compatibility": "v0.2.30 · Apple Silicon専用 · macOS 26以降。現行ビルドはアドホック署名で、Appleの公証はありません。", "permissions": "選択したローカルファイルだけを処理します。動画の読み込みにはFFmpegとffprobeが必要です。「ヘルプ → 動画の依存ツール」から確認・導入できます。"},
+    "any2webp": {"summary": "画像や動画をMac上でWebP・GIFに一括変換。複数画像の合成やアニメーション編集にも対応。", "recommendation": "画像も動画も、まとめて一括変換。", "tags": ["WebP", "GIFアニメ", "一括変換"], "compatibility": "v0.3.0 · Apple シリコンと Intel · macOS 13 以降。両インストーラーは Developer ID で署名され、Apple の公証を受けています。", "permissions": "選択したローカルファイルだけを処理します。動画の読み込みにはFFmpegとffprobeが必要です。「ヘルプ → 依存ツールを確認」から確認・導入できます。"},
     "krita": {"summary": "イラスト、コンセプトアート、コミック制作に対応する、機能豊富なデジタルペイントソフトです。", "recommendation": "描くための道具が、ここにある。", "tags": ["デジタルペイント","イラスト","PSD"], "compatibility": "macOS版を配布しています。現在の動作要件は公式サイトで確認してください。", "permissions": "出所が不明な素材集やスクリプトを読み込む前に、提供元を確認してください。"},
     rectangle: { summary: "ショートカットやスナップ領域でウインドウを移動・リサイズし、画面を素早く整えます。", recommendation: "ウインドウの置き場所を、迷わず決める。", tags: ["ウインドウ整列", "ショートカット", "スナップ"], permissions: "ほかのアプリのウインドウを操作するため、「アクセシビリティ」へのアクセスが必要です。", compatibility: "最新版はmacOS 14以降が必要です。macOS 10.15〜13では1.100を利用できます。" },
     "aerospace": {"summary": "i3のようなキーボード中心の操作で、ウインドウをタイル状に配置するmacOS向けウインドウマネージャです。", "recommendation": "キーボードで、ウインドウを整列。", "tags": ["タイル型WM","キーボード操作","ワークスペース"], "permissions": "ウインドウ操作に「アクセシビリティ」へのアクセスが必要です。公式バイナリは未公証と明記されているため、配布元と更新情報を確認して導入してください。", "compatibility": "macOS向けの導入手順があります。現在の制限事項と設定方法を先に確認してください。"},
@@ -631,7 +640,7 @@ const appCopy = {
     "kodi": {"summary": "ローカルやネットワーク上の映画・番組・音楽をライブラリに整理。大画面やリモコンでの操作にも向いています。", "recommendation": "散らばった動画を、自分のライブラリに。", "tags": ["メディアセンター", "ライブラリ", "大画面"], "compatibility": "公式安定版はmacOS 10.14以降に対応し、Intel用とApple Silicon用を配布しています。", "permissions": "追加したメディアフォルダーを読み込みます。作品情報の取得、ネットワーク再生、アドオンでは通信が発生し、外部アドオンには個別の利用条件があります。"},
     "cog": {"summary": "ロスレス音源、CUE、ゲーム音楽、プレイリストに対応するMac用プレーヤー。曲を事前に取り込む必要がありません。", "recommendation": "取り込まず、そのまま音楽を再生。", "tags": ["音楽再生", "ロスレス音源", "CUE"], "compatibility": "現在の公式直接配布版はmacOS 12以降が必要で、Sparkleによる更新に対応します。App Store版もあります。", "permissions": "許可した音楽フォルダーを読み込みます。オンライン歌詞やLast.fm・ListenBrainzへの再生記録は、設定に応じて通信します。"},
     "feishin": {"summary": "NavidromeやJellyfinなどの音楽サーバーに接続し、アルバム、プレイリスト、同期歌詞を使えるデスクトップクライアントです。", "recommendation": "自分の音楽サーバーを、聴きやすく。", "tags": ["音楽再生", "セルフホスト", "歌詞"], "compatibility": "Intel用とApple Silicon用のMac版を配布しています。対応する音楽サーバーが必要で、単体のローカルファイル再生用ではありません。", "permissions": "設定した音楽サーバーへ接続します。オンライン歌詞は外部サービスを利用し、メディアキー操作にはアクセシビリティ権限を求める場合があります。"},
-    "gopeed": {"summary": "HTTP・HTTPS・BT・マグネットリンクをまとめて管理。キュー、ブラウザー連携、拡張機能に対応しています。", "recommendation": "リンクもTorrentも、一つのキューに。", "tags": ["ダウンロード管理", "マグネットリンク", "拡張機能"], "compatibility": "Mac安定版にはIntel、Apple Silicon、Universalのパッケージがあります。2.0にはベータ版もありますが、ダウンロード先は最新の安定版です。", "permissions": "選択したフォルダーへダウンロードします。BTでは他のピアとデータを交換し、拡張機能を入れると個別の通信機能が追加されます。"},
+    "gopeed": {"summary": "HTTP・HTTPS・BT・マグネットリンクをまとめて管理。キュー、ブラウザー連携、拡張機能に対応しています。", "recommendation": "リンクもTorrentも、一つのキューに。", "tags": ["ダウンロード管理", "マグネットリンク", "拡張機能"], "compatibility": "安定版v2.0.0はGo 1.27を使用し、macOS 13以降が必要です。ダウンロード先は最新の安定版です。", "permissions": "選択したフォルダーへダウンロードします。BTでは他のピアとデータを交換し、拡張機能を入れると個別の通信機能が追加されます。"},
     "ab-download-manager": {"summary": "複数接続、再開、分類、予約キューに対応するダウンロード管理ツール。拡張機能でブラウザーとも連携できます。", "recommendation": "大きなファイルも、一時停止して続きから。", "tags": ["ダウンロード再開", "キュー", "ブラウザー連携"], "compatibility": "Intel用とApple Silicon用の公式DMGがあります。ブラウザー連携は任意の拡張機能で、再開には配信サーバーの対応が必要です。", "permissions": "ダウンロードURLを読み、選んだフォルダーへ保存します。任意のブラウザー拡張は、許可の範囲でダウンロード要求を受け取ります。"},
     "qbittorrent": {"summary": "広告のないBT・マグネット対応クライアント。キュー、ファイル選択、速度制限、任意のWeb管理に対応します。", "recommendation": "広告に邪魔されず、Torrentを管理。", "tags": ["BitTorrent", "マグネットリンク", "キュー"], "compatibility": "現在の公式Mac版は5.2.3で、macOS 13以降が必要です。他OSとは版が異なる場合があり、Mac版の保守人員は限られています。ソースはGPLv2+、配布バイナリはGPLv3+です。", "permissions": "BTでは他のピアとデータを交換します。Webによる遠隔管理は任意で、有効にする場合は認証を設定します。"},
     "transmission": {"summary": "MacネイティブのシンプルなBTクライアント。マグネットリンク、速度制限、共有比率を管理できます。", "recommendation": "Torrentに、すっきりしたMacアプリを。", "tags": ["BitTorrent", "Macネイティブ", "マグネットリンク"], "compatibility": "現在の公式Mac版はmacOS 12以降に対応し、DMGで配布されます。他OSのQt版とは異なるネイティブUIです。", "permissions": "BTのタスクは他のピアと送受信します。任意のリモート接続を有効にすると管理用インターフェースが開きます。"},
@@ -668,8 +677,6 @@ let apps = [];
 const appGrid = document.querySelector("#app-grid");
 const essentialsBand = document.querySelector("#essentials");
 const essentialsGrid = document.querySelector("#essentials-grid");
-const videoShowcase = document.querySelector("#video-showcase");
-const videoShowcaseGrid = document.querySelector("#video-showcase-grid");
 let searchTimer;
 let catalogKey = appGrid.dataset.catalogLanguage ? `${appGrid.dataset.catalogLanguage}:${[...appGrid.querySelectorAll(":scope > .app-card")].map(card => card.id.slice(4)).join(",")}` : "";
 const filters = document.querySelector("#category-filters");
@@ -705,7 +712,7 @@ function escapeHTML(value) {
 }
 
 function link(url, text, className, accessibleName, iconName) {
-  return `<a class="${className}" href="${escapeHTML(url)}" aria-label="${escapeHTML(accessibleName)}" target="_blank" rel="noreferrer">${escapeHTML(text)}<svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=f3f9ffa728c5#${iconName}"></use></svg></a>`;
+  return `<a class="${className}" href="${escapeHTML(url)}" aria-label="${escapeHTML(accessibleName)}" target="_blank" rel="noreferrer">${escapeHTML(text)}<svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=d24335c038b5#${iconName}"></use></svg></a>`;
 }
 
 function statusClass(level) {
@@ -727,6 +734,7 @@ function buildSearchIndex(app) {
     app.name,
     app.license,
     app.compatibility,
+    minimumOSLabel(app),
     app.permissions,
     ...categoryLabels,
     ...variants.flatMap(variant => [variant.summary, variant.recommendation, variant.compatibility, variant.permissions, ...(variant.tags || [])])
@@ -772,6 +780,18 @@ function iconTemplate(app, className, alt, size) {
   return `<img class="${className}" src="${escapeHTML(app.webIcon ?? app.icon)}"${original} alt="${escapeHTML(alt)}" width="${size}" height="${size}" loading="lazy" decoding="async" />`;
 }
 
+function minimumOSLabel(app) {
+  const requirement = app.minimumMacOS;
+  if (requirement?.version) {
+    const version = `macOS ${requirement.version}+`;
+    if (requirement.intelVersion) return `Apple Silicon: ${version} · Intel: macOS ${requirement.intelVersion}+`;
+    return version;
+  }
+  if (requirement?.kind === "browser") return t("minimumBrowser");
+  if (requirement?.kind === "variable") return t("minimumVariable");
+  return t("minimumUnknown");
+}
+
 function renderEssentials() {
   const selected = essentialAppIds.map(id => apps.find(app => app.id === id)).filter(Boolean);
   essentialsGrid.innerHTML = selected.map(app => {
@@ -781,23 +801,10 @@ function renderEssentials() {
     url.searchParams.delete("lang");
     url.hash = `app-${app.id}`;
     const task = t(`essentialsTask.${app.id}`);
-    return `<li><a class="essentials-item" href="${escapeHTML(url.pathname + url.search + url.hash)}" data-essential-app="${app.id}" aria-label="${escapeHTML(t("essentialsFor", { name: app.name, task }))}">${iconTemplate(app, "essentials-icon", "", 44)}<span class="essentials-task">${escapeHTML(task)}</span><span class="essentials-name" lang="en">${escapeHTML(app.name)}</span></a></li>`;
+    return `<li><a class="essentials-item" href="${escapeHTML(url.pathname + url.search + url.hash)}" data-essential-app="${app.id}" aria-label="${escapeHTML(t("essentialsFor", { name: app.name, task }))}">${iconTemplate(app, "essentials-icon", "", 44)}<span class="essentials-task">${escapeHTML(task)}</span><span class="essentials-name" lang="en">${escapeHTML(app.name)}</span><span class="essentials-minimum">${escapeHTML(minimumOSLabel(app))}</span></a></li>`;
   }).join("");
   document.querySelector("#essentials-tested").hidden = !selected.length || !selected.every(app => app.status.level === "tested");
   essentialsBand.hidden = selected.length !== essentialAppIds.length;
-}
-
-function renderVideoShowcase() {
-  const selected = videoShowcaseAppIds.map(id => apps.find(app => app.id === id)).filter(Boolean);
-  videoShowcaseGrid.innerHTML = selected.map(app => {
-    const artwork = `assets/showcase/${app.id}-${activeLanguage}`;
-    const website = new URL(activeLanguage === "en" ? "./" : `${activeLanguage}/`, app.homepage).href;
-    return `<a class="video-showcase-card" href="${escapeHTML(website)}" target="_blank" rel="noreferrer">
-      <img src="${artwork}-600.webp" srcset="${artwork}-600.webp 600w, ${artwork}-720.webp 720w, ${artwork}-1200.webp 1200w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1368px) calc(50vw - 33px), 651px" width="1200" height="630" loading="lazy" decoding="async" alt="${escapeHTML(t("videoShowcaseAlt", { name: app.name }))}" />
-      <div class="video-showcase-copy"><h3 lang="en">${escapeHTML(app.name)}</h3><p>${escapeHTML(localized(app, "summary"))}</p><span class="video-showcase-link">${escapeHTML(t("projectSite"))}<svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=f3f9ffa728c5#world-www"></use></svg></span></div>
-    </a>`;
-  }).join("");
-  videoShowcase.hidden = selected.length !== videoShowcaseAppIds.length;
 }
 
 function focusLinkedApp() {
@@ -817,15 +824,16 @@ function cardTemplate(app) {
   const compatibilityLanguage = appCopy[activeLanguage]?.[app.id]?.compatibility ? (activeLanguage === "ja" ? "ja" : "en") : "zh-CN";
   const permissionsLanguage = appCopy[activeLanguage]?.[app.id]?.permissions ? (activeLanguage === "ja" ? "ja" : "en") : "zh-CN";
   const architecture = (architectureLabels[app.architecture?.support] ?? architectureLabels.unverified)[activeLanguage];
+  const minimumSource = app.minimumMacOS?.source ? ` · <a class="minimum-source" href="${escapeHTML(app.minimumMacOS.source)}" target="_blank" rel="noreferrer">${escapeHTML(t("minimumSource"))}</a>` : "";
   const chipSource = app.architecture?.source ? ` · <a class="chip-source" href="${escapeHTML(app.architecture.source)}" target="_blank" rel="noreferrer">${escapeHTML(t("chipSource"))}</a>` : "";
   const licensePopover = `<details class="license-details card-popover"><summary class="license" aria-label="${escapeHTML(t("licenseFor", { license: app.license, name: app.name }))}" title="${escapeHTML(t("licenseFor", { license: app.license, name: app.name }))}" lang="en">${escapeHTML(app.license)}</summary><div class="license-popover" tabindex="0"><strong lang="en">${escapeHTML(app.license)}</strong><p>${escapeHTML(licenseExplanation)}</p><p class="license-note">${escapeHTML(t("licenseNote"))}</p></div></details>`;
-  const details = `<details class="app-details card-popover"><summary aria-label="${escapeHTML(t("detailsSummary"))}" title="${escapeHTML(t("detailsSummary"))}"><svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=f3f9ffa728c5#info-circle"></use></svg></summary><dl tabindex="0"><div><dt>${escapeHTML(t("compatibilityLabel"))}${chipSource}</dt><dd lang="${compatibilityLanguage}">${escapeHTML(compatibility)}</dd></div>${permissions ? `<div><dt>${escapeHTML(t("permissionsLabel"))}</dt><dd lang="${permissionsLanguage}">${escapeHTML(permissions)}</dd></div>` : ""}</dl></details>`;
+  const details = `<details class="app-details card-popover"><summary aria-label="${escapeHTML(t("detailsSummary"))}" title="${escapeHTML(t("detailsSummary"))}"><svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=d24335c038b5#info-circle"></use></svg></summary><dl tabindex="0"><div><dt>${escapeHTML(t("minimumOS"))}${minimumSource}</dt><dd>${escapeHTML(minimumOSLabel(app))}</dd></div><div><dt>${escapeHTML(t("compatibilityLabel"))}${chipSource}</dt><dd lang="${compatibilityLanguage}">${escapeHTML(compatibility)}</dd></div>${permissions ? `<div><dt>${escapeHTML(t("permissionsLabel"))}</dt><dd lang="${permissionsLanguage}">${escapeHTML(permissions)}</dd></div>` : ""}</dl></details>`;
   const previewImage = app.preview?.images?.[activeLanguage] || app.preview?.image;
   const preview = app.preview ? ` data-app-name="${escapeHTML(app.name)}" data-preview-image="${escapeHTML(previewImage)}" data-preview-source="${escapeHTML(app.preview.source)}"` : "";
-  const previewButton = app.preview ? `<button class="preview-trigger" type="button" aria-haspopup="dialog" aria-controls="app-preview-dialog" aria-label="${escapeHTML(t("previewFor", { name: app.name }))}" title="${escapeHTML(t("previewFor", { name: app.name }))}"><svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=f3f9ffa728c5#photo"></use></svg><span class="preview-label">${escapeHTML(t("previewLabel"))}</span></button>` : "";
+  const previewButton = app.preview ? `<button class="preview-trigger" type="button" aria-haspopup="dialog" aria-controls="app-preview-dialog" aria-label="${escapeHTML(t("previewFor", { name: app.name }))}" title="${escapeHTML(t("previewFor", { name: app.name }))}"><svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=d24335c038b5#eye"></use></svg><span class="preview-label">${escapeHTML(t("previewLabel"))}</span></button>` : "";
   return `<article class="app-card" id="app-${escapeHTML(app.id)}" tabindex="-1" data-chip-support="${escapeHTML(app.architecture?.support ?? "unverified")}"${preview}>
     ${iconTemplate(app, "app-icon", t("iconAlt", { name: app.name }), 52)}
-    <div class="app-card-head"><div><h3 lang="en">${escapeHTML(app.name)}</h3><span class="app-type">${escapeHTML(categoryName(app.category))}</span><span class="app-chip">${escapeHTML(architecture)}</span></div><div class="app-card-meta" aria-label="${escapeHTML(t("metadataLabel"))}">${status ? `<span class="tag ${statusClass(app.status.level)}" aria-label="${escapeHTML(`${status.label}: ${status.note}`)}"><svg class="ui-icon status-check" aria-hidden="true"><use href="assets/tabler-icons.svg?v=f3f9ffa728c5#check"></use></svg>${escapeHTML(status.label)}</span>` : ""}<div class="card-tools">${details}</div></div></div>
+    <div class="app-card-head"><div><h3 lang="en">${escapeHTML(app.name)}</h3><span class="app-type">${escapeHTML(categoryName(app.category))}</span><span class="app-minimum" aria-label="${escapeHTML(t("minimumOS") + ": " + minimumOSLabel(app))}">${escapeHTML(minimumOSLabel(app))}</span><span class="app-chip">${escapeHTML(architecture)}</span></div><div class="app-card-meta" aria-label="${escapeHTML(t("metadataLabel"))}">${status ? `<span class="tag ${statusClass(app.status.level)}" aria-label="${escapeHTML(`${status.label}: ${status.note}`)}"><svg class="ui-icon status-check" aria-hidden="true"><use href="assets/tabler-icons.svg?v=d24335c038b5#check"></use></svg>${escapeHTML(status.label)}</span>` : ""}<div class="card-tools">${details}</div></div></div>
     <p class="card-summary">${escapeHTML(localized(app, "summary"))}</p>
     <p class="recommendation" title="${escapeHTML(localized(app, "recommendation"))}">${escapeHTML(localized(app, "recommendation"))}</p>
     <div class="tags" aria-label="${escapeHTML(t("metadataLabel"))}">
@@ -844,7 +852,7 @@ function renderFilters() {
   const focusedCategory = document.activeElement?.closest?.("#category-filters .filter")?.dataset.category;
   filters.innerHTML = categories.map(id => {
     const count = id === "all" ? apps.length : apps.filter(app => appCategoryIds(app).includes(id)).length;
-    return `<button class="filter" type="button" data-category="${id}" aria-pressed="${id === activeCategory}"><svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=f3f9ffa728c5#${categoryIcons[id]}"></use></svg><span>${escapeHTML(categoryName(id))}</span><span class="filter-count">${count}</span></button>`;
+    return `<button class="filter" type="button" data-category="${id}" aria-pressed="${id === activeCategory}"><svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=d24335c038b5#${categoryIcons[id]}"></use></svg><span>${escapeHTML(categoryName(id))}</span><span class="filter-count">${count}</span></button>`;
   }).join("");
   filters.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
     activeCategory = button.dataset.category;
@@ -907,7 +915,6 @@ function restoreURLState() {
   localStorage.setItem(languageStorageKey, activeLanguage);
   applyStaticCopy();
   renderEssentials();
-  renderVideoShowcase();
   renderFilters();
   renderCatalog();
   renderStandards();
@@ -994,7 +1001,6 @@ function applyLanguage(language) {
   languageStatus.textContent = t("languageChanged");
   if (apps.length) {
     renderEssentials();
-    renderVideoShowcase();
     renderFilters();
     renderCatalog();
     renderStandards();
@@ -1010,7 +1016,7 @@ async function init() {
   }));
   try {
     const dataURL = new URL("data/apps.json", import.meta.url);
-    dataURL.searchParams.set("v", "06a27e9d5dc2");
+    dataURL.searchParams.set("v", "c522ad50ac02");
     const response = await fetch(dataURL);
     if (!response.ok) throw new Error("Unable to load app data");
     apps = await response.json();
@@ -1028,10 +1034,7 @@ async function init() {
     // The build already shipped complete, localized cards and schema. Keep that
     // first view intact; render only when the URL or selected language differs.
     const staticCatalogMatches = appGrid.dataset.catalogLanguage === activeLanguage && !location.search;
-    if (!staticCatalogMatches) {
-      renderVideoShowcase();
-      renderCatalog();
-    }
+    if (!staticCatalogMatches) renderCatalog();
     renderStandards();
     focusLinkedApp();
     document.documentElement.dataset.catalogReady = "true";

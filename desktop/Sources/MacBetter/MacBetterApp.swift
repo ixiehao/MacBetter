@@ -1,24 +1,22 @@
-import AppKit
 import SwiftUI
 
 @main
 struct MacBetterApp: App {
-    @State private var model = DesktopModel()
+    @StateObject private var model = DesktopModel()
+    @State private var aboutWindow: AboutWindow?
 
     var body: some Scene {
         WindowGroup("MacBetter", id: "main") {
             DesktopWindow(model: model)
                 .environment(\.locale, model.language.locale)
-                .frame(minWidth: 810, minHeight: 560)
+                .frame(minWidth: 810, idealWidth: 1120, minHeight: 560, idealHeight: 760)
                 .task { await model.start() }
         }
-        .defaultSize(width: 1120, height: 760)
-        .windowResizability(.contentMinSize)
         .windowToolbarStyle(.unifiedCompact)
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandGroup(replacing: .appInfo) {
-                Button(model.text("About MacBetter", "关于 MacBetter", "MacBetter について")) {
+                Button(AboutWindow.title(for: model)) {
                     showAbout()
                 }
             }
@@ -56,31 +54,9 @@ struct MacBetterApp: App {
     }
 
     @MainActor private func showAbout() {
-        let source = URL(string: "https://github.com/\(DesktopModel.repository)")!
-        let credits = NSMutableAttributedString(string: "")
-        let style = NSMutableParagraphStyle()
-        style.alignment = .center
-        let attributes: [NSAttributedString.Key: Any] = [
-            .font: NSFont.systemFont(ofSize: 12), .paragraphStyle: style, .foregroundColor: NSColor.labelColor,
-        ]
-        func append(_ text: String, link: URL? = nil) {
-            var formatted = attributes
-            if let link { formatted[.link] = link }
-            credits.append(NSAttributedString(string: text, attributes: formatted))
-        }
-        append(model.text("Discover open-source apps and check their updates.",
-                          "发现开源 Mac 软件，查看可用更新。", "オープンソースのMacアプリを探し、更新を確認します。"))
-        append("\n\niXiehao · MIT\n\n")
-        append(model.text("Website", "官网", "公式サイト"), link: model.website)
-        append("   ·   ")
-        append(model.text("Source", "源代码", "ソースコード"), link: source)
-        append("   ·   ")
-        append(model.text("Feedback", "反馈", "フィードバック"), link: source.appendingPathComponent("issues"))
-        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String
-        var options: [NSApplication.AboutPanelOptionKey: Any] = [.credits: credits, .applicationVersion: DesktopModel.version]
-        if build == DesktopModel.version { options[.version] = "" }
-        if let icon = DesktopImages.brand { options[.applicationIcon] = icon }
-        NSApplication.shared.orderFrontStandardAboutPanel(options: options)
+        let window = aboutWindow ?? AboutWindow(model: model)
+        aboutWindow = window
+        window.makeKeyAndOrderFront(nil)
     }
 }
 

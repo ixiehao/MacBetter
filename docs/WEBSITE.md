@@ -18,7 +18,7 @@
 
 ## 网页图标
 
-- 网页界面图标统一使用 [`assets/tabler-icons.svg`](../website/assets/tabler-icons.svg) 中的 Tabler Icons Outline v3.49.0；新增界面图标时从同一版本选取，使用 `<svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg#icon-name"></use></svg>`。
+- 网页界面图标统一使用 [`assets/tabler-icons.svg`](../website/assets/tabler-icons.svg) 中的 Tabler Icons Outline v3.57.0；新增界面图标时从同一版本选取，使用 `<svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg#icon-name"></use></svg>`。
 - 图标用途：分类、搜索、分享、项目外链、信息提示、完成状态与推荐入口。不要添加手绘小图标、Emoji、Unicode 图案或其他图标库。
 - 网站品牌使用 `website/assets/site-mark.svg`，浏览器图标使用 `favicon.svg`。品牌有变动时，同步三语的 1200 × 630 分享图，保留 PNG 供 Open Graph 和 X 使用。源文件与导出要求见 [`BRAND.md`](../website/assets/BRAND.md)。
 - ShotMap 图标采用其[官方品牌源文件](https://github.com/ixiehao/ShotMap/blob/main/Assets/Brand/app-icon.svg)，保存为 `website/assets/icons/shotmap.svg`；更新时直接同步定稿资产，不自行重绘。
@@ -43,7 +43,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory website
 
 目录图标声明展示尺寸并使用浏览器原生懒加载。网页优先使用 `webIcon` 指定的无损 WebP 小图，加载失败时依次尝试原图和通用图标。桌面目录仍使用原图。三语 GitHub README 采用文字介绍；如后续增加截图，用相对链接引用官网目录中对应语言的同一份优化图。
 
-目录卡片的图片预览通过原项目的公开 HTTPS 地址加载，用户悬停或开启预览时才请求全尺寸图片。视频查找专题展示 Video Locator 和 ShotMap 的本地化宣传图，采用从两款软件官方分享卡导出的 600、720 与 1200 像素无损 WebP，按视口选择、懒加载，并链接到对应语言官网。专题文案沿用目录条目，目录及桌面数据中的两款软件预览同步使用对应语言的原版 PNG。桌面检查预览能否避开当前卡片、在视口内显示；手机检查预览按钮、底部弹层和原比例图片。确认图片失效时仍能打开来源页，键盘可关闭并恢复焦点。更新 `previews.js` 时也需刷新其 HTML 缓存版本。
+截图通过原项目的公开 HTTPS 图片地址加载，首页只在用户悬停或开启预览时请求所选截图。桌面检查预览能否避开当前卡片、在视口内显示；手机检查预览按钮、底部弹层和原比例图片。确认图片失效时仍能打开来源页，键盘可关闭并恢复焦点。更新 `previews.js` 时也需刷新其 HTML 缓存版本。
 
 搜索框与目录标题同排、靠右对齐，窄屏自适应换行；清除按钮独立于浏览器原生搜索控件。核查三语下输入、清空与 Escape：清空后 URL 应删除 `q`，并保留语言、分类与 io 实测筛选。
 
@@ -60,6 +60,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory website
 - 文案覆盖检查要求每款软件的英日简介、推荐语、功能标签、系统要求和权限说明齐全；测试数量跟随软件库增长，不固定为当前条目数。
 - 测试通过 `/MacBetter/` 子路径访问本地站点，等待自托管字体加载，并屏蔽外部截图和下载请求；不依赖第三方网站在线状态。
 - `npm run check` 拒绝过期的三语 HTML、Markdown、schema 和 sitemap，避免更新条目后只更新交互页面。新增浏览器用例覆盖无 JavaScript 手机阅读、真实语言链接及旧查询链接的兼容性。
+- `npm run check` 同时在本地校验目录链接语法、图标资源存在性与巡检脚本单元测试，不联网。完整官方链接巡检由 Actions 的 **Check catalog links** 工作流每周及手动触发，报告写入 artifact 与 job summary，不拦截 PR 或部署；运行方式与报告字段见[开发指南](DEVELOPMENT.md#官方链接巡检)。
 
 本地运行方式见 [开发指南](DEVELOPMENT.md#验证)。可用 `MACBETTER_TEST_PORT` 更改默认测试端口 4173。测试服务器由 Playwright 启动和关闭，不复用正在运行的其他服务。
 

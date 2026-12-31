@@ -44,6 +44,13 @@ if [[ -n "$architecture" ]]; then
     symbols_uuid="$(xcrun dwarfdump --uuid "$stage/MacBetter.dSYM" | awk '{print $2}')"
     [[ -n "$binary_uuid" && "$binary_uuid" == "$symbols_uuid" ]]
 fi
+# The private dSYM preserves symbolication. Remove the executable's debug map before signing.
+if [[ "$configuration" == release ]]; then
+    xcrun strip -S "$binary"
+    if [[ -n "$architecture" ]]; then
+        [[ "$(xcrun dwarfdump --uuid "$binary" | awk '{print $2}')" == "$symbols_uuid" ]]
+    fi
+fi
 
 node --input-type=module - "$resources/desktop-v1.json" <<'JS'
 import { readFileSync, writeFileSync } from "node:fs";
@@ -63,7 +70,12 @@ swift -module-cache-path "$module_cache" desktop/Packaging/render-brand.swift \
 sips -z 512 512 "$stage/macbetter-mark.png" --out "$stage/macbetter-icon-512.png" >/dev/null
 sips -s format icns "$stage/macbetter-icon-512.png" --out "$resources/MacBetter.icns" >/dev/null
 
-codesign --force --sign - --options runtime "$bundle"
+if [[ -n "${DEVELOPER_ID_APPLICATION:-}" ]]; then
+    [[ "$configuration" == release && "$DEVELOPER_ID_APPLICATION" == "Developer ID Application: "* ]]
+    codesign --force --sign "$DEVELOPER_ID_APPLICATION" --options runtime --timestamp "$bundle"
+else
+    codesign --force --sign - --options runtime "$bundle"
+fi
 codesign --verify --strict --verbose=2 "$bundle"
 destination="$output/MacBetter.app"
 if [[ -e "$destination" ]]; then

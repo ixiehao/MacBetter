@@ -2,6 +2,7 @@ import AppKit
 import SwiftUI
 
 struct DesktopWindow: View {
+    @Environment(\.colorScheme) private var colorScheme
     private enum ScrollAnchor { case top }
 
     private enum Page: String, CaseIterable, Identifiable {
@@ -10,13 +11,13 @@ struct DesktopWindow: View {
         var icon: String {
             switch self {
             case .discover: "apps"
-            case .installed: "folder"
-            case .updates: "download"
+            case .installed: "device-desktop-check"
+            case .updates: "circle-arrow-up"
             }
         }
     }
 
-    let model: DesktopModel
+    @ObservedObject var model: DesktopModel
     @State private var page: Page = .discover
     @State private var selectedApp: CatalogApp?
     @State private var query = ""
@@ -55,10 +56,10 @@ struct DesktopWindow: View {
                             .frame(maxWidth: .infinity)
                         }
                     }
-                    .onChange(of: category) { scroll.scrollTo(ScrollAnchor.top, anchor: .top) }
-                    .onChange(of: onlyTested) { scroll.scrollTo(ScrollAnchor.top, anchor: .top) }
-                    .onChange(of: query) { scroll.scrollTo(ScrollAnchor.top, anchor: .top) }
-                    .onChange(of: chip) { scroll.scrollTo(ScrollAnchor.top, anchor: .top) }
+                    .onChange(of: category) { _ in scroll.scrollTo(ScrollAnchor.top, anchor: .top) }
+                    .onChange(of: onlyTested) { _ in scroll.scrollTo(ScrollAnchor.top, anchor: .top) }
+                    .onChange(of: query) { _ in scroll.scrollTo(ScrollAnchor.top, anchor: .top) }
+                    .onChange(of: chip) { _ in scroll.scrollTo(ScrollAnchor.top, anchor: .top) }
                 }
                 .id(page)
             }
@@ -117,7 +118,7 @@ struct DesktopWindow: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 9)
-                    .foregroundStyle(item == page ? Color.accentColor : Color.primary)
+                    .foregroundStyle(item == page && colorScheme == .light ? Color.accentColor : Color.primary)
                     .background(item == page ? Color.accentColor.opacity(0.13) : Color.clear, in: RoundedRectangle(cornerRadius: 8))
                     .contentShape(Rectangle())
                 }
@@ -140,29 +141,25 @@ struct DesktopWindow: View {
     }
 
     @ToolbarContentBuilder private var windowToolbar: some ToolbarContent {
-        switch page {
-        case .discover:
-            ToolbarItem(placement: .primaryAction) {
+        ToolbarItem(placement: .primaryAction) {
+            switch page {
+            case .discover:
                 HStack(spacing: 12) {
                     catalogSyncStatus
                     catalogSearch
-                    toolbarAction(model.text("Sync catalog", "同步软件目录", "カタログを同期"), busy: model.catalogState == .refreshing) {
+                    toolbarAction(model.text("Sync catalog", "同步软件目录", "カタログを同期"), icon: "refresh", busy: model.catalogState == .refreshing) {
                         Task { await model.refreshCatalog() }
                     }
                 }
-            }
-        case .installed:
-            ToolbarItem(placement: .primaryAction) {
-                toolbarAction(model.text("Scan again", "重新识别", "再スキャン"), busy: model.isChecking) {
+            case .installed:
+                toolbarAction(model.text("Scan again", "重新识别", "再スキャン"), icon: "scan", busy: model.isChecking) {
                     model.scanInstalled()
                 }
-            }
-        case .updates:
-            ToolbarItem(placement: .primaryAction) {
+            case .updates:
                 Button { Task { await model.checkUpdates(force: true) } } label: {
                     HStack(spacing: 6) {
                         if model.isChecking { ProgressView().controlSize(.mini) }
-                        else { Glyph(name: "refresh") }
+                        else { Glyph(name: "list-search") }
                         Text(model.text("Check now", "立即检查", "今すぐ確認"))
                     }
                 }
@@ -193,7 +190,7 @@ struct DesktopWindow: View {
 
     private var catalogSyncStatus: some View {
         HStack(spacing: 4) {
-            Glyph(name: model.catalogState == .synced ? "check" : "info-circle")
+            Glyph(name: catalogStatusIcon)
             Text(compactCatalogStatus).font(.caption)
         }
         .foregroundStyle(model.catalogState == .synced ? Color(nsColor: .systemGreen) : .secondary)
@@ -201,11 +198,20 @@ struct DesktopWindow: View {
         .help(model.syncedAt.map { "\(catalogStatus) · \(timestamp($0))" } ?? catalogStatus)
     }
 
-    private func toolbarAction(_ title: String, busy: Bool, action: @escaping () -> Void) -> some View {
+    private var catalogStatusIcon: String {
+        switch model.catalogState {
+        case .bundled, .refreshing: "info-circle"
+        case .synced: "check"
+        case .offline: "cloud-off"
+        case .unsaved, .unavailable: "alert-triangle"
+        }
+    }
+
+    private func toolbarAction(_ title: String, icon: String, busy: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Group {
                 if busy { ProgressView().controlSize(.mini) }
-                else { Glyph(name: "refresh") }
+                else { Glyph(name: icon) }
             }
             .frame(width: 24, height: 24)
             .contentShape(Rectangle())
@@ -236,6 +242,7 @@ struct DesktopWindow: View {
         if let snapshot = model.snapshot {
             let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
             VStack(alignment: .leading, spacing: 18) {
+                systemVersionGuide
                 if trimmed.isEmpty && category == "all" && !onlyTested && chip == .all {
                     essentials(snapshot.essentials.compactMap { model.app($0) })
                 }
@@ -260,6 +267,26 @@ struct DesktopWindow: View {
         }
     }
 
+    private func systemRequirementTitle(_ app: CatalogApp) -> String {
+        let title = app.systemRequirement.title(model)
+        if app.systemRequirement.isNewerThanCurrentOS {
+            return title + model.text(" · Newer OS needed", " · 本机系统过低", " · OS更新が必要")
+        }
+        return title
+    }
+
+    private var systemVersionGuide: some View {
+        let os = ProcessInfo.processInfo.operatingSystemVersion
+        let version = "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)"
+        return HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(model.text("This Mac: macOS \(version)", "本机系统：macOS \(version)", "このMac：macOS \(version)"))
+                .font(.callout.weight(.semibold))
+            Text(model.text("Apple menu  → About This Mac", "查看版本：左上角  → 关于本机", "確認方法：左上の → このMacについて"))
+                .font(.caption).foregroundStyle(.secondary)
+            Spacer(minLength: 0)
+        }
+    }
+
     private func essentials(_ apps: [CatalogApp]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(model.text("New Mac essentials", "新 Mac 必备工具", "新しいMacに、まずこのアプリ"))
@@ -273,6 +300,11 @@ struct DesktopWindow: View {
                                 .font(.callout.weight(.semibold))
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.85)
+                            Text(systemRequirementTitle(app))
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(app.systemRequirement.isNewerThanCurrentOS ? Color.orange : Color.accentColor)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
                             Text(app.chipSupport.title(model))
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
@@ -280,7 +312,7 @@ struct DesktopWindow: View {
                                 .lineLimit(2)
                         }
                         .padding(.horizontal, 8)
-                        .frame(maxWidth: .infinity, minHeight: 108)
+                        .frame(maxWidth: .infinity, minHeight: 130)
                         .background(.background, in: RoundedRectangle(cornerRadius: 10))
                         .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.secondary.opacity(0.16)))
                         .contentShape(Rectangle())
@@ -355,7 +387,7 @@ struct DesktopWindow: View {
                             let url = status.url ?? secureURL(app.download)
                             if let url {
                                 Link(actionTitle(app), destination: url)
-                                    .fontWeight(status.highlight ? .semibold : .regular)
+                                    .font(.body.weight(status.highlight ? .semibold : .regular))
                             }
                         }
                         Divider()
@@ -430,6 +462,9 @@ struct DesktopWindow: View {
             CatalogIcon(app: app, size: 37)
             VStack(alignment: .leading, spacing: 4) {
                 Text(app.name).font(.headline)
+                Text(systemRequirementTitle(app))
+                    .font(.callout.weight(.semibold))
+                    .foregroundStyle(app.systemRequirement.isNewerThanCurrentOS ? Color.orange : Color.accentColor)
                 Text(app.chipSupport.title(model))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)

@@ -1,10 +1,20 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { dirname, resolve, sep } from "node:path";
+import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const website = resolve(dirname(fileURLToPath(import.meta.url)), "../website");
-const digest = file => createHash("sha256").update(readFileSync(resolve(website, file))).digest("hex").slice(0, 12);
+const check = process.argv.includes("--check");
+const pending = new Map();
+const templatePath = resolve(website, "../scripts/templates/index.html");
+const template = readFileSync(templatePath, "utf8");
+if (/^(?:<<<<<<< |=======\s*$|>>>>>>> )/m.test(template)) {
+  throw new Error("Resolve merge conflicts in scripts/templates/index.html before generating content.");
+}
+const digest = file => {
+  const path = resolve(website, file);
+  return createHash("sha256").update(pending.get(path) ?? readFileSync(path)).digest("hex").slice(0, 12);
+};
 
 function version(url) {
   const parts = new URL(url, "https://macbetter.invalid/");
@@ -21,7 +31,7 @@ function update(file, transform) {
   const path = resolve(website, file);
   const before = readFileSync(path, "utf8");
   const after = transform(before);
-  if (after !== before) writeFileSync(path, after);
+  if (after !== before) pending.set(path, after);
 }
 
 update("styles.css", source => source.replace(/url\((["'])([^"']+)\1\)/g, (_, quote, url) => `url(${quote}${version(url)}${quote})`));
@@ -30,10 +40,14 @@ update("app.js", source => source
   .replace(/from "\.\/seo\.js(?:\?v=[^"]+)?"/, `from "./seo.js?v=${digest("seo.js")}"`)
   .replace(/assets\/tabler-icons\.svg(?:\?v=[^"#]+)?#/g, `assets/tabler-icons.svg?v=${digest("assets/tabler-icons.svg")}#`)
   .replace(/dataURL\.searchParams\.set\("v", "[^"]+"\)/, `dataURL.searchParams.set("v", "${digest("data/apps.json")}")`));
-const templatePath = resolve(website, "../scripts/templates/index.html");
-const template = readFileSync(templatePath, "utf8");
-writeFileSync(templatePath, template.replace(/((?:href|src|content)=")([^"\n]+)(")/g, (match, open, url, close) => {
+update("../scripts/templates/index.html", template => template.replace(/((?:href|src|content)=")([^"\n]+)(")/g, (match, open, url, close) => {
   if (!url.includes("assets/") && !/^(?:styles\.css|app\.js|previews\.js|site\.webmanifest)(?:\?|$)/.test(url)) return match;
   return open + version(url) + close;
 }));
-console.log("Updated content hashes for catalog, scripts, styles, and local assets.");
+if (check && pending.size) {
+  throw new Error(`Stale content hashes: ${[...pending.keys()].map(path => relative(resolve(website, ".."), path)).join(", ")}. Run npm run build:search.`);
+}
+if (!check) {
+  for (const [path, content] of pending) writeFileSync(path, content);
+}
+console.log(`${check ? "Verified" : "Updated"} content hashes for catalog, scripts, styles, and local assets.`);

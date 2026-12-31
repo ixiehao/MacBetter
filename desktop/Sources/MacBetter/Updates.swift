@@ -37,31 +37,46 @@ struct InstalledApp: Identifiable {
 @MainActor
 enum AppInventory {
     static func scan() -> [InstalledApp] {
-        let workspace = NSWorkspace.shared
-        let roots = [URL(fileURLWithPath: "/Applications"), FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Applications")]
-            .map { $0.resolvingSymlinksInPath() }
+        let directories = [URL(fileURLWithPath: "/Applications"),
+                           FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Applications")]
+        let registered = TrackedApp.all.flatMap { NSWorkspace.shared.urlsForApplications(withBundleIdentifier: $0.bundleID) }
+        return scan(in: directories, registered: registered)
+    }
+
+    static func scan(in directories: [URL], registered: [URL]) -> [InstalledApp] {
+        let files = FileManager.default
+        let roots = directories.map { $0.resolvingSymlinksInPath() }
         let directApps = roots.flatMap { root -> [URL] in
-            let children = (try? FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil,
-                                                                         options: .skipsHiddenFiles)) ?? []
+            let children = (try? files.contentsOfDirectory(at: root, includingPropertiesForKeys: nil,
+                                                            options: .skipsHiddenFiles)) ?? []
             return children.filter { $0.pathExtension.lowercased() == "app" }
         }
-        let indexed = Dictionary(grouping: directApps.compactMap { url -> (String, URL)? in
-            guard let identifier = Bundle(url: url)?.bundleIdentifier else { return nil }
-            return (identifier, url)
-        }, by: { $0.0 })
+        let paths = Set((directApps + registered).filter(\.isFileURL).map {
+            $0.resolvingSymlinksInPath().path
+        })
+        let trackedIDs = Set(TrackedApp.all.map(\.bundleID))
+        var locationsByID: [String: [InstalledApp.Location]] = [:]
+        for path in paths.sorted() {
+            let url = URL(fileURLWithPath: path, isDirectory: true)
+            guard url.pathExtension.lowercased() == "app",
+                  roots.contains(where: { path.hasPrefix($0.path + "/") }) else { continue }
+            let contents = url.appendingPathComponent("Contents", isDirectory: true)
+            let isStandardBundle = files.fileExists(atPath: contents.path)
+            let info = (isStandardBundle ? contents : url).appendingPathComponent("Info.plist")
+            // Bundle can retain its info dictionary after an installer replaces the app at the same path.
+            guard let data = try? Data(contentsOf: info),
+                  let plist = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any],
+                  let identifier = plist["CFBundleIdentifier"] as? String,
+                  trackedIDs.contains(identifier),
+                  let executable = plist["CFBundleExecutable"] as? String,
+                  !executable.isEmpty, executable != ".", executable != "..", !executable.contains("/") else { continue }
+            let executableDirectory = isStandardBundle ? contents.appendingPathComponent("MacOS", isDirectory: true) : url
+            guard files.isExecutableFile(atPath: executableDirectory.appendingPathComponent(executable).path) else { continue }
+            locationsByID[identifier, default: []].append(.init(url: url, version: plist["CFBundleShortVersionString"] as? String))
+        }
         return TrackedApp.all.compactMap { app in
-            let registered = workspace.urlsForApplications(withBundleIdentifier: app.bundleID)
-            let paths = Set((registered + (indexed[app.bundleID] ?? []).map(\.1)).map { $0.resolvingSymlinksInPath() })
-            let locations = paths.sorted { $0.path < $1.path }.compactMap { url -> InstalledApp.Location? in
-                let path = url.path
-                guard url.isFileURL, url.pathExtension.lowercased() == "app",
-                      roots.contains(where: { path.hasPrefix($0.path + "/") }),
-                      let bundle = Bundle(url: url), bundle.bundleIdentifier == app.bundleID,
-                      let executable = bundle.executableURL, FileManager.default.isExecutableFile(atPath: executable.path) else { return nil }
-                let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
-                return InstalledApp.Location(url: url, version: version)
-            }
-            return locations.isEmpty ? nil : InstalledApp(tracking: app, locations: locations)
+            guard let locations = locationsByID[app.bundleID] else { return nil }
+            return InstalledApp(tracking: app, locations: locations)
         }
     }
 }

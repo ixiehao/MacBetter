@@ -19,11 +19,11 @@ export function renderStaticCatalog(document, language, catalog, url) {
     apps = [...catalog].sort(compareApps);
     appGrid.innerHTML = apps.map(cardTemplate).join("");
     appGrid.setAttribute("data-catalog-language", activeLanguage);
-    renderEssentials(); renderVideoShowcase(); renderFilters(); renderStandards();
+    renderEssentials(); renderFilters(); renderStandards();
     document.querySelector("#app-total").textContent = String(apps.length);
     document.querySelector("#category-total").textContent = String(categories.length - 1);
     resultCount.textContent = t("foundCount", { count: apps.length });
-    ({ t, localized, apps, copy, architectureLabels });
+    ({ t, localized, apps, copy, architectureLabels, minimumOSLabel });
   `, {
     document, language, catalog, location: new URL(url), URL, URLSearchParams, languageFromURL, canonicalForLanguage,
     localStorage: { getItem: () => null, setItem: () => {} }

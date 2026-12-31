@@ -27,6 +27,9 @@ final class CatalogTests: XCTestCase {
             let expected = try XCTUnwrap(originals[app.id])
             XCTAssertNotNil(expected.architecture, app.id)
             XCTAssertEqual(app.chipSupport, expected.chipSupport, app.id)
+            XCTAssertNotNil(app.minimumMacOS, app.id)
+            XCTAssertEqual(app.minimumMacOS?.version, expected.minimumMacOS?.version, app.id)
+            XCTAssertEqual(app.minimumMacOS?.intelVersion, expected.minimumMacOS?.intelVersion, app.id)
             for language in Language.allCases {
                 XCTAssertEqual(app.copy(language).summary, expected.copy(language).summary, "\(app.id) \(language)")
             }
@@ -36,11 +39,13 @@ final class CatalogTests: XCTestCase {
     func testOldCatalogKeepsBundledChipFacts() throws {
         let (data, markdown, stock) = try publishedInputs()
         let decoded = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [[String: Any]])
-        let old = decoded.map { $0.filter { $0.key != "architecture" } }
+        let old = decoded.map { $0.filter { $0.key != "architecture" && $0.key != "minimumMacOS" } }
         let merged = try CatalogService.mergePublishedDirectory(
             raw: JSONSerialization.data(withJSONObject: old), markdown: markdown, baseline: stock
         )
         XCTAssertEqual(merged.apps.first { $0.id == "ezntfs" }?.chipSupport, .appleSilicon)
+        XCTAssertEqual(merged.apps.first { $0.id == "iina" }?.minimumMacOS?.version, "12")
+        XCTAssertEqual(merged.apps.first { $0.id == "iina" }?.minimumMacOS?.intelVersion, "10.15")
         XCTAssertTrue(ChipFilter.appleSilicon.accepts(.intelLegacy))
         XCTAssertFalse(ChipFilter.intel.accepts(.intelLegacy))
         XCTAssertFalse(ChipFilter.appleSilicon.accepts(.rosetta))
