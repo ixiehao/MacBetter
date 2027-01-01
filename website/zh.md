@@ -51,12 +51,12 @@
 管理本地视频库，通过标签或画面描述找到记得的片段，并跳转到对应时间点。
 
 - 分类: 视频处理
-- 当前版本: 0.4.2 · 核实于 2027-01-01 · [版本来源](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.2)
+- 当前版本: 0.4.4 · 核实于 2027-01-01 · [版本来源](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.4)
 - 许可证: MIT
 - 已核对公开项目信息，未标记为 io 实测
-- 系统要求: macOS 14 及以上 · Intel 与 Apple Silicon · 画面语义检索需 Apple Silicon；Intel 可使用视频库和手动标签。0.4.2 正式发行包仍使用原名 VideoLocator。
-- 最低系统版本: macOS 14+ · [系统要求来源](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.2)
-- 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.2)
+- 系统要求: macOS 14 及以上 · Intel 与 Apple Silicon · 可选 AI 画面检索需 Apple Silicon；两款正式安装包均已通过 Apple 公证（Developer ID 签名）。
+- 最低系统版本: macOS 14+ · [系统要求来源](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.4)
+- 芯片兼容性: Apple Silicon 与 Intel · [芯片支持来源](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.4)
 - 权限与说明: 仅访问所选视频与本地索引；画面检索按需使用本地模型。
 - [项目主页](https://ixiehao.github.io/ClipLocate/) · [源代码](https://github.com/ixiehao/ClipLocate) · [下载](https://github.com/ixiehao/ClipLocate/releases/latest)
 

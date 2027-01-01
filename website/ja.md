@@ -51,12 +51,12 @@
 ローカル動画を整理し、タグやシーンの説明から目的の場面を探して再生位置へ移動できます。
 
 - カテゴリ: 動画編集・変換
-- 現行バージョン: 0.4.2 · 2027-01-01 確認 · [バージョンの確認元](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.2)
+- 現行バージョン: 0.4.4 · 2027-01-01 確認 · [バージョンの確認元](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.4)
 - ライセンス: MIT
 - 公開情報を確認済み。io による使用確認の対象外
-- 動作環境: macOS 14 以降 · Intel と Apple Silicon。映像検索には Apple Silicon が必要。Intel はライブラリと手動タグに対応。0.4.2 の配布パッケージは旧名 VideoLocator。
-- 最低OS: macOS 14+ · [動作環境の確認元](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.2)
-- 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.2)
+- 動作環境: macOS 14 以降 · Intel と Apple Silicon · オプションの AI 映像検索は Apple Silicon が必要。両インストーラは Developer ID 署名済み、Apple 公証済み。
+- 最低OS: macOS 14+ · [動作環境の確認元](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.4)
+- 対応チップ: Apple Silicon・Intel · [対応チップの確認元](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.4)
 - 権限・注意点: 選択した動画とローカル索引にアクセスし、任意の映像検索にはローカルモデルを使用します。
 - [公式サイト](https://ixiehao.github.io/ClipLocate/) · [ソースコード](https://github.com/ixiehao/ClipLocate) · [ダウンロード](https://github.com/ixiehao/ClipLocate/releases/latest)
 
