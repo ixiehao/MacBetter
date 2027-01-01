@@ -51,12 +51,12 @@ Batch-convert videos to MP4, trim and merge clips, adjust the picture, and choos
 Organise your local video library, find a remembered scene by tag or description, and jump directly to that moment.
 
 - Category: Video Tools
-- Current version: 0.4.2 · Verified 2027-01-01 · [Version source](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.2)
+- Current version: 0.4.4 · Verified 2027-01-01 · [Version source](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.4)
 - License: MIT
 - Public project details checked; not personally tested
-- System: macOS 14 or later · Intel and Apple Silicon. Visual search requires Apple Silicon; Intel supports the library and manual tags. The 0.4.2 packages retain the former name VideoLocator.
-- Minimum OS: macOS 14+ · [System requirements source](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.2)
-- Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.2)
+- System: macOS 14 or later · Intel and Apple Silicon · Optional AI visual search requires Apple Silicon; both installers are Developer ID signed and notarized by Apple.
+- Minimum OS: macOS 14+ · [System requirements source](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.4)
+- Chip compatibility: Apple Silicon + Intel · [Source for chip support](https://github.com/ixiehao/ClipLocate/releases/tag/v0.4.4)
 - Permissions / notes: Accesses selected videos and a local index; optional visual search uses local models.
 - [Official site](https://ixiehao.github.io/ClipLocate/) · [Source](https://github.com/ixiehao/ClipLocate) · [Download](https://github.com/ixiehao/ClipLocate/releases/latest)
 
