@@ -11,7 +11,7 @@ The table below is generated from `sources.json`.
 <!-- icon-sources:start -->
 | App | Local file | Source |
 | --- | --- | --- |
-| ShotMap | [shotmap.svg](shotmap.svg) | [Original asset](https://raw.githubusercontent.com/ixiehao/ShotMap/main/Assets/Brand/app-icon.svg) |
+| ClipArray | [shotmap.svg](shotmap.svg) | [Original asset](https://raw.githubusercontent.com/ixiehao/ClipArray/main/Assets/Brand/app-icon.svg) |
 | LumaView | [lumaview.png](lumaview.png) | [Original asset](https://ixiehao.github.io/LumaView/assets/lumaview-app-icon.png) |
 | MP4Flow | [mp4flow-256.png](mp4flow-256.png) | [Original asset](https://ixiehao.github.io/MP4Flow/assets/mp4flow-icon-256.png) |
 | Launchpad_Back | [launchpad-back.png](launchpad-back.png) | [Project (retained asset)](https://github.com/EricYang801/Launchpad_Back) |
@@ -127,4 +127,9 @@ The table below is generated from `sources.json`.
 | Orkas | [orkas.png](orkas.png) | [Official app icon](https://raw.githubusercontent.com/Orkas-AI/Orkas/5e4bf8fd2d312fd957a7fe1eccc1d90c46aa81ed/src/resources/icons/icon.png) |
 | Open Contexts | [open-contexts.png](open-contexts.png) | [Official app icon, v0.9.0](https://raw.githubusercontent.com/zshnb/open-contexts/v0.9.0/assets/AppIcon.png) |
 | Buildlume | [buildlume.png](buildlume.png) | [Official app icon, v1.10.0](https://raw.githubusercontent.com/YamBN/Buildlume/v1.10.0/Buildlume/Buildlume/Resources/Assets.xcassets/AppIcon.appiconset/icon_128.png) |
+| ClipGlance | [clipglance.png](clipglance.png) | [Original asset](https://raw.githubusercontent.com/ixiehao/ClipGlance/main/website/assets/icon-512.png) |
+| ClipLocate | [cliplocate.svg](cliplocate.svg) | [Original asset](https://raw.githubusercontent.com/ixiehao/ClipLocate/main/Resources/AppIcon.svg) |
+| Sing Your Way Up | [singyourwayup.png](singyourwayup.png) | [Original asset](https://raw.githubusercontent.com/ixiehao/SingYourWayUp/main/website/assets/logo.png) |
+| YomiGoYomi | [yomigoyomi.png](yomigoyomi.png) | [Original asset](https://raw.githubusercontent.com/ixiehao/Yomigoyomi/main/Assets/Logo.png) |
+| 澄闻 | [chengwen.svg](chengwen.svg) | [Original asset](https://raw.githubusercontent.com/ixiehao/chengwen/main/Assets/Brand/ChengWen.svg) |
 <!-- icon-sources:end -->

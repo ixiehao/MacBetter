@@ -13,4 +13,4 @@ Entries distinguish apps tested by io from projects reviewed through public sour
 ## Optional
 
 - [Project source](https://github.com/ixiehao/MacBetter): Source and contribution instructions.
-- [Submission criteria](https://github.com/ixiehao/MacBetter/blob/main/CONTRIBUTING.md): Recommend an app or report incorrect information.
+- [Submission criteria](https://github.com/ixiehao/MacBetter/blob/main/docs/CONTRIBUTING.md): Recommend an app or report incorrect information.

@@ -27,6 +27,23 @@ const write = (name, content) => {
 const safeJSON = value => JSON.stringify(value).replace(/</g, "\\u003c");
 const line = value => String(value).replace(/[\r\n]+/g, " ");
 
+for (const app of catalog) {
+  const release = app.currentRelease;
+  const source = URL.canParse(release?.source) ? new URL(release.source) : null;
+  const checkedAt = typeof release?.checkedAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(release.checkedAt)
+    ? new Date(`${release.checkedAt}T00:00:00Z`) : null;
+  if (typeof release?.version !== "string" || !release.version.trim() || /[\r\n]/.test(release.version) ||
+      source?.protocol !== "https:" || source.username || source.password ||
+      !checkedAt || Number.isNaN(checkedAt.getTime()) || checkedAt.toISOString().slice(0, 10) !== release.checkedAt) {
+    throw new Error(`Missing or invalid verified release for ${app.id}`);
+  }
+  if (release.compatibility !== undefined && !["zh", "en", "ja"].every(language =>
+    typeof release.compatibility?.[language] === "string" &&
+    release.compatibility[language].trim() && !/[\r\n]/.test(release.compatibility[language]))) {
+    throw new Error(`Incomplete release compatibility copy for ${app.id}`);
+  }
+}
+
 write("data/desktop-v1.json", desktopCatalog(catalog));
 write("assets/desktop-mark.svg", readFileSync(new URL("../desktop/Brand/macbetter-mark.svg", import.meta.url), "utf8"));
 
@@ -90,6 +107,7 @@ for (const language of Object.keys(languagePages)) {
     }
     markdown.push(`## ${line(app.name)}`, "", line(localized(app, "summary")), "",
       `- ${labels.category}: ${t(`category.${app.category}`)}`,
+      `- ${t("currentVersion")}: ${app.currentRelease.version} · ${t("versionCheckedAt", { date: app.currentRelease.checkedAt })} · [${t("versionSource")}](${app.currentRelease.source})`,
       `- ${labels.license}: ${app.license}`,
       `- ${app.status.level === "tested" ? labels.tested : labels.checked}`,
       `- ${labels.system}: ${line(localized(app, "compatibility"))}`,
@@ -103,6 +121,6 @@ for (const language of Object.keys(languagePages)) {
 
 const alternates = Object.entries(languagePages).map(([language]) => `    <xhtml:link rel="alternate" hreflang="${language === "zh" ? "zh-CN" : language}" href="${canonicalForLanguage(language)}" />`).join("\n") + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${publicSiteURL}" />`;
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${Object.keys(languagePages).map(language => `  <url>\n    <loc>${canonicalForLanguage(language)}</loc>\n${alternates}\n  </url>`).join("\n")}\n</urlset>\n`);
-write("llms.txt", `# MacBetter\n\n> A community-maintained directory of free and open-source macOS apps, published in English, Simplified Chinese and Japanese.\n\nEntries distinguish apps tested by io from projects reviewed through public sources. This is not a security audit. Some apps offer optional paid features; current licensing, system requirements and availability come from the original projects.\n\n## Catalog\n\n- [English](${publicSiteURL}index.md): Complete app directory with official, source and download links.\n- [简体中文](${publicSiteURL}zh.md): 完整软件目录、许可证、系统与权限说明。\n- [日本語](${publicSiteURL}ja.md): アプリ一覧、公式リンク、ライセンス、動作環境。\n\n## Optional\n\n- [Project source](https://github.com/ixiehao/MacBetter): Source and contribution instructions.\n- [Submission criteria](https://github.com/ixiehao/MacBetter/blob/main/CONTRIBUTING.md): Recommend an app or report incorrect information.\n`);
+write("llms.txt", `# MacBetter\n\n> A community-maintained directory of free and open-source macOS apps, published in English, Simplified Chinese and Japanese.\n\nEntries distinguish apps tested by io from projects reviewed through public sources. This is not a security audit. Some apps offer optional paid features; current licensing, system requirements and availability come from the original projects.\n\n## Catalog\n\n- [English](${publicSiteURL}index.md): Complete app directory with official, source and download links.\n- [简体中文](${publicSiteURL}zh.md): 完整软件目录、许可证、系统与权限说明。\n- [日本語](${publicSiteURL}ja.md): アプリ一覧、公式リンク、ライセンス、動作環境。\n\n## Optional\n\n- [Project source](https://github.com/ixiehao/MacBetter): Source and contribution instructions.\n- [Submission criteria](https://github.com/ixiehao/MacBetter/blob/main/docs/CONTRIBUTING.md): Recommend an app or report incorrect information.\n`);
 if (stale.length) throw new Error(`Stale search content: ${stale.join(", ")}. Run npm run build:search.`);
 console.log(`${check ? "Verified" : "Generated"} three static catalogs, Markdown editions, structured data, sitemap and llms.txt (${catalog.length} apps).`);

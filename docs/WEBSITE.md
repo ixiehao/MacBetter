@@ -8,6 +8,7 @@
 - 线上地址：https://ixiehao.github.io/MacBetter/
 - 部署流程：[`deploy-pages.yml`](../.github/workflows/deploy-pages.yml)。
 - 软件库：[`website/data/apps.json`](../website/data/apps.json)。
+- 软件版本信息来自条目的 `currentRelease`，包含显示版本号 `version`、公开来源 `source` 和核实日期 `checkedAt`（YYYY-MM-DD）。官网卡片、详情及桌面目录使用同一份数据。
 
 ## 语言
 
@@ -21,7 +22,7 @@
 - 网页界面图标统一使用 [`assets/tabler-icons.svg`](../website/assets/tabler-icons.svg) 中的 Tabler Icons Outline v3.57.0；新增界面图标时从同一版本选取，使用 `<svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg#icon-name"></use></svg>`。
 - 图标用途：分类、搜索、分享、项目外链、信息提示、完成状态与推荐入口。不要添加手绘小图标、Emoji、Unicode 图案或其他图标库。
 - 网站品牌使用 `website/assets/site-mark.svg`，浏览器图标使用 `favicon.svg`。品牌有变动时，同步三语的 1200 × 630 分享图，保留 PNG 供 Open Graph 和 X 使用。源文件与导出要求见 [`BRAND.md`](../website/assets/BRAND.md)。
-- ShotMap 图标采用其[官方品牌源文件](https://github.com/ixiehao/ShotMap/blob/main/Assets/Brand/app-icon.svg)，保存为 `website/assets/icons/shotmap.svg`；更新时直接同步定稿资产，不自行重绘。
+- ClipArray（原 ShotMap）图标采用其[官方品牌源文件](https://github.com/ixiehao/ClipArray/blob/main/Assets/Brand/app-icon.svg)，保存为 `website/assets/icons/shotmap.svg`；更新时直接同步定稿资产，不自行重绘。
 - 软件卡片的第三方产品 Logo 和 MacBetter 自身品牌图形不是界面图标，分别保留其真实产品/品牌资源；软件 Logo 仅用于识别及链接到官方项目。
 - Tabler Icons 来源、版权与完整 MIT 许可见 [`website/assets/TABLER-ICONS-LICENSE.md`](../website/assets/TABLER-ICONS-LICENSE.md)。
 
@@ -45,9 +46,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory website
 
 截图通过原项目的公开 HTTPS 图片地址加载，首页只在用户悬停或开启预览时请求所选截图。桌面检查预览能否避开当前卡片、在视口内显示；手机检查预览按钮、底部弹层和原比例图片。确认图片失效时仍能打开来源页，键盘可关闭并恢复焦点。更新 `previews.js` 时也需刷新其 HTML 缓存版本。
 
-搜索框与目录标题同排、靠右对齐，窄屏自适应换行；清除按钮独立于浏览器原生搜索控件。核查三语下输入、清空与 Escape：清空后 URL 应删除 `q`，并保留语言、分类与 io 实测筛选。
+搜索框与目录标题同排、靠右对齐，窄屏自适应换行；清除按钮独立于浏览器原生搜索控件。核查三语下输入、清空与 Escape：清空后 URL 应删除 `q`，并保留语言、分类、系统版本、芯片与 io 实测筛选。
 
-启用分类或实测筛选、或没有搜索结果时，结果行提供统一的“清除筛选条件”入口，恢复全部目录并清理相关 URL 参数。中文、日文输入法组词期间暂停筛选，避免 Escape 取消候选词时误清空搜索。悬停预览经 Escape 关闭后，同一卡片要移开再进入才重新触发。
+启用分类、系统版本、芯片或实测筛选、或没有搜索结果时，结果行提供统一的“清除筛选条件”入口，恢复全部目录并清理相关 URL 参数。中文、日文输入法组词期间暂停筛选，避免 Escape 取消候选词时误清空搜索。悬停预览经 Escape 关闭后，同一卡片要移开再进入才重新触发。
 
 ## 自动检查与发布门槛
 

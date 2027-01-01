@@ -50,6 +50,7 @@ export function collectCatalogLinks(apps) {
     add(app, "homepage", app.homepage);
     add(app, "github", app.github);
     add(app, "download", app.download);
+    add(app, "currentRelease.source", app.currentRelease?.source);
     add(app, "architecture.source", app.architecture?.source);
     add(app, "minimumMacOS.source", app.minimumMacOS?.source);
     add(app, "preview.source", app.preview?.source);

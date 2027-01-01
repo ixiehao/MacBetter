@@ -53,6 +53,7 @@ export function schemaForCatalog(apps, { language, title, description, categoryL
           item: {
             "@type": "SoftwareApplication", "@id": `${canonical}#app-${app.id}`,
             name: app.name, description: app.summary, operatingSystem: "macOS",
+            softwareVersion: app.currentRelease?.version,
             applicationCategory: categoryLabels[app.category],
             url: app.homepage, downloadUrl: app.download,
             image: new URL(app.icon, publicSiteURL).href,

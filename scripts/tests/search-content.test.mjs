@@ -32,8 +32,15 @@ for (const language of Object.keys(languagePages)) {
       ['meta[name="twitter:image:alt"]', copy[language].pageTitle]
     ]) assert.equal(document.querySelector(selector).getAttribute("content"), value);
     assert.equal(document.querySelectorAll("#app-grid > .app-card").length, apps.length);
+    const videoEssential = document.querySelectorAll("#essentials-grid [data-essential-app]")[1];
+    assert.equal(videoEssential.getAttribute("data-essential-app"), "clipglance");
+    assert.equal(videoEssential.querySelector(".essentials-name").textContent, "ClipGlance");
+    assert.equal(videoEssential.querySelector(".essentials-task").textContent, copy[language].essentialsTask.clipglance);
+    assert.ok(videoEssential.querySelector(".essentials-minimum").textContent.includes("macOS 13+"));
     assert.equal(document.querySelector("[data-desktop-minimum]").textContent, "macOS 12+");
     assert.equal(document.querySelector(".system-version-guide").textContent, copy[language].systemVersionGuide);
+    assert.ok(document.querySelector('#macos-filter option[value="12.7"]'));
+    assert.ok(document.querySelector('#macos-filter option[value="12.0"]'));
     const version = document.querySelector("[data-desktop-version]").textContent.slice(1);
     assert.equal(document.querySelector('[data-i18n="desktopSigning"]').textContent, copy[language].desktopSigning);
     for (const [architecture, platform] of Object.entries({ arm64: "Mac-AppleSilicon", x86_64: "Mac-Intel" })) {
@@ -45,10 +52,10 @@ for (const language of Object.keys(languagePages)) {
     const list = graph.find(node => node["@type"] === "ItemList");
     assert.equal(list.numberOfItems, apps.length);
     assert.equal(list.itemListElement.length, apps.length);
-    const names = new Set(list.itemListElement.map(entry => entry.item.name));
+    const software = new Map(list.itemListElement.map(entry => [entry.item.name, entry.item]));
     for (const app of apps) {
       const card = document.getElementById(`app-${app.id}`);
-      assert.ok(names.has(app.name));
+      assert.equal(software.get(app.name)?.softwareVersion, app.currentRelease.version, app.id);
       const icon = card.querySelector("img.app-icon");
       assert.equal(icon.getAttribute("src"), app.webIcon ?? app.icon);
       assert.equal(icon.getAttribute("loading"), "lazy");
@@ -58,6 +65,10 @@ for (const language of Object.keys(languagePages)) {
       assert.equal(card.querySelector(".download-link").getAttribute("href"), app.download);
       assert.equal(card.dataset.chipSupport, app.architecture.support);
       assert.ok(card.querySelector(".app-chip").textContent.trim());
+      const release = app.currentRelease;
+      assert.equal(card.querySelector(".app-version").textContent, `${copy[language].versionLabel} ${release.version}`, app.id);
+      assert.equal(card.querySelector(".version-source").href, release.source, app.id);
+      assert.equal(card.querySelector(".app-details time").getAttribute("datetime"), release.checkedAt, app.id);
       const minimum = card.querySelector(".app-minimum").textContent;
       assert.ok(minimum.trim(), app.id);
       if (app.minimumMacOS.version) {
@@ -78,6 +89,9 @@ for (const language of Object.keys(languagePages)) {
     for (const app of apps) {
       assert.ok(markdown.includes(`## ${app.name}\n`));
       assert.ok(markdown.includes(app.download));
+      const section = markdown.split(`## ${app.name}\n`)[1].split("\n## ")[0];
+      assert.ok(section.includes(`- ${copy[language].currentVersion}: ${app.currentRelease.version} · `), app.id);
+      assert.ok(section.includes(app.currentRelease.checkedAt), app.id);
     }
     assert.doesNotMatch(html, /cloudflareinsights|analytics\.js|googletagmanager/);
   });
