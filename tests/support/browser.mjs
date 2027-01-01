@@ -39,7 +39,7 @@ export function measureCards() {
     row.bottoms.push(box.bottom);
     row.footers.push(card.querySelector('.app-links').getBoundingClientRect().bottom);
     if (card.querySelectorAll('.app-links a').length !== 2) issue(card, '.app-links', 'unexpected extra or missing card actions');
-    for (const element of card.querySelectorAll(".app-icon,.app-card-head,h3,.app-card-meta,.app-type,.app-chip,.card-summary,.recommendation,.tags,.tag,.app-links,.app-links > a,.preview-trigger,.license-details > summary")) {
+    for (const element of card.querySelectorAll(".app-icon,.app-card-head,h3,.app-card-meta,.app-type,.app-minimum,.app-minimum .minimum-os-line,.app-chip,.card-summary,.recommendation,.tags,.tag,.app-links,.app-links > a,.preview-trigger,.license-details > summary")) {
       const rect = element.getBoundingClientRect();
       if (!rect.width || !rect.height) continue;
       const label = element.className || element.tagName;
@@ -78,6 +78,12 @@ export function measureCards() {
     if (text.bottom > tile.bottom + 1 || minimum.scrollHeight > minimum.clientHeight + 1 ||
         minimum.scrollWidth > minimum.clientWidth + 1) {
       violations.push({ reason: "essential tool compatibility text is clipped", app: item.dataset.essentialApp });
+    }
+  }
+  for (const minimum of document.querySelectorAll(".app-minimum, .essentials-minimum")) {
+    const lines = [...minimum.querySelectorAll(".minimum-os-line")];
+    if (lines.length === 2 && lines[1].getBoundingClientRect().top < lines[0].getBoundingClientRect().bottom - 1) {
+      violations.push({ reason: "chip-specific minimum requirements share a visual line", text: minimum.textContent });
     }
   }
   if (document.documentElement.scrollWidth > innerWidth) violations.push({ reason: "page overflows horizontally" });

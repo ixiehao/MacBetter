@@ -73,7 +73,13 @@ for (const language of Object.keys(languagePages)) {
       assert.ok(minimum.trim(), app.id);
       if (app.minimumMacOS.version) {
         assert.ok(minimum.includes(`macOS ${app.minimumMacOS.version}+`), app.id);
-        if (app.minimumMacOS.intelVersion) assert.ok(minimum.includes(`Intel: macOS ${app.minimumMacOS.intelVersion}+`));
+        if (app.minimumMacOS.intelVersion) {
+          const expected = [`Apple Silicon: macOS ${app.minimumMacOS.version}+`, `Intel: macOS ${app.minimumMacOS.intelVersion}+`];
+          const minimumRows = element => [...element.querySelectorAll(".minimum-os-line")].map(row => row.textContent);
+          assert.deepEqual(minimumRows(card.querySelector(".app-minimum")), expected, app.id);
+          const essential = document.querySelector(`[data-essential-app="${app.id}"] .essentials-minimum`);
+          if (essential) assert.deepEqual(minimumRows(essential), expected, app.id);
+        }
         assert.equal(card.querySelector(".minimum-source").href, app.minimumMacOS.source);
       }
       assert.equal(card.querySelector(".chip-source").href, app.architecture.source);

@@ -820,16 +820,31 @@ function iconTemplate(app, className, alt, size) {
   return `<img class="${className}" src="${escapeHTML(app.webIcon ?? app.icon)}"${original} alt="${escapeHTML(alt)}" width="${size}" height="${size}" loading="lazy" decoding="async" />`;
 }
 
-function minimumOSLabel(app) {
+function minimumOSRows(app) {
   const requirement = app.minimumMacOS;
   if (requirement?.version) {
     const version = `macOS ${requirement.version}+`;
-    if (requirement.intelVersion) return `Apple Silicon: ${version} · Intel: macOS ${requirement.intelVersion}+`;
-    return version;
+    if (requirement.intelVersion) return [
+      { chip: "Apple Silicon", text: version },
+      { chip: "Intel", text: `macOS ${requirement.intelVersion}+` }
+    ];
+    return [{ text: version }];
   }
-  if (requirement?.kind === "browser") return t("minimumBrowser");
-  if (requirement?.kind === "variable") return t("minimumVariable");
-  return t("minimumUnknown");
+  if (requirement?.kind === "browser") return [{ text: t("minimumBrowser") }];
+  if (requirement?.kind === "variable") return [{ text: t("minimumVariable") }];
+  return [{ text: t("minimumUnknown") }];
+}
+
+function minimumOSLabel(app) {
+  return minimumOSRows(app).map(({ chip, text }) => chip ? `${chip}: ${text}` : text).join(" · ");
+}
+
+function minimumOSMarkup(app) {
+  const rows = minimumOSRows(app);
+  if (rows.length === 1) return escapeHTML(rows[0].text);
+  return rows.map(({ chip, text }) =>
+    `<span class="minimum-os-line"><span class="minimum-os-chip">${escapeHTML(chip)}:</span> <span class="minimum-os-version">${escapeHTML(text)}</span></span>`
+  ).join(" ");
 }
 
 function releaseVersionLabel(app) {
@@ -893,7 +908,7 @@ function renderEssentials() {
     url.searchParams.delete("lang");
     url.hash = `app-${app.id}`;
     const task = t(`essentialsTask.${app.id}`);
-    return `<li><a class="essentials-item" href="${escapeHTML(url.pathname + url.search + url.hash)}" data-essential-app="${app.id}" aria-label="${escapeHTML(t("essentialsFor", { name: app.name, task }) + " · " + releaseVersionLabel(app))}">${iconTemplate(app, "essentials-icon", "", 44)}<span class="essentials-task">${escapeHTML(task)}</span><span class="essentials-name" lang="en">${escapeHTML(app.name)}</span><span class="essentials-version">${escapeHTML(releaseVersionLabel(app))}</span><span class="essentials-minimum">${escapeHTML(minimumOSLabel(app))}</span></a></li>`;
+    return `<li><a class="essentials-item" href="${escapeHTML(url.pathname + url.search + url.hash)}" data-essential-app="${app.id}" aria-label="${escapeHTML(t("essentialsFor", { name: app.name, task }) + " · " + releaseVersionLabel(app))}">${iconTemplate(app, "essentials-icon", "", 44)}<span class="essentials-task">${escapeHTML(task)}</span><span class="essentials-name" lang="en">${escapeHTML(app.name)}</span><span class="essentials-version">${escapeHTML(releaseVersionLabel(app))}</span><span class="essentials-minimum">${minimumOSMarkup(app)}</span></a></li>`;
   }).join("");
   document.querySelector("#essentials-tested").hidden = !selected.length || !selected.every(app => app.status.level === "tested");
   essentialsBand.hidden = selected.length !== essentialAppIds.length || macOSFilter.value !== "all";
@@ -923,13 +938,13 @@ function cardTemplate(app) {
   const minimumSource = app.minimumMacOS?.source ? ` · <a class="minimum-source" href="${escapeHTML(app.minimumMacOS.source)}" target="_blank" rel="noreferrer">${escapeHTML(t("minimumSource"))}</a>` : "";
   const chipSource = app.architecture?.source ? ` · <a class="chip-source" href="${escapeHTML(app.architecture.source)}" target="_blank" rel="noreferrer">${escapeHTML(t("chipSource"))}</a>` : "";
   const licensePopover = `<details class="license-details card-popover"><summary class="license" aria-label="${escapeHTML(t("licenseFor", { license: app.license, name: app.name }))}" title="${escapeHTML(t("licenseFor", { license: app.license, name: app.name }))}" lang="en">${escapeHTML(app.license)}</summary><div class="license-popover" tabindex="0"><strong lang="en">${escapeHTML(app.license)}</strong><p>${escapeHTML(licenseExplanation)}</p><p class="license-note">${escapeHTML(t("licenseNote"))}</p></div></details>`;
-  const details = `<details class="app-details card-popover"><summary aria-label="${escapeHTML(t("detailsSummary"))}" title="${escapeHTML(t("detailsSummary"))}"><svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=d24335c038b5#info-circle"></use></svg></summary><dl tabindex="0"><div><dt>${escapeHTML(t("currentVersion"))}${versionSource}</dt><dd>${escapeHTML(release?.version ?? t("versionUnknown"))}${versionDate}</dd></div><div><dt>${escapeHTML(t("minimumOS"))}${minimumSource}</dt><dd>${escapeHTML(minimumOSLabel(app))}</dd></div><div><dt>${escapeHTML(t("compatibilityLabel"))}${chipSource}</dt><dd lang="${compatibilityLanguage}">${escapeHTML(compatibility)}</dd></div>${permissions ? `<div><dt>${escapeHTML(t("permissionsLabel"))}</dt><dd lang="${permissionsLanguage}">${escapeHTML(permissions)}</dd></div>` : ""}</dl></details>`;
+  const details = `<details class="app-details card-popover"><summary aria-label="${escapeHTML(t("detailsSummary"))}" title="${escapeHTML(t("detailsSummary"))}"><svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=d24335c038b5#info-circle"></use></svg></summary><dl tabindex="0"><div><dt>${escapeHTML(t("currentVersion"))}${versionSource}</dt><dd>${escapeHTML(release?.version ?? t("versionUnknown"))}${versionDate}</dd></div><div><dt>${escapeHTML(t("minimumOS"))}${minimumSource}</dt><dd>${minimumOSMarkup(app)}</dd></div><div><dt>${escapeHTML(t("compatibilityLabel"))}${chipSource}</dt><dd lang="${compatibilityLanguage}">${escapeHTML(compatibility)}</dd></div>${permissions ? `<div><dt>${escapeHTML(t("permissionsLabel"))}</dt><dd lang="${permissionsLanguage}">${escapeHTML(permissions)}</dd></div>` : ""}</dl></details>`;
   const previewImage = app.preview?.images?.[activeLanguage] || app.preview?.image;
   const preview = app.preview ? ` data-app-name="${escapeHTML(app.name)}" data-preview-image="${escapeHTML(previewImage)}" data-preview-source="${escapeHTML(app.preview.source)}"` : "";
   const previewButton = app.preview ? `<button class="preview-trigger" type="button" aria-haspopup="dialog" aria-controls="app-preview-dialog" aria-label="${escapeHTML(t("previewFor", { name: app.name }))}" title="${escapeHTML(t("previewFor", { name: app.name }))}"><svg class="ui-icon" aria-hidden="true"><use href="assets/tabler-icons.svg?v=d24335c038b5#eye"></use></svg><span class="preview-label">${escapeHTML(t("previewLabel"))}</span></button>` : "";
   return `<article class="app-card" id="app-${escapeHTML(app.id)}" tabindex="-1" data-chip-support="${escapeHTML(app.architecture?.support ?? "unverified")}"${preview}>
     ${iconTemplate(app, "app-icon", t("iconAlt", { name: app.name }), 52)}
-    <div class="app-card-head"><div><h3 lang="en">${escapeHTML(app.name)}</h3><span class="app-version"${release?.checkedAt ? ` title="${escapeHTML(t("versionCheckedAt", { date: release.checkedAt }))}"` : ""}>${escapeHTML(releaseVersionLabel(app))}</span><span class="app-type">${escapeHTML(categoryName(app.category))}</span><span class="app-minimum" aria-label="${escapeHTML(t("minimumOS") + ": " + minimumOSLabel(app))}">${escapeHTML(minimumOSLabel(app))}</span><span class="app-chip">${escapeHTML(architecture)}</span></div><div class="app-card-meta" aria-label="${escapeHTML(t("metadataLabel"))}">${status ? `<span class="tag ${statusClass(app.status.level)}" aria-label="${escapeHTML(`${status.label}: ${status.note}`)}"><svg class="ui-icon status-check" aria-hidden="true"><use href="assets/tabler-icons.svg?v=d24335c038b5#check"></use></svg>${escapeHTML(status.label)}</span>` : ""}<div class="card-tools">${details}</div></div></div>
+    <div class="app-card-head"><div><h3 lang="en">${escapeHTML(app.name)}</h3><span class="app-version"${release?.checkedAt ? ` title="${escapeHTML(t("versionCheckedAt", { date: release.checkedAt }))}"` : ""}>${escapeHTML(releaseVersionLabel(app))}</span><span class="app-type">${escapeHTML(categoryName(app.category))}</span><span class="app-minimum" aria-label="${escapeHTML(t("minimumOS") + ": " + minimumOSLabel(app))}">${minimumOSMarkup(app)}</span><span class="app-chip">${escapeHTML(architecture)}</span></div><div class="app-card-meta" aria-label="${escapeHTML(t("metadataLabel"))}">${status ? `<span class="tag ${statusClass(app.status.level)}" aria-label="${escapeHTML(`${status.label}: ${status.note}`)}"><svg class="ui-icon status-check" aria-hidden="true"><use href="assets/tabler-icons.svg?v=d24335c038b5#check"></use></svg>${escapeHTML(status.label)}</span>` : ""}<div class="card-tools">${details}</div></div></div>
     <p class="card-summary">${escapeHTML(localized(app, "summary"))}</p>
     <p class="recommendation" title="${escapeHTML(localized(app, "recommendation"))}">${escapeHTML(localized(app, "recommendation"))}</p>
     <div class="tags" aria-label="${escapeHTML(t("metadataLabel"))}">
