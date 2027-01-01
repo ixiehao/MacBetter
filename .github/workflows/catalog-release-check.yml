@@ -1,0 +1,48 @@
+name: Check catalog releases
+
+on:
+  schedule:
+    - cron: '41 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-release-check
+  cancel-in-progress: false
+
+jobs:
+  releases:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install pinned dependencies
+        run: npm ci --ignore-scripts
+      - name: Verify the static package metadata parser
+        run: npm run test:release-inspector
+      - name: Discover upstream release candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run check:releases
+      - name: Publish check summary
+        if: always()
+        run: |
+          if [ -f reports/catalog-releases.md ]; then cat reports/catalog-releases.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Upload release review candidates
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: catalog-release-check
+          path: |
+            reports/catalog-releases.json
+            reports/catalog-releases.md
+          if-no-files-found: warn
+          retention-days: 14

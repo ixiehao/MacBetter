@@ -6,9 +6,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "check": "node --check website/app.js && node --check website/previews.js && node --check website/seo.js && node scripts/update-cache-keys.mjs --check && node scripts/check-icons.mjs && node scripts/build-icon-sources.mjs --check && node scripts/build-search-content.mjs --check && node --test scripts/tests/search-content.test.mjs scripts/tests/maintenance.test.mjs && node scripts/check-links.mjs --local-only && node --test scripts/tests/link-check.test.mjs",
+    "check": "node --check website/app.js && node --check website/previews.js && node --check website/seo.js && node scripts/update-cache-keys.mjs --check && node scripts/check-icons.mjs && node scripts/build-icon-sources.mjs --check && node scripts/build-search-content.mjs --check && node --test scripts/tests/search-content.test.mjs scripts/tests/maintenance.test.mjs scripts/tests/catalog-releases.test.mjs && node scripts/check-links.mjs --local-only && node --test scripts/tests/link-check.test.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:links:local": "node scripts/check-links.mjs --local-only",
+    "check:releases": "node scripts/check-catalog-releases.mjs",
+    "apply:release-review": "node scripts/check-catalog-releases.mjs --apply reports/catalog-release-review.json --sync",
+    "test:release-inspector": "python3 -B -m unittest discover -s scripts/tests -p test_inspect_macos_release.py",
     "test:layout": "playwright test",
     "test:layout:report": "playwright show-report",
     "build:search": "node scripts/update-cache-keys.mjs && node scripts/build-icon-sources.mjs && node scripts/build-search-content.mjs",

@@ -19,7 +19,8 @@ export function missingTranslations(catalog = apps, table = metadata.appCopy) {
   for (const app of catalog) {
     for (const language of ["en", "ja"]) {
       for (const key of ["summary", "recommendation", "tags", "compatibility", "permissions"]) {
-        const value = table[language]?.[app.id]?.[key];
+        const value = (key === "compatibility" ? app.currentRelease?.compatibility?.[language] : undefined) ??
+          table[language]?.[app.id]?.[key];
         if (key === "tags" ? !Array.isArray(value) || !value.length || value.some(tag => typeof tag !== "string" || !tag.trim()) : typeof value !== "string" || !value.trim()) {
           issues.push(`${app.id}: ${language}.${key}`);
         }

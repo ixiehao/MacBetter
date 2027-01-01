@@ -22,6 +22,7 @@ const catalog = [
     homepage: "https://example.com/alpha",
     github: "https://github.com/example/alpha",
     download: "https://github.com/example/alpha/releases",
+    currentRelease: { version: "1.0.0", source: "https://example.com/alpha/latest", checkedAt: "2026-12-31" },
     architecture: { support: "both", source: "https://github.com/example/alpha/releases/tag/v1.0.0" },
     preview: { image: "https://example.com/alpha.png", source: "https://example.com/alpha", images: { zh: "https://example.com/alpha-zh.png" } },
     icon: "assets/icons/alpha.png"
@@ -62,6 +63,7 @@ test("collectCatalogLinks gathers official links, dedupes shared URLs, and repor
   assert.deepEqual(shared.apps, ["alpha", "beta"]);
   assert.deepEqual(shared.fields, ["homepage", "preview.source"]);
   assert.ok(links.some(link => link.url === "https://example.com/alpha-zh.png" && link.fields.includes("preview.images.zh")));
+  assert.ok(links.some(link => link.url === "https://example.com/alpha/latest" && link.fields.includes("currentRelease.source")));
   assert.equal(new Set(links.map(link => link.url)).size, links.length);
   assert.ok(links.every(link => link.url.startsWith("http")));
 });

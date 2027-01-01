@@ -3,15 +3,14 @@
   "icons": [
     {
       "id": "shotmap",
-      "name": "ShotMap",
+      "name": "ClipArray",
       "file": "assets/icons/shotmap.svg",
       "kind": "official-project-asset",
-      "sourcePage": "https://github.com/ixiehao/ShotMap",
-      "note": "Existing official vector brand asset retained unchanged.",
-      "source": "https://raw.githubusercontent.com/ixiehao/ShotMap/main/Assets/Brand/app-icon.svg",
-      "sha256": "8c1bf3bc6ae5cd875e31acb06a067a9047db01b826bd282431b390ae6e2ad904",
-      "bytes": 1232,
-      "checkedAt": "2026-11-02"
+      "sourcePage": "https://github.com/ixiehao/ClipArray",
+      "source": "https://raw.githubusercontent.com/ixiehao/ClipArray/main/Assets/Brand/app-icon.svg",
+      "sha256": "79ad9a7fc5a4a53c34521bbe76dbce1f0c662e7d4f111a9696a7f24437e4fb6e",
+      "bytes": 1234,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "lumaview",
@@ -1304,6 +1303,61 @@
       "sha256": "647b95c34e5c84701f1fa929d0aa87cc50396effd7e52dcedf9db75823635f43",
       "bytes": 16491,
       "checkedAt": "2026-12-23"
+    },
+    {
+      "id": "clipglance",
+      "name": "ClipGlance",
+      "file": "assets/icons/clipglance.png",
+      "kind": "official-project-asset",
+      "sourcePage": "https://github.com/ixiehao/ClipGlance",
+      "source": "https://raw.githubusercontent.com/ixiehao/ClipGlance/main/website/assets/icon-512.png",
+      "sha256": "42a4a1163c7af0975152779967b3047dfb22459d0353aae1628705bb789171c6",
+      "bytes": 18580,
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "id": "cliplocate",
+      "name": "ClipLocate",
+      "file": "assets/icons/cliplocate.svg",
+      "kind": "official-project-asset",
+      "sourcePage": "https://github.com/ixiehao/ClipLocate",
+      "source": "https://raw.githubusercontent.com/ixiehao/ClipLocate/main/Resources/AppIcon.svg",
+      "sha256": "ecdd47717f58049b546281a57798ba6effaeb8657a38e8fef3d13d4e8b5c52bd",
+      "bytes": 1920,
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "id": "singyourwayup",
+      "name": "Sing Your Way Up",
+      "file": "assets/icons/singyourwayup.png",
+      "kind": "official-project-asset",
+      "sourcePage": "https://github.com/ixiehao/SingYourWayUp",
+      "source": "https://raw.githubusercontent.com/ixiehao/SingYourWayUp/main/website/assets/logo.png",
+      "sha256": "34bb2fb5208af5ecd92ee8121832baeac43437bbaaac8c194eaa029ed331468d",
+      "bytes": 17739,
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "id": "yomigoyomi",
+      "name": "YomiGoYomi",
+      "file": "assets/icons/yomigoyomi.png",
+      "kind": "official-project-asset",
+      "sourcePage": "https://github.com/ixiehao/Yomigoyomi",
+      "source": "https://raw.githubusercontent.com/ixiehao/Yomigoyomi/main/Assets/Logo.png",
+      "sha256": "7e1018e8bf6be439eb04edf61c61f1d115d09bd84c750983f34246346d41d9c8",
+      "bytes": 66557,
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "id": "chengwen",
+      "name": "澄闻",
+      "file": "assets/icons/chengwen.svg",
+      "kind": "official-project-asset",
+      "sourcePage": "https://github.com/ixiehao/chengwen",
+      "source": "https://raw.githubusercontent.com/ixiehao/chengwen/main/Assets/Brand/ChengWen.svg",
+      "sha256": "400e34f04af0f22a96be202269a21a559465e0c575dfb3dc86fb7d55961398b1",
+      "bytes": 1595,
+      "checkedAt": "2027-01-01"
     }
   ]
 }
