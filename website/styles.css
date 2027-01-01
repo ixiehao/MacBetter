@@ -124,9 +124,9 @@ html[lang="zh-CN"] h2, html[lang="ja"] h2 { letter-spacing: -.025em; line-height
 .essentials-tested { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; padding: 5px 8px; color: var(--tested-ink); background: var(--tested-bg); border-radius: 99px; font-size: 10px; font-weight: 650; white-space: nowrap; }
 .essentials-tested[hidden] { display: none; }
 .essentials-tested .ui-icon { width: 12px; height: 12px; }
-.essentials-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1px; list-style: none; margin: 0; padding: 1px; background: #dfe8f4; border: 1px solid #dfe8f4; border-radius: 15px; overflow: hidden; }
-.essentials-grid li { min-width: 0; }
-.essentials-item { min-height: 122px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px 7px 12px; color: var(--ink); background: #fff; text-align: center; transition: background .16s ease; }
+.essentials-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1px; list-style: none; margin: 0; padding: 1px; background: #dfe8f4; border: 1px solid #dfe8f4; border-radius: 15px; overflow: hidden; }
+.essentials-grid li { display: flex; min-width: 0; }
+.essentials-item { flex: 1; min-width: 0; min-height: 122px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 14px 7px 12px; color: var(--ink); background: #fff; text-align: center; transition: background .16s ease; }
 .essentials-item:hover, .essentials-item:focus-visible { background: #edf4ff; }
 .essentials-item:focus-visible { position: relative; z-index: 1; outline-offset: -3px; }
 .essentials-icon { width: 44px; height: 44px; flex: 0 0 auto; display: block; margin-bottom: 5px; object-fit: contain; filter: drop-shadow(0 3px 5px rgb(23 43 70 / 8%)); transition: transform .16s ease-out; }
@@ -201,7 +201,7 @@ kbd { min-width: 42px; padding: 4px 6px; color: #718195; background: #fff; borde
 .app-version { display: block; margin: 0 0 3px; color: var(--ink); font-size: 12px; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .essentials-version { color: var(--ink-soft); font-size: 11px; font-weight: 650; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .app-minimum { display: block; margin-top: 4px; color: var(--brand-deep); font-size: 12px; line-height: 1.35; font-weight: 750; overflow-wrap: anywhere; }
-.essentials-minimum { color: var(--brand-deep); font-size: 11px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.essentials-minimum { min-height: 2.6em; color: var(--brand-deep); font-size: 11px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
 .system-version-guide { margin: 0 0 12px; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
 .app-chip { display: block; margin-top: 3px; color: var(--ink-soft); font-size: 10px; line-height: 1.3; font-weight: 630; overflow-wrap: anywhere; }
 .chip-source, .minimum-source, .version-source { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 2px; }
@@ -349,7 +349,7 @@ h1::after { display: block; width: 42px; height: 5px; margin-top: 11px; backgrou
   .essentials-heading h2 { font-size: 21px; }
   .essentials-heading p { margin-top: 5px; font-size: 11px; }
   .essentials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .essentials-item { min-height: 82px; display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto auto auto; align-content: center; justify-items: start; gap: 2px 9px; padding: 12px 10px; text-align: left; }
+  .essentials-item { min-height: 82px; display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto auto auto; align-content: start; justify-items: start; gap: 2px 9px; padding: 12px 10px; text-align: left; }
   .essentials-icon { grid-row: 1 / 5; width: 34px; height: 34px; margin: 0; }
   .essentials-task { font-size: 12px; }
   .essentials-name { font-size: 10px; }
