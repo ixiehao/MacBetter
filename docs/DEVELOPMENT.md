@@ -9,7 +9,7 @@
 - `website/data/apps.json`：软件条目数据。
 - `website/assets/`：软件图标、字体和分享素材；保留各项来源与许可证。
 - `.github/ISSUE_TEMPLATE/`：社区推荐入口。
-- `docs/`：开发与部署文档；`PROMOTION.md`：本项目公开推广说明。
+- `docs/`：开发与部署文档；`docs/PROMOTION.md`：本项目公开推广说明。
 
 已生成的官网可以直接静态托管。修改内容后使用仅供开发的 Node.js 工具重新生成三语 HTML、Markdown、结构化数据和 sitemap；浏览器不加载这些开发依赖。预览与检查方法见 [WEBSITE.md](WEBSITE.md)。
 

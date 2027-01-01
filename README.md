@@ -1,6 +1,6 @@
 # MacBetter — Make Your Mac Better
 
-**English** · [中文](README.zh-CN.md) · [日本語](README.ja.md)
+**English** · [中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/README.ja.md)
 
 A community-curated directory of free, open-source macOS tools. Find an app for the task, check its requirements, and go straight to the official project.
 
@@ -22,7 +22,7 @@ Share its source repository, license, official installation link, macOS requirem
 
 We look for accessible source code, a clear open-source license, a usable free version, and a practical Mac use case. Paid extras and separate proprietary products should be clearly identified. Stars alone do not establish quality or safety.
 
-Found an outdated link or description? [Open an issue](https://github.com/ixiehao/MacBetter/issues/new) or send a pull request. See the [contribution guide](CONTRIBUTING.md) (Chinese).
+Found an outdated link or description? [Open an issue](https://github.com/ixiehao/MacBetter/issues/new) or send a pull request. See the [contribution guide](docs/CONTRIBUTING.md) (Chinese).
 
 ## Run locally
 
