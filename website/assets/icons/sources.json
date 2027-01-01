@@ -857,9 +857,10 @@
       "kind": "official-project-asset",
       "source": "https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/main/src/libse/Icon.png",
       "sourcePage": "https://github.com/SubtitleEdit/subtitleedit",
-      "sha256": "dac76c5c0efaf1710a97b9f0b07d67e46ff816962b391014988e4310cfd36d44",
-      "bytes": 48932,
-      "checkedAt": "2026-11-02"
+      "sha256": "ca15ec0cffe4c3935ccb8cfaac36cd1455eecf933bf386a32575aff664d6c77d",
+      "bytes": 48873,
+      "checkedAt": "2026-11-02",
+      "sourceLabel": "Original image (private path metadata removed)"
     },
     {
       "id": "subler",

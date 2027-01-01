@@ -1,6 +1,6 @@
 # App icon sources
 
-All catalog icons are served from this site. Source files are copied unchanged; HandBrake and Purge use unchanged PNG representations extracted from their official ICNS containers. Smaller original exports are used where available. SVGs must be self-contained.
+All catalog icons are served from this site. Source images retain their original pixels; private filesystem metadata is removed where present. HandBrake and Purge use unchanged PNG representations extracted from their official ICNS containers. Smaller original exports are used where available. SVGs must be self-contained.
 
 Names, logos, and trademarks remain with their respective owners. They identify and link to the listed projects; inclusion does not imply endorsement. The site’s MIT license does not relicense third-party branding. Project license labels in the catalog describe the software, not a blanket license for its logo.
 
@@ -87,7 +87,7 @@ The table below is generated from `sources.json`.
 | CodeEdit | [codeedit.png](codeedit.png) | [Original asset](https://raw.githubusercontent.com/CodeEditApp/CodeEdit/main/.github/CodeEdit-Icon-128@2x.png) |
 | Xcodes | [xcodes.jpg](xcodes.jpg) | [Original asset](https://github.com/XcodesOrg.png?size=128) |
 | VLC media player | [vlc.svg](vlc.svg) | [Original asset](https://images.videolan.org/images/icons-VLC/vlc.mini.svg) |
-| Subtitle Edit | [subtitle-edit.png](subtitle-edit.png) | [Original asset](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/main/src/libse/Icon.png) |
+| Subtitle Edit | [subtitle-edit.png](subtitle-edit.png) | [Original image (private path metadata removed)](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/main/src/libse/Icon.png) |
 | Subler | [subler.png](subler.png) | [Original asset](https://raw.githubusercontent.com/SublerApp/Subler/main/Assets.xcassets/AppIcon.appiconset/icon_512x512.png) |
 | MediaInfo | [mediainfo.svg](mediainfo.svg) | [Original asset](https://raw.githubusercontent.com/MediaArea/MediaInfo/master/Project/Snap/mediainfo/snap/gui/icon.svg) |
 | Mixxx | [mixxx.png](mixxx.png) | [Original asset](https://github.com/mixxxdj.png?size=128) |
