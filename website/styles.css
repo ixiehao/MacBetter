@@ -178,10 +178,10 @@ kbd { min-width: 42px; padding: 4px 6px; color: #718195; background: #fff; borde
 .app-card:hover { z-index: 1; transform: translateY(-3px); border-color: #b9d2f3; box-shadow: 0 10px 24px rgb(23 70 130 / 8%); }
 .app-card:has(.card-popover[open]) { z-index: 5; }
 .app-icon { width: 52px; height: 52px; grid-row: 1; padding: 0; object-fit: contain; background: transparent; border: 0; border-radius: 13px; filter: drop-shadow(0 3px 5px rgb(23 43 70 / 8%)); }
-.app-card-head { min-width: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 7px; }
-.app-card-head > div:first-child { min-width: 0; }
+.app-card-head { min-width: 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 7px; }
+.app-card-head > div:first-child { flex: 1 1 7rem; min-width: 0; }
 .app-card h3 { margin: 2px 0 5px; overflow-wrap: anywhere; font-size: 18px; font-weight: 730; letter-spacing: -.035em; line-height: 1.18; }
-.app-card-meta { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 5px; }
+.app-card-meta { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 5px; margin-inline-start: auto; }
 .app-card-meta .tag { max-width: 110px; padding: 4px 5px; font-size: 9px; line-height: 1.15; text-align: right; white-space: nowrap; }
 .card-tools { display: flex; align-items: center; gap: 2px; }
 .preview-trigger { width: 25px; height: 25px; display: grid; place-items: center; padding: 0; color: #5d7799; background: #f3f7fd; border: 1px solid #e4ecf6; border-radius: 7px; cursor: pointer; }
